@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Requirement catalog</title><desc id="desc">Filtered functional requirement catalog with bulk actions and coverage state.</desc>
+  <defs>
+    <style>
+      .bg{fill:#f6f8fa}.surface{fill:#fff}.header{fill:#24292f}.line{stroke:#d0d7de;stroke-width:1}.line2{stroke:#afb8c1;stroke-width:2}
+      .txt{font:14px 'Segoe UI',Arial,sans-serif;fill:#1f2328}.small{font:12px 'Segoe UI',Arial,sans-serif;fill:#57606a}
+      .micro{font:11px 'Segoe UI',Arial,sans-serif;fill:#57606a}.h1{font:600 24px 'Segoe UI',Arial,sans-serif;fill:#1f2328}
+      .h2{font:600 17px 'Segoe UI',Arial,sans-serif;fill:#1f2328}.h3{font:600 14px 'Segoe UI',Arial,sans-serif;fill:#1f2328}
+      .white{fill:#fff}.muted{fill:#57606a}.link{fill:#0969da}.green{fill:#1f883d}.red{fill:#cf222e}.amber{fill:#9a6700}
+      .nav{font:14px 'Segoe UI',Arial,sans-serif;fill:#d0d7de}.navOn{font:600 14px 'Segoe UI',Arial,sans-serif;fill:#fff}
+      .side{font:14px 'Segoe UI',Arial,sans-serif;fill:#1f2328}.sideOn{font:600 14px 'Segoe UI',Arial,sans-serif;fill:#0969da}
+      .btn{fill:#f6f8fa;stroke:#d0d7de}.btnGreen{fill:#1f883d;stroke:#1a7f37}.btnRed{fill:#cf222e;stroke:#a40e26}
+      .field{fill:#fff;stroke:#afb8c1}.panel{fill:#fff;stroke:#d0d7de}.softBlue{fill:#ddf4ff;stroke:#54aeff}.softGreen{fill:#dafbe1;stroke:#2da44e}
+      .softAmber{fill:#fff8c5;stroke:#d4a72c}.softRed{fill:#ffebe9;stroke:#ff8182}.softGray{fill:#f6f8fa;stroke:#d0d7de}
+      .tabOn{fill:#fff;stroke:#d0d7de}.tabOff{fill:#f6f8fa}.code{font:12px Consolas,monospace;fill:#24292f}
+    </style>
+  </defs>
+  <rect width="1600" height="1000" class="bg"/>
+  <rect width="1600" height="72" class="header"/>
+  <rect x="18" y="18" width="28" height="28" rx="5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="32" cy="26" r="2" fill="#fff"/><circle cx="32" cy="36" r="2" fill="#fff"/>
+  <text x="58" y="43" class="h2 white">McpServer</text>
+  <text x="176" y="42" class="nav">Dashboard</text><text x="270" y="42" class="nav">Workspaces</text><text x="374" y="42" class="nav">Todos</text>
+  <rect x="425" y="12" width="126" height="48" rx="6" fill="#ffffff1f"/><text x="443" y="42" class="navOn">Requirements</text>
+  <text x="572" y="42" class="nav">Memory</text><text x="646" y="42" class="nav">Sessions</text><text x="728" y="42" class="nav">Templates</text>
+  <text x="822" y="42" class="nav">Search</text><text x="890" y="42" class="nav">Health</text>
+  <rect x="1132" y="18" width="190" height="36" rx="6" fill="#f6f8fa"/><text x="1151" y="41" class="txt">Workspace: McpServer</text>
+  <rect x="1360" y="18" width="105" height="36" rx="6" fill="#f6f8fa"/><text x="1378" y="41" class="txt">Agent Chat</text><text x="1490" y="42" class="navOn">Sign in</text>
+  <rect x="0" y="72" width="236" height="928" class="surface"/><line x1="236" y1="72" x2="236" y2="1000" class="line"/>
+  <text x="20" y="108" class="h2">Requirements</text><text x="20" y="126" class="small">Workspace-scoped management</text>
+      <text x="28" y="147" class="side">Overview</text><rect x="10" y="167" width="216" height="34" rx="6" fill="#ddf4ff" stroke="#54aeff"/>
+      <text x="28" y="189" class="sideOn">Catalog</text>
+      <text x="28" y="231" class="side">Traceability</text>
+      <text x="28" y="273" class="side">Layers</text>
+      <text x="28" y="315" class="side">Recovery</text>
+      <text x="28" y="357" class="side">Documents</text>
+      <text x="28" y="399" class="side">Audit</text>
+  <rect x="14" y="874" width="208" height="104" rx="6" class="softGray"/><text x="28" y="900" class="small">ACTIVE SCOPE</text><text x="28" y="923" class="h3">McpServer</text>
+  <text x="28" y="946" class="small">Layer: workspace-default</text><circle cx="31" cy="962" r="5" fill="#1f883d"/><text x="44" y="967" class="small">Backend connected</text>
+  <g transform="translate(260 96)">
+  <text x="0" y="0" class="h1">Requirement catalog</text><text x="0" y="27" class="small">Search, filter, compare, and manage requirement records</text>
+  <rect x="1200" y="-6" width="116" height="34" rx="6" class="btnGreen"/><text x="1222" y="16" class="white txt">New requirement</text>
+  <g transform="translate(0 53)"><rect width="124" height="38" rx="6" class="tabOn"/><text x="29" y="24" class="h3">Functional 42</text><rect x="124" width="130" height="38" class="tabOff"/><text x="149" y="24" class="txt">Technical 67</text><rect x="254" width="112" height="38" class="tabOff"/><text x="281" y="24" class="txt">Tests 88</text></g>
+  <rect x="0" y="103" width="1316" height="70" rx="8" class="panel"/><rect x="18" y="120" width="410" height="36" rx="6" class="field"/><text x="34" y="143" class="small">Search ID, title, body, or acceptance criteria</text>
+  <rect x="442" y="120" width="150" height="36" rx="6" class="field"/><text x="459" y="143" class="txt">Status: all ▾</text><rect x="604" y="120" width="166" height="36" rx="6" class="field"/><text x="621" y="143" class="txt">Coverage: all ▾</text>
+  <rect x="782" y="120" width="174" height="36" rx="6" class="field"/><text x="799" y="143" class="txt">Scope start: all ▾</text><text x="1198" y="143" class="small">42 results</text>
+  <rect x="0" y="190" width="1316" height="584" rx="8" class="panel"/>
+  <rect x="18" y="210" width="16" height="16" class="field"/><text x="54" y="223" class="small">ID</text><text x="210" y="223" class="small">TITLE</text><text x="640" y="223" class="small">COVERAGE</text><text x="800" y="223" class="small">SCOPE START</text><text x="1010" y="223" class="small">UPDATED</text><line x1="18" y1="236" x2="1298" y2="236" class="line"/>
+  <rect x="18" y="260" width="16" height="16" class="field"/><text x="54" y="273" class="link txt">FR-REQ-001</text><text x="210" y="263" class="h3">Manage requirement records</text><text x="210" y="283" class="small">Authorized users can create, edit, and delete…</text><rect x="640" y="252" width="122" height="30" rx="15" class="softGreen"/><text x="662" y="272" class="small green">3 TR · 5 TEST</text><text x="800" y="273" class="txt">layer-1</text><text x="1010" y="273" class="small">12:42 PM</text><rect x="1200" y="251" width="78" height="32" rx="6" class="btn"/><text x="1225" y="272" class="txt">Open</text>
+  <line x1="18" y1="302" x2="1298" y2="302" class="line"/><rect x="18" y="326" width="16" height="16" class="field"/><text x="54" y="339" class="link txt">FR-REQ-014</text><text x="210" y="329" class="h3">Ingest requirements documents</text><text x="210" y="349" class="small">Users ingest markdown or wiki source directly…</text><rect x="640" y="318" width="122" height="30" rx="15" class="softAmber"/><text x="661" y="338" class="small amber">Missing TR</text><text x="800" y="339" class="txt">layer-1</text><text x="1010" y="339" class="small">11:58 AM</text><rect x="1200" y="317" width="78" height="32" rx="6" class="btn"/><text x="1225" y="338" class="txt">Open</text>
+  <line x1="18" y1="368" x2="1298" y2="368" class="line"/><rect x="18" y="392" width="16" height="16" class="field"/><text x="54" y="405" class="link txt">FR-REQ-021</text><text x="210" y="395" class="h3">Resolve effective requirements</text><text x="210" y="415" class="small">Ordered layers produce a deterministic view…</text><rect x="640" y="384" width="122" height="30" rx="15" class="softGreen"/><text x="662" y="404" class="small green">2 TR · 3 TEST</text><text x="800" y="405" class="txt">base layer</text><text x="1010" y="405" class="small">Yesterday</text><rect x="1200" y="383" width="78" height="32" rx="6" class="btn"/><text x="1225" y="404" class="txt">Open</text>
+  <line x1="18" y1="434" x2="1298" y2="434" class="line"/><rect x="18" y="458" width="16" height="16" class="field"/><text x="54" y="471" class="link txt">FR-REQ-034</text><text x="210" y="461" class="h3">Recover requirement records safely</text><text x="210" y="481" class="small">Recovery supports dry-run and idempotent atomic apply…</text><rect x="640" y="450" width="122" height="30" rx="15" class="softRed"/><text x="658" y="470" class="small red">Test gap</text><text x="800" y="471" class="txt">layer-1</text><text x="1010" y="471" class="small">Nov 15</text><rect x="1200" y="449" width="78" height="32" rx="6" class="btn"/><text x="1225" y="470" class="txt">Open</text>
+  <rect x="18" y="708" width="1280" height="48" rx="6" class="softGray"/><text x="36" y="738" class="small">Selected rows can update priority, status, or scope through mixed atomic batch; hard delete remains a per-record confirmation.</text></g>
+</svg>
