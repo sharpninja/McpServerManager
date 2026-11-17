@@ -1,0 +1,31 @@
+digraph DirectorCompatibilityChanges {
+  graph [label="C4 Component View - Director Compatibility Boundary", labelloc=t, fontsize=24, fontname="Segoe UI", bgcolor="white", pad=0.35, nodesep=0.65, ranksep=0.9, rankdir=LR, compound=true];
+  node [shape=box, style="rounded,filled", fontname="Segoe UI", fontsize=10.5, margin="0.2,0.14", color="#1f2937", penwidth=1.5];
+  edge [fontname="Segoe UI", fontsize=8.5, color="#4b5563", fontcolor="#374151", arrowsize=0.72];
+
+  subgraph cluster_director {
+    label="Director CLI and TUI [Container]"; fontsize=16; fontname="Segoe UI Semibold"; color="#64748b"; style="rounded";
+    shell [label="Director Shell\n[Existing component]\nCLI commands and Terminal.Gui screens", fillcolor="#438dd5", fontcolor="white"];
+    composition [label="Director Composition Root\n[Existing component - changed if migrated]", fillcolor="#ffe8cc", color="#c2410c"];
+    adapter [label="Current Director Requirements Adapter\n[Existing component - migration impact]\nBasic CRUD/mapping/generation; assignment debt", fillcolor="#ffe8cc", color="#c2410c"];
+    composition -> shell [label="registers"];
+    composition -> adapter [label="registers"];
+  }
+
+  subgraph cluster_core {
+    label="Shared UI Application Core [Container]"; fontsize=16; fontname="Segoe UI Semibold"; color="#64748b"; style="rounded";
+    oldport [label="IRequirementsApiClient\n[Current compatibility interface]", fillcolor="#ffe8cc", color="#c2410c"];
+    newports [label="Interface-segregated Requirements Ports\n[New components]\nCatalog, traceability, layers, recovery, docs,\nuse cases, audit, identifier generation", shape=hexagon, fillcolor="#fff3bf", color="#b7791f", style="dashed,filled"];
+    vms [label="Reusable Requirements ViewModels\n[New shared components]", fillcolor="#fff3bf", color="#b7791f", style="dashed,filled"];
+  }
+
+  qbrain [label="QBrain HTTP API\n[External current dependency]", fillcolor="#6b7280", fontcolor="white"];
+  decision [label="Pending architecture decision\nMigrate Director in the first slice, or preserve it\non IRequirementsApiClient until Web is complete?", shape=note, fillcolor="#ffd8d8", color="#b91c1c", fontcolor="#7f1d1d"];
+
+  shell -> vms [label="can bind shared ViewModels", style=dashed, color="#b7791f"];
+  adapter -> oldport [label="implements today"];
+  newports -> adapter [label="future implementation option", style=dashed, color="#b7791f"];
+  adapter -> qbrain [label="typed client calls"];
+  decision -> composition [label="controls registration strategy", style=dashed, color="#b91c1c"];
+  decision -> newports [style=dashed, color="#b91c1c"];
+}

@@ -1,0 +1,47 @@
+digraph ContainerChanges {
+  graph [label="C4 Container View - Containers Affected by the Plan", labelloc=t, fontsize=24, fontname="Segoe UI", bgcolor="white", pad=0.35, nodesep=0.6, ranksep=0.9, rankdir=LR, compound=true];
+  node [shape=box, style="rounded,filled", fontname="Segoe UI", fontsize=11, margin="0.2,0.14", color="#1f2937", penwidth=1.5];
+  edge [fontname="Segoe UI", fontsize=9, color="#4b5563", fontcolor="#374151", arrowsize=0.75];
+
+  subgraph cluster_clients {
+    label="McpServerManager Management Clients"; fontsize=15; fontname="Segoe UI Semibold"; color="#94a3b8"; style="rounded";
+    linux [label="Linux Web Host\n[Container - current context]\nASP.NET Core interactive server", fillcolor="#438dd5", fontcolor="white"];
+    hybrid [label="Windows Blazor Hybrid Host\n[Container - current context]\nMAUI + BlazorWebView", fillcolor="#438dd5", fontcolor="white"];
+    web [label="Shared Web Runtime\n[Container - changed]\nAdds Requirements pages and host adapters", fillcolor="#ffe8cc", color="#c2410c", penwidth=2.2];
+    core [label="Shared UI Application Core\n[Container - changed]\nAdds domain DTOs, CQRS, ports, handlers,\noperation state, and reusable ViewModels", fillcolor="#ffe8cc", color="#c2410c", penwidth=2.2];
+    director [label="Director CLI and TUI\n[Container - compatibility impact]\nMust remain independent of Web", fillcolor="#ffe8cc", color="#c2410c", penwidth=2.2];
+
+    linux -> web [label="hosts"];
+    hybrid -> web [label="hosts"];
+    web -> core [label="binds ViewModels and dispatches CQRS", style=dashed, color="#b7791f"];
+    director -> core [label="continues consuming shared contracts", style=dashed, color="#b7791f"];
+  }
+
+  subgraph cluster_qbrain {
+    label="QBrain.AI MCP Server"; fontsize=15; fontname="Segoe UI Semibold"; color="#94a3b8"; style="rounded";
+    qapi [label="QBrain HTTP API\n[Container - reused]", fillcolor="#6b7280", fontcolor="white"];
+    reqsvc [label="Requirements Service\n[Container - reused]\nFR/TR/TEST, mappings, layers, recovery, docs", fillcolor="#6b7280", fontcolor="white"];
+    ucsvc [label="Use Case Service\n[Container - reused]\nAggregates, Realizes, coverage, diagrams", fillcolor="#6b7280", fontcolor="white"];
+    wssvc [label="Workspace Service\n[Container - reused]\nCurrent requirement layer selection", fillcolor="#6b7280", fontcolor="white"];
+    auditsvc [label="Requirements Audit Query Service\n[Container - proposed gap]\nDurable cross-operation query", fillcolor="#ffd8d8", color="#b91c1c", fontcolor="#7f1d1d", style="dashed,filled", penwidth=2];
+    store [label="Workspace Data Store\n[Container - reused]", shape=cylinder, fillcolor="#6b7280", fontcolor="white"];
+
+    qapi -> reqsvc;
+    qapi -> ucsvc;
+    qapi -> wssvc;
+    qapi -> auditsvc [style=dashed, color="#b91c1c"];
+    reqsvc -> store;
+    ucsvc -> store;
+    wssvc -> store;
+    auditsvc -> store [style=dashed, color="#b91c1c"];
+  }
+
+  subgraph cluster_quadbrain {
+    label="QuadBrain Service"; fontsize=15; fontname="Segoe UI Semibold"; color="#94a3b8"; style="rounded";
+    chat [label="Chat Completions API\n[Container - new dependency]\nPOST /v1/chat/completions", fillcolor="#fff3bf", color="#b7791f", style="dashed,filled"];
+  }
+
+  web -> qapi [label="active workspace + bearer/API key\nHTTPS/JSON", style=dashed, color="#b7791f"];
+  web -> chat [label="blank-ID candidate generation", style=dashed, color="#b7791f"];
+  core -> web [label="service ports resolve to Web adapters", style=dashed, color="#b7791f", constraint=false];
+}

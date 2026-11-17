@@ -1,0 +1,36 @@
+digraph QBrainQuadBrainChanges {
+  graph [label="C4 Component/Container View - QBrain and QuadBrain Dependencies", labelloc=t, fontsize=24, fontname="Segoe UI", bgcolor="white", pad=0.35, nodesep=0.6, ranksep=0.85, rankdir=LR, compound=true];
+  node [shape=box, style="rounded,filled", fontname="Segoe UI", fontsize=10.5, margin="0.18,0.12", color="#1f2937", penwidth=1.5];
+  edge [fontname="Segoe UI", fontsize=8.5, color="#4b5563", fontcolor="#374151", arrowsize=0.72];
+
+  webcontext [label="WebMcpContext\n[Existing Web component]\nActive workspace + identity", fillcolor="#438dd5", fontcolor="white"];
+  idadapter [label="QuadBrain Identifier Adapter\n[New Web component]", fillcolor="#fff3bf", color="#b7791f", style="dashed,filled"];
+
+  subgraph cluster_qbrain {
+    label="QBrain.AI MCP Server [External Software System]"; fontsize=16; fontname="Segoe UI Semibold"; color="#64748b"; style="rounded";
+    api [label="QBrain HTTP API\n[Existing container - reused]", fillcolor="#6b7280", fontcolor="white"];
+    req [label="Requirements Service\n[Existing container - newly consumed breadth]\nCatalog, criteria, mappings, layers, recovery, docs", fillcolor="#ffe8cc", color="#c2410c"];
+    uc [label="Use Case Service\n[Existing container - newly consumed]\nAggregates, Realizes, coverage, graph, diagrams", fillcolor="#ffe8cc", color="#c2410c"];
+    ws [label="Workspace Service\n[Existing container - newly consumed]\nCurrent requirement-layer selection", fillcolor="#ffe8cc", color="#c2410c"];
+    audit [label="Requirements Audit Query Service\n[Missing proposed container]\nAuthoritative durable cross-operation query", fillcolor="#ffd8d8", color="#b91c1c", fontcolor="#7f1d1d", style="dashed,filled", penwidth=2];
+    data [label="QBrain Workspace Data Store\n[Existing container]", shape=cylinder, fillcolor="#6b7280", fontcolor="white"];
+
+    api -> req [label="routes"];
+    api -> uc [label="routes"];
+    api -> ws [label="routes"];
+    api -> audit [label="must route", style=dashed, color="#b91c1c"];
+    req -> data;
+    uc -> data;
+    ws -> data;
+    audit -> data [label="durable event query", style=dashed, color="#b91c1c"];
+  }
+
+  subgraph cluster_quad {
+    label="QuadBrain Service [External Software System]"; fontsize=16; fontname="Segoe UI Semibold"; color="#64748b"; style="rounded";
+    chat [label="Chat Completions API\n[Existing container - new dependency]\nReturns one editable candidate ID", fillcolor="#fff3bf", color="#b7791f", style="dashed,filled"];
+  }
+
+  webcontext -> api [label="workspace-scoped HTTPS/JSON", style=dashed, color="#b7791f"];
+  idadapter -> chat [label="POST /v1/chat/completions", style=dashed, color="#b7791f"];
+  idadapter -> api [label="validates grammar/collision via normal QBrain flow", style=dashed, color="#b7791f"];
+}

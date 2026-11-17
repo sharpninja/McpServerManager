@@ -1,0 +1,35 @@
+digraph UiCoreComponentsChanges {
+  graph [label="C4 Component View - Shared UI.Core Requirements Changes", labelloc=t, fontsize=24, fontname="Segoe UI", bgcolor="white", pad=0.35, nodesep=0.55, ranksep=0.72, rankdir=TB, compound=true];
+  node [shape=box, style="rounded,filled", fontname="Segoe UI", fontsize=10.2, margin="0.18,0.12", color="#1f2937", penwidth=1.5];
+  edge [fontname="Segoe UI", fontsize=8.2, color="#4b5563", fontcolor="#374151", arrowsize=0.7];
+
+  subgraph cluster_core {
+    label="Shared UI Application Core [Container]"; fontsize=16; fontname="Segoe UI Semibold"; color="#64748b"; style="rounded";
+    dispatcher [label="CQRS Dispatcher\n[Existing component - reused]", fillcolor="#438dd5", fontcolor="white"];
+    workspace [label="WorkspaceContextViewModel\n[Existing component - reused]", fillcolor="#438dd5", fontcolor="white"];
+    oldcontracts [label="Current Requirements Contracts and Port\n[Changed / migration source]\nLossy FR/TR/TEST DTOs + IRequirementsApiClient", fillcolor="#ffe8cc", color="#c2410c"];
+    domain [label="Target Requirements Domain Contracts\n[New component]\nRequirements, criteria, layers, recovery, docs,\nuse cases, diagrams, audit, typed failures", fillcolor="#fff3bf", color="#b7791f", style="dashed,filled"];
+    messages [label="Target Requirements CQRS Messages\n[New component]\nCommands and queries; no UI/HTTP types", fillcolor="#fff3bf", color="#b7791f", style="dashed,filled"];
+    handlers [label="Target Requirements Handlers\n[New component]\nBehavior, authorization, validation, refresh", fillcolor="#fff3bf", color="#b7791f", style="dashed,filled"];
+    ports [label="Target Requirements Service Ports\n[New component]\nInterface-segregated host boundaries", shape=hexagon, fillcolor="#fff3bf", color="#b7791f", style="dashed,filled"];
+    vms [label="Reusable Requirements ViewModels\n[New component]\nBindable UI state and CQRS dispatch only", fillcolor="#fff3bf", color="#b7791f", style="dashed,filled"];
+    opstate [label="Requirements Operation State\n[New component]\nLoading, empty, stale, disconnected, partial,\nvalidation, permission, conflict, retry", fillcolor="#fff3bf", color="#b7791f", style="dashed,filled"];
+
+    vms -> messages [label="constructs and projects", style=dashed, color="#b7791f"];
+    vms -> opstate [label="exposes", style=dashed, color="#b7791f"];
+    vms -> workspace [label="reads workspace + change version", style=dashed, color="#b7791f"];
+    messages -> dispatcher [label="dispatches through", style=dashed, color="#b7791f"];
+    dispatcher -> handlers [label="routes to", style=dashed, color="#b7791f"];
+    handlers -> ports [label="depends on", style=dashed, color="#b7791f"];
+    handlers -> domain [label="consumes and returns", style=dashed, color="#b7791f"];
+    domain -> oldcontracts [label="expands/replaces without duplicate behavior", style=dashed, color="#b7791f"];
+  }
+
+  web [label="Web Requirements Pages\n[External container component]", fillcolor="#fff3bf", color="#b7791f", style="dashed,filled"];
+  webadapters [label="Web Host Adapters\n[External implementations]", fillcolor="#fff3bf", color="#b7791f", style="dashed,filled"];
+  director [label="Director Requirements Adapter\n[Compatibility consumer]", fillcolor="#ffe8cc", color="#c2410c"];
+
+  web -> vms [label="binds", style=dashed, color="#b7791f"];
+  ports -> webadapters [label="resolved by Web", style=dashed, color="#b7791f"];
+  ports -> director [label="optional parity migration; decision pending", style=dashed, color="#b7791f"];
+}

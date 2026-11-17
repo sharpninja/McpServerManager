@@ -1,0 +1,32 @@
+digraph WebComponentsChanges {
+  graph [label="C4 Component View - Shared Web Runtime Changes", labelloc=t, fontsize=24, fontname="Segoe UI", bgcolor="white", pad=0.35, nodesep=0.55, ranksep=0.85, rankdir=LR, compound=true];
+  node [shape=box, style="rounded,filled", fontname="Segoe UI", fontsize=10.5, margin="0.18,0.12", color="#1f2937", penwidth=1.5];
+  edge [fontname="Segoe UI", fontsize=8.5, color="#4b5563", fontcolor="#374151", arrowsize=0.72];
+
+  subgraph cluster_web {
+    label="Shared Web Runtime [Container]"; fontsize=16; fontname="Segoe UI Semibold"; color="#64748b"; style="rounded";
+    shell [label="Shared Application Shell\n[Existing component - changed navigation]", fillcolor="#ffe8cc", color="#c2410c"];
+    composition [label="Web Composition Root\n[Existing component - changed registrations]", fillcolor="#ffe8cc", color="#c2410c"];
+    context [label="WebMcpContext\n[Existing component - reused]\nActive workspace and identity", fillcolor="#438dd5", fontcolor="white"];
+    reqshell [label="Requirements Shell and Navigation\n[New component]\nRoutes, secondary navigation, shared state", fillcolor="#fff3bf", color="#b7791f", style="dashed,filled"];
+    pages [label="Requirements Feature Pages\n[New component]\nThin Razor views only", fillcolor="#fff3bf", color="#b7791f", style="dashed,filled"];
+    adapters [label="Web Requirements Host Adapters\n[New component]\nTransport and host mapping", fillcolor="#fff3bf", color="#b7791f", style="dashed,filled"];
+    idadapter [label="QuadBrain Identifier Adapter\n[New component]\nIRequirementIdentifierGenerator", fillcolor="#fff3bf", color="#b7791f", style="dashed,filled"];
+
+    shell -> reqshell [label="hosts navigation", style=dashed, color="#b7791f"];
+    reqshell -> pages [label="routes", style=dashed, color="#b7791f"];
+    composition -> adapters [label="registers", style=dashed, color="#b7791f"];
+    composition -> idadapter [label="registers", style=dashed, color="#b7791f"];
+    adapters -> context [label="uses active-workspace client", style=dashed, color="#b7791f"];
+  }
+
+  uicore [label="Shared UI Application Core\n[Changed container]\nReusable ViewModels, CQRS, and service ports", fillcolor="#ffe8cc", color="#c2410c", penwidth=2];
+  qbrain [label="QBrain HTTP API\n[External current dependency]", fillcolor="#6b7280", fontcolor="white"];
+  quadbrain [label="QuadBrain Chat Completions\n[External new dependency]", fillcolor="#fff3bf", color="#b7791f", style="dashed,filled"];
+
+  pages -> uicore [label="binds ViewModels; dispatches CQRS", style=dashed, color="#b7791f"];
+  uicore -> adapters [label="resolves requirement service ports", style=dashed, color="#b7791f"];
+  uicore -> idadapter [label="resolves identifier generator", style=dashed, color="#b7791f"];
+  context -> qbrain [label="HTTPS/JSON"];
+  idadapter -> quadbrain [label="POST /v1/chat/completions", style=dashed, color="#b7791f"];
+}

@@ -38,13 +38,13 @@
   <rect x="14" y="874" width="208" height="104" rx="6" class="softGray"/><text x="28" y="900" class="small">ACTIVE SCOPE</text><text x="28" y="923" class="h3">McpServer</text>
   <text x="28" y="946" class="small">Layer: workspace-default</text><circle cx="31" cy="962" r="5" fill="#1f883d"/><text x="44" y="967" class="small">Backend connected</text>
   <g transform="translate(260 96)">
-  <text x="0" y="0" class="h1">Requirements Management subsystem</text><text x="0" y="27" class="small">Information architecture, governance boundaries, and review coverage</text>
+  <text x="0" y="0" class="h1">Requirements Management vision</text><text x="0" y="27" class="small">One workspace-scoped console over QBrain requirements, use cases, diagrams, traceability, recovery, and documents</text>
   <rect x="0" y="54" width="870" height="118" rx="8" class="panel"/><text x="20" y="84" class="h2">Primary journey</text>
   <rect x="20" y="105" width="120" height="42" rx="6" class="softBlue"/><text x="44" y="131" class="h3">Discover</text>
   <text x="150" y="131" class="h2 muted">→</text><rect x="176" y="105" width="120" height="42" rx="6" class="softBlue"/><text x="207" y="131" class="h3">Author</text>
   <text x="306" y="131" class="h2 muted">→</text><rect x="332" y="105" width="120" height="42" rx="6" class="softBlue"/><text x="361" y="131" class="h3">Trace</text>
   <text x="462" y="131" class="h2 muted">→</text><rect x="488" y="105" width="120" height="42" rx="6" class="softBlue"/><text x="517" y="131" class="h3">Validate</text>
-  <text x="618" y="131" class="h2 muted">→</text><rect x="644" y="105" width="202" height="42" rx="6" class="softGreen"/><text x="677" y="131" class="h3">Publish / Recover</text>
+  <text x="618" y="131" class="h2 muted">→</text><rect x="644" y="105" width="202" height="42" rx="6" class="softGreen"/><text x="674" y="131" class="h3">Diagram / Publish</text>
   <rect x="894" y="54" width="422" height="118" rx="8" class="panel"/><text x="914" y="84" class="h2">Shared invariants</text>
   <text x="914" y="111" class="txt">• Workspace and current layer stay visible</text><text x="914" y="135" class="txt">• UI mirrors QBrain field and scope semantics</text><text x="914" y="159" class="txt">• Proposed capabilities are labeled explicitly</text>
   <text x="0" y="214" class="h2">Subsystem areas</text>
@@ -59,8 +59,8 @@
     <rect x="428" width="408" height="154" rx="8" class="panel"/><text x="446" y="30" class="h2">Documents</text><text x="446" y="56" class="small">Direct ingest and portable generation</text><text x="446" y="87" class="txt">Markdown/wiki ingest applies directly</text><text x="446" y="113" class="txt">Generate FR/TR/TEST/mapping/matrix/all</text>
     <rect x="856" width="460" height="154" rx="8" class="softAmber"/><text x="874" y="30" class="h2">Audit — proposed API gap</text><text x="874" y="56" class="small">Not exposed by the current QBrain controller</text><text x="874" y="87" class="txt">Recovery-run lookup exists today</text><text x="874" y="113" class="txt">General mutation history needs a new endpoint</text>
   </g>
-  <rect x="0" y="596" width="1316" height="150" rx="8" class="softAmber"/><text x="20" y="626" class="h2">Reviewer focus</text>
-  <text x="20" y="654" class="txt">1. Can a user always tell which workspace and layer they are changing?</text><text x="20" y="680" class="txt">2. Are coverage gaps actionable without losing context?</text>
-  <text x="20" y="706" class="txt">3. Is direct ingest clearly distinguished from dry-run recovery?</text><text x="700" y="654" class="txt">4. Are read-only, disconnected, deferred, empty, and conflict states explicit?</text>
-  <text x="700" y="680" class="txt">5. Does the dense desktop layout still preserve clear hierarchy and keyboard flow?</text></g>
+  <rect x="0" y="596" width="1316" height="150" rx="8" class="softBlue"/><text x="20" y="626" class="h2">Vision and boundaries</text>
+  <text x="20" y="654" class="txt">1. Author FR/TR/TEST records and their structured acceptance criteria.</text><text x="20" y="680" class="txt">2. Model use cases, actors, flows, Realizes links, and persisted UML graphs.</text>
+  <text x="20" y="706" class="txt">3. See requirements, acceptance criteria, use cases, diagrams, and tests in one trace.</text><text x="700" y="654" class="txt">4. Use recovery only for exceptional bulk repair—not routine editing.</text>
+  <text x="700" y="680" class="txt">5. Keep QBrain authoritative; label missing APIs and client estimates explicitly.</text></g>
 </svg>

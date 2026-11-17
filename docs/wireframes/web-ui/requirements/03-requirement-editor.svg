@@ -38,10 +38,10 @@
   <rect x="14" y="874" width="208" height="104" rx="6" class="softGray"/><text x="28" y="900" class="small">ACTIVE SCOPE</text><text x="28" y="923" class="h3">McpServer</text>
   <text x="28" y="946" class="small">Layer: workspace-default</text><circle cx="31" cy="962" r="5" fill="#1f883d"/><text x="44" y="967" class="small">Backend connected</text>
   <g transform="translate(260 96)">
-  <text x="0" y="0" class="h1">Edit functional requirement</text><text x="0" y="27" class="small">FR-REQ-014 · Scope starts at layer-1 · Workspace McpServer</text>
-  <rect x="1052" y="-6" width="82" height="34" rx="6" class="btn"/><text x="1070" y="16" class="txt">Cancel</text><rect x="1146" y="-6" width="84" height="34" rx="6" class="btn"/><text x="1164" y="16" class="txt">Preview</text><rect x="1242" y="-6" width="74" height="34" rx="6" class="btnGreen"/><text x="1262" y="16" class="white txt">Save</text>
+  <text x="0" y="0" class="h1">New functional requirement</text><text x="0" y="27" class="small">Choose an ID or ask the QuadBrain service to create one before requirement creation</text>
+  <rect x="1018" y="-6" width="82" height="34" rx="6" class="btn"/><text x="1036" y="16" class="txt">Cancel</text><rect x="1112" y="-6" width="126" height="34" rx="6" class="btn"/><text x="1130" y="16" class="txt">Ask QuadBrain</text><rect x="1250" y="-6" width="66" height="34" rx="6" class="btnGreen"/><text x="1267" y="16" class="white txt">Create</text>
   <rect x="0" y="54" width="880" height="720" rx="8" class="panel"/><text x="20" y="86" class="h2">Requirement</text>
-  <text x="20" y="122" class="h3">ID</text><rect x="20" y="136" width="270" height="40" rx="6" class="softGray"/><text x="36" y="162" class="code">FR-REQ-014</text>
+  <text x="20" y="122" class="h3">ID</text><text x="218" y="122" class="small">Editable · optional until submit</text><rect x="20" y="136" width="270" height="40" rx="6" class="field"/><text x="36" y="162" class="small">Leave blank for QuadBrain</text>
   <text x="312" y="122" class="h3">Title</text><rect x="312" y="136" width="548" height="40" rx="6" class="field"/><text x="328" y="162" class="txt">Ingest requirements documents</text>
   <text x="20" y="212" class="h3">Description</text><rect x="20" y="226" width="840" height="196" rx="6" class="field"/><rect x="20" y="226" width="840" height="38" rx="6" class="softGray"/><text x="38" y="251" class="h3">Write</text><text x="96" y="251" class="txt">Preview</text>
   <text x="38" y="294" class="code">Authorized users can ingest Markdown or wiki documents.</text><text x="38" y="320" class="code">The service synchronizes parsed FR, TR, TEST, and mapping</text><text x="38" y="346" class="code">records and returns counts, warnings, and format selection.</text>
@@ -59,6 +59,6 @@
   <rect x="900" y="404" width="416" height="238" rx="8" class="panel"/><text x="920" y="436" class="h2">Traceability</text>
   <text x="920" y="472" class="small">MAPPING ROW · FR-REQ-014</text><rect x="920" y="486" width="376" height="44" rx="6" class="softAmber"/><text x="936" y="513" class="amber txt">trIds: [] · testIds: []</text>
   <rect x="920" y="544" width="180" height="36" rx="6" class="btn"/><text x="940" y="567" class="txt">Edit TR links</text><rect x="1112" y="544" width="184" height="36" rx="6" class="btn"/><text x="1131" y="567" class="txt">Edit TEST links</text>
-  <text x="920" y="614" class="link small">Copy acceptance criteria from TODO</text><text x="1168" y="614" class="small">Updated 12:42 PM</text>
-  <rect x="900" y="660" width="416" height="114" rx="8" class="softRed"/><text x="920" y="690" class="h3 red">Danger zone</text><text x="920" y="715" class="small">QBrain delete removes this requirement; confirm the exact ID.</text><rect x="920" y="730" width="130" height="30" rx="6" class="btnRed"/><text x="940" y="750" class="white txt">Delete FR</text></g>
+  <text x="920" y="614" class="link small">Copy acceptance criteria from TODO</text><text x="1152" y="614" class="link small">Manage related UCs</text>
+  <rect x="900" y="660" width="416" height="114" rx="8" class="softBlue"/><text x="920" y="690" class="h3">Blank-ID flow</text><text x="920" y="715" class="small">Web asks QuadBrain chat to create a canonical ID.</text><text x="920" y="737" class="small">Validate kind shape and uniqueness; keep the result editable.</text><text x="920" y="759" class="small">Confirm the generated ID, then call QBrain requirement create.</text></g>
 </svg>

@@ -20,17 +20,17 @@
 <rect x="388" y="72" width="166" height="36" rx="6" class="field"/><text x="404" y="95" class="txt">Coverage: gaps ▾</text><rect x="570" y="72" width="180" height="36" rx="6" class="field"/><text x="586" y="95" class="txt">Layer: effective ▾</text>
 <rect x="776" y="72" width="136" height="36" rx="6" class="softRed"/><text x="797" y="95" class="small red">12 open gaps</text><rect x="924" y="72" width="132" height="36" rx="6" class="softGreen"/><text x="947" y="95" class="small green">38 complete</text>
 <rect x="0" y="144" width="1316" height="630" rx="8" class="panel"/>
-<rect x="0" y="144" width="1316" height="48" rx="8" class="softGray"/><text x="20" y="174" class="small">FUNCTIONAL REQUIREMENT</text><text x="390" y="174" class="small">TECHNICAL REQUIREMENTS</text><text x="790" y="174" class="small">TEST REQUIREMENTS</text><text x="1132" y="174" class="small">STATUS</text>
-<text x="20" y="226" class="link h3">FR-REQ-014</text><text x="20" y="248" class="small">Import validated documents</text>
+<rect x="0" y="144" width="1316" height="48" rx="8" class="softGray"/><text x="20" y="174" class="small">FR · ACCEPTANCE CRITERIA · USE CASES</text><text x="390" y="174" class="small">TECHNICAL REQUIREMENTS</text><text x="790" y="174" class="small">TEST REQUIREMENTS</text><text x="1132" y="174" class="small">STATUS</text>
+<text x="20" y="226" class="link h3">FR-REQ-014</text><text x="20" y="248" class="small">Ingest requirements documents</text><text x="20" y="270" class="small amber">AC 1/3 · UC 17 Realizes</text>
 <rect x="390" y="207" width="342" height="58" rx="6" class="softAmber"/><text x="408" y="232" class="h3 amber">No technical requirement</text><text x="408" y="251" class="small">Direct coverage path is broken</text>
 <text x="790" y="226" class="small muted">testIds: []</text><rect x="1132" y="208" width="126" height="32" rx="16" class="softRed"/><text x="1160" y="229" class="small red">Gap</text><rect x="1132" y="246" width="144" height="32" rx="6" class="btn"/><text x="1150" y="267" class="txt">Edit mapping</text>
 <line x1="20" y1="294" x2="1296" y2="294" class="line"/>
-<text x="20" y="330" class="link h3">FR-REQ-021</text><text x="20" y="352" class="small">Resolve effective requirements</text>
+<text x="20" y="330" class="link h3">FR-REQ-021</text><text x="20" y="352" class="small">Resolve effective requirements</text><text x="20" y="382" class="small green">AC 3/3 · UC 4, UC 11 Realize</text>
 <rect x="390" y="311" width="342" height="48" rx="6" class="softBlue"/><text x="408" y="340" class="link txt">TR-REQ-008 · deterministic merge</text>
 <rect x="790" y="311" width="304" height="48" rx="6" class="softGreen"/><text x="808" y="340" class="link txt">TEST-REQ-012 · precedence</text><rect x="1132" y="313" width="126" height="32" rx="16" class="softGreen"/><text x="1154" y="334" class="small green">Complete</text>
 <rect x="390" y="370" width="342" height="48" rx="6" class="softBlue"/><text x="408" y="399" class="link txt">TR-REQ-011 · scope resolution</text><rect x="790" y="370" width="304" height="48" rx="6" class="softAmber"/><text x="808" y="399" class="amber txt">No TEST mapped</text><rect x="1132" y="372" width="126" height="32" rx="16" class="softAmber"/><text x="1154" y="393" class="small amber">Partial</text>
 <line x1="20" y1="442" x2="1296" y2="442" class="line"/>
-<text x="20" y="478" class="link h3">FR-REQ-034</text><text x="20" y="500" class="small">Recover inconsistent state safely</text>
+<text x="20" y="478" class="link h3">FR-REQ-034</text><text x="20" y="500" class="small">Recover inconsistent state safely</text><text x="20" y="538" class="small green">AC 2/2 · UC 9, UC 12 Realize</text>
 <rect x="390" y="459" width="342" height="48" rx="6" class="softBlue"/><text x="408" y="488" class="link txt">TR-REQ-019 · atomic upsert</text><rect x="790" y="459" width="304" height="48" rx="6" class="softGreen"/><text x="808" y="488" class="link txt">TEST-REQ-031 · key conflict rejection</text><rect x="1132" y="461" width="126" height="32" rx="16" class="softGreen"/><text x="1154" y="482" class="small green">Complete</text>
 <rect x="790" y="518" width="304" height="48" rx="6" class="softGreen"/><text x="808" y="547" class="link txt">TEST-REQ-032 · idempotent replay</text>
 <line x1="20" y1="590" x2="1296" y2="590" class="line"/>

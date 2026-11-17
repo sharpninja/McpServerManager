@@ -1,0 +1,87 @@
+digraph UseCaseDynamics {
+  graph [label="C4 Dynamic Summary - Requirements Management Use Cases", labelloc=t, fontsize=24, fontname="Segoe UI", bgcolor="white", pad=0.35, nodesep=0.28, ranksep=0.48, rankdir=LR, compound=true, newrank=true];
+  node [shape=box, style="rounded,filled", fontname="Segoe UI", fontsize=9.5, margin="0.16,0.1", color="#b7791f", fillcolor="#fff3bf", penwidth=1.4];
+  edge [fontname="Segoe UI", fontsize=7.8, color="#b7791f", fontcolor="#7c5a12", arrowsize=0.65, style=dashed];
+
+  subgraph cluster_uc30 {
+    label="UC 10230 - Author and maintain a requirement"; fontsize=11; fontname="Segoe UI Semibold"; color="#d6b45f"; style="rounded,dashed";
+    u30a [label="Author"];
+    u30p [label="Requirements pages\nEditor state"];
+    u30c [label="UI.Core\nCQRS + catalog port"];
+    u30i [label="QuadBrain adapter\n(blank ID only)"];
+    u30q [label="QBrain\nvalidated atomic save", fillcolor="#6b7280", fontcolor="white", color="#374151", style="rounded,filled"];
+    u30a -> u30p [label="1"];
+    u30p -> u30c [label="2"];
+    u30c -> u30i [label="3 candidate"];
+    u30i -> u30c [label="4 editable ID"];
+    u30c -> u30q [label="5 create/update"];
+  }
+
+  subgraph cluster_uc31 {
+    label="UC 10231 - Analyze and repair coverage"; fontsize=11; fontname="Segoe UI Semibold"; color="#d6b45f"; style="rounded,dashed";
+    u31a [label="Analyst"];
+    u31p [label="Overview / traceability"];
+    u31c [label="UI.Core\ntraceability + use-case ports"];
+    u31q [label="QBrain\ncoverage and repair", fillcolor="#6b7280", fontcolor="white", color="#374151", style="rounded,filled"];
+    u31a -> u31p [label="1"];
+    u31p -> u31c [label="2"];
+    u31c -> u31q [label="3 read / repair"];
+  }
+
+  subgraph cluster_uc32 {
+    label="UC 10232 - Manage layers and effective set"; fontsize=11; fontname="Segoe UI Semibold"; color="#d6b45f"; style="rounded,dashed";
+    u32a [label="Administrator"];
+    u32p [label="Layer views"];
+    u32c [label="UI.Core\nlayer port"];
+    u32q [label="QBrain requirements +\nworkspace services", fillcolor="#6b7280", fontcolor="white", color="#374151", style="rounded,filled"];
+    u32a -> u32p [label="1"];
+    u32p -> u32c [label="2"];
+    u32c -> u32q [label="3 metadata / current / effective"];
+  }
+
+  subgraph cluster_uc33 {
+    label="UC 10233 - Exceptional recovery"; fontsize=11; fontname="Segoe UI Semibold"; color="#d6b45f"; style="rounded,dashed";
+    u33a [label="Recovery operator"];
+    u33p [label="Recovery view\npayload + confirmation"];
+    u33c [label="UI.Core\nrecovery port"];
+    u33q [label="QBrain\ndry-run / apply / lookup", fillcolor="#6b7280", fontcolor="white", color="#374151", style="rounded,filled"];
+    u33a -> u33p [label="1"];
+    u33p -> u33c [label="2"];
+    u33c -> u33q [label="3 idempotent flow"];
+  }
+
+  subgraph cluster_uc34 {
+    label="UC 10234 - Ingest and generate documents"; fontsize=11; fontname="Segoe UI Semibold"; color="#d6b45f"; style="rounded,dashed";
+    u34a [label="Author"];
+    u34p [label="Documents view\nconfirmation + download"];
+    u34c [label="UI.Core\ndocument port"];
+    u34q [label="QBrain\ningest / generate", fillcolor="#6b7280", fontcolor="white", color="#374151", style="rounded,filled"];
+    u34a -> u34p [label="1"];
+    u34p -> u34c [label="2"];
+    u34c -> u34q [label="3"];
+  }
+
+  subgraph cluster_uc35 {
+    label="UC 10235 - Manage use cases and diagrams"; fontsize=11; fontname="Segoe UI Semibold"; color="#d6b45f"; style="rounded,dashed";
+    u35a [label="Author"];
+    u35p [label="Use-case / diagram views"];
+    u35c [label="UI.Core\nuse-case port"];
+    u35q [label="QBrain\naggregate / graph / generation", fillcolor="#6b7280", fontcolor="white", color="#374151", style="rounded,filled"];
+    u35a -> u35p [label="1"];
+    u35p -> u35c [label="2"];
+    u35c -> u35q [label="3"];
+  }
+
+  subgraph cluster_uc36 {
+    label="UC 10236 - Review audit and operational health"; fontsize=11; fontname="Segoe UI Semibold"; color="#d6b45f"; style="rounded,dashed";
+    u36a [label="Reviewer"];
+    u36p [label="Audit / health view"];
+    u36c [label="UI.Core\naudit port + operation state"];
+    u36q [label="QBrain audit query\nrequired but unavailable", fillcolor="#ffd8d8", fontcolor="#7f1d1d", color="#b91c1c", style="rounded,dashed,filled"];
+    u36a -> u36p [label="1"];
+    u36p -> u36c [label="2"];
+    u36c -> u36q [label="3 authoritative query", color="#b91c1c", fontcolor="#7f1d1d"];
+  }
+
+  u30a -> u31a -> u32a -> u33a -> u34a -> u35a -> u36a [style=invis, weight=10];
+}

@@ -1,0 +1,37 @@
+digraph SystemContextChanges {
+  graph [label="C4 System Context - Requirements Management Changes", labelloc=t, fontsize=24, fontname="Segoe UI", bgcolor="white", pad=0.35, nodesep=0.55, ranksep=0.85, rankdir=LR];
+  node [shape=box, style="rounded,filled", fontname="Segoe UI", fontsize=11, margin="0.18,0.12", color="#1f2937", penwidth=1.5];
+  edge [fontname="Segoe UI", fontsize=9, color="#4b5563", fontcolor="#374151", arrowsize=0.75];
+
+  author [label="Requirements Author\nCreates requirements, criteria, documents,\nuse cases, and diagrams", shape=ellipse, fillcolor="#fff3bf", color="#b7791f", style="dashed,filled"];
+  analyst [label="Requirements Analyst\nReviews quality and repairs traceability", shape=ellipse, fillcolor="#fff3bf", color="#b7791f", style="dashed,filled"];
+  admin [label="Requirements Administrator\nManages layers and effective scope", shape=ellipse, fillcolor="#fff3bf", color="#b7791f", style="dashed,filled"];
+  recovery [label="Recovery Operator\nPerforms reviewed exceptional recovery", shape=ellipse, fillcolor="#fff3bf", color="#b7791f", style="dashed,filled"];
+  reviewer [label="Requirements Reviewer\nReviews audit history and health", shape=ellipse, fillcolor="#fff3bf", color="#b7791f", style="dashed,filled"];
+
+  manager [label="McpServerManager Management Clients\n[Software System - changed]\nAdds the Requirements Management subsystem", fillcolor="#ffe8cc", color="#c2410c", penwidth=2.2];
+  qbrain [label="QBrain.AI MCP Server\n[External Software System - reused]\nAuthoritative workspace requirements source", fillcolor="#6b7280", fontcolor="white", color="#374151"];
+  quadbrain [label="QuadBrain Service\n[External Software System - new dependency]\nProposes an ID through chat completions", fillcolor="#fff3bf", color="#b7791f", style="dashed,filled"];
+  oidc [label="OIDC Identity Provider\n[External Software System - reused]\nIssues interactive identity and role claims", fillcolor="#6b7280", fontcolor="white", color="#374151"];
+  auditgap [label="Authoritative Requirements Audit Query\n[Missing external capability]\nRequired by FR-WEB-014", fillcolor="#ffd8d8", color="#b91c1c", fontcolor="#7f1d1d", style="dashed,filled", penwidth=2];
+
+  {rank=same; author; analyst; admin; recovery; reviewer}
+  author -> manager [label="authors", style=dashed, color="#b7791f"];
+  analyst -> manager [label="analyzes", style=dashed, color="#b7791f"];
+  admin -> manager [label="administers", style=dashed, color="#b7791f"];
+  recovery -> manager [label="recovers", style=dashed, color="#b7791f"];
+  reviewer -> manager [label="reviews", style=dashed, color="#b7791f"];
+  manager -> qbrain [label="reads and mutates workspace-scoped data\nHTTPS/JSON", style=dashed, color="#b7791f"];
+  manager -> quadbrain [label="requests an editable ID candidate\nPOST /v1/chat/completions", style=dashed, color="#b7791f"];
+  manager -> oidc [label="authenticates interactive users"];
+  manager -> auditgap [label="must query; unavailable until QBrain adds contract", style=dashed, color="#b91c1c"];
+
+  subgraph cluster_legend {
+    label="Legend"; fontsize=10; fontname="Segoe UI"; color="#d1d5db"; style="rounded,dashed";
+    key_changed [label="Changed existing", fillcolor="#ffe8cc", color="#c2410c"];
+    key_proposed [label="New / proposed", fillcolor="#fff3bf", color="#b7791f", style="dashed,filled"];
+    key_gap [label="Required gap", fillcolor="#ffd8d8", color="#b91c1c", style="dashed,filled"];
+    key_current [label="Current external", fillcolor="#6b7280", fontcolor="white", color="#374151"];
+    key_changed -> key_proposed -> key_gap -> key_current [style=invis];
+  }
+}
