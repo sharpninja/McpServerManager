@@ -23,3 +23,9 @@ Mcp-Web SHALL expose Viewer-accessible Memory pages at `/memory` and `/memory/{I
 **Lab:** Web `/memory` five-verb PASS (LIST/ADD/GET/UPDATE/REMOVE) plus NAV (Memory immediately after Todos). UPDATE confirmed Version 1→2 display-only. Receipt: `docs/receipts/PLAN-MANAGER-MEMORY-UI-001/lab-smoke-web-box-20260919T235547Z.md`.
 
 **Covered by:** `Pages/Memory/MemoryList.razor`, `Pages/Memory/MemoryDetail.razor`, `MemoryApiClientAdapter`
+
+## Requirements Management implementation status
+
+Phase 1 implemented the shared UI.Core contracts, CQRS handlers, service ports, and reusable ViewModel state for the planned Requirements workflows. The completed foundation includes kind-specific candidate identifier validation and the QBrain collision check. Subsequent gated phases cover the Web screens, host integration, and runtime UI validation.
+
+See the [mcp-web architecture](https://github.com/sharpninja/McpServerManager/wiki/Mcp-Web-Architecture) for the current model and planned surfaces.

@@ -39,7 +39,7 @@ workspace "McpServerManager Web and Requirements Management" "Current and propos
                 }
 
                 currentPages = component "Current Feature Pages" "Dashboard, workspaces, TODOs, memory, sessions, templates, context search, health, authentication, agents, and triage." "Razor components" "Current"
-                webIdentity = component "Web Identity and Role Bridge" "Projects cookie/OIDC identity, access token, roles, and policy decisions into host services." "BearerTokenAccessor, WebHostIdentityProvider, WebRoleContext" "Current"
+                webIdentity = component "Web Identity and Role Bridge" "Projects cookie/OIDC identity, access token, roles, and policy decisions into host services." "BearerTokenAccessor, WebHostIdentityProvider, WebRoleContext, WebRequirementAuthorization" "Current"
                 webMcpContext = component "WebMcpContext" "Owns control-plane and active-workspace typed clients, synchronizes active workspace, forwards bearer or API-key identity, and performs one stale-key refresh retry." "SharpNinja.McpServer.Client" "Current"
                 currentWebAdapters = component "Current Web API Adapters" "Implements existing UI.Core API ports for workspace, TODO, memory, session, health, voice, context, repository, configuration, agents, templates, and triage." "Host adapters" "Current"
                 webComposition = component "Web Composition Root" "Registers scoped shared host services, Web adapters, UI dispatch, runtime services, CQRS handlers, and Web-specific services." "WebServiceRegistration.AddWebServices" "Current"
@@ -69,7 +69,7 @@ workspace "McpServerManager Web and Requirements Management" "Current and propos
 
                 quadBrainIdentifierAdapter = component "QuadBrain Identifier Adapter" "Implements identifier generation through the workspace-authenticated OpenAI-compatible chat-completions endpoint and returns a candidate or typed failure." "Planned .NET adapter" "Proposed,InterfaceAdapter" {
                     properties {
-                        "Definition" "QuadBrainRequirementIdentifierGenerator : IRequirementIdentifierGenerator"
+                        "Definition" "QuadBrainRequirementIdentifierGenerator : IRequirementIdentifierPort"
                         "Endpoint" "POST /v1/chat/completions"
                         "Requirement" "FR-WEB-006"
                     }
@@ -92,7 +92,7 @@ workspace "McpServerManager Web and Requirements Management" "Current and propos
             uiCore = container "Shared UI Application Core" "Platform-agnostic CQRS contracts, handlers, service ports, operation state, and reusable ViewModels consumed by Web, Hybrid, Director, and other hosts." ".NET 10 library and NuGet package, McpServerManager.UI.Core" "Current,SharedLibrary" {
                 hostComposition = component "Shared Host Composition" "Registers CQRS dispatch, handlers, authorization fallbacks, infrastructure abstractions, host identity, and configured host API ports." "McpHostBuilderExtensions" "Current"
                 dispatcher = component "CQRS Dispatcher" "Routes primitive/DTO commands and queries to behavior-owning handlers." "SharpNinja.McpServer.Cqrs" "Current,CQRS"
-                workspaceContext = component "WorkspaceContextViewModel" "Owns active workspace path and increments ChangeVersion when workspace selection changes." "CommunityToolkit.Mvvm" "Current,ViewModel"
+                workspaceContext = component "WorkspaceContextViewModel" "Owns active workspace path and increments ChangeVersion when workspace selection changes. Web and Hybrid resolve one selection per service scope." "CommunityToolkit.Mvvm" "Current,ViewModel"
 
                 currentRequirementsContracts = component "Current Requirements Contracts and Port" "Current minimal FR/TR/TEST/mapping DTOs, CRUD messages, document query, and IRequirementsApiClient. The shape omits most native QBrain fields." "RequirementsMessages.cs; IRequirementsApiClient.cs" "Current,CurrentLimited" {
                     properties {
@@ -103,60 +103,60 @@ workspace "McpServerManager Web and Requirements Management" "Current and propos
                 currentRequirementsHandlers = component "Current Requirements Handlers" "Authorization-checked CRUD, mapping, assignment, and generation handlers for the current minimal port." "RequirementsHandlers.cs" "Current,CurrentLimited"
                 currentRequirementsViewModels = component "Current Requirements ViewModels" "Basic FR/TR/TEST list/detail, mapping list, and document generation state used by Director." "UI.Core ViewModels" "Current,CurrentLimited"
 
-                targetDomainContracts = component "Target Requirements Domain Contracts" "Complete host-agnostic projections of QBrain requirements, layers, recovery, documents, use cases, diagrams, coverage, audit, and typed operation results." "Planning definitions only" "Proposed" {
+                targetDomainContracts = component "Requirements Domain Contracts" "Host-neutral projections of QBrain requirements, layers, recovery, documents, use cases, diagrams, coverage, audit, and typed operation results." "UI.Core Requirements records" "Current" {
                     properties {
-                        "Core definitions" "RequirementKind; RequirementKey; RequirementSummary; FunctionalRequirement; TechnicalRequirement; TestingRequirement; AcceptanceCriterion; RequirementMapping"
-                        "Layer definitions" "RequirementLayer; RequirementScope; EffectiveRequirementSet; WorkspaceCurrentRequirementLayer"
-                        "Recovery definitions" "RequirementRecoveryPayload; RequirementRecoveryPlan; RequirementRecoveryAction; RequirementRecoveryRun"
-                        "Document definitions" "RequirementDocumentInput; RequirementIngestResult; GeneratedRequirementDocument"
-                        "Use-case definitions" "UseCaseSummary; UseCaseAggregate; UseCaseActor; UseCaseFlow; UseCaseStep; UseCaseFrLink; UseCaseCoverage; UseCaseDiagramGraph; UseCaseDiagram"
-                        "Audit definitions" "RequirementAuditEvent; RequirementAuditFilter; RequirementAuditPage"
-                        "Failure definitions" "RequirementOperationError; ValidationIssue; ConflictDetail; PermissionDetail; StaleDataState"
+                        "Core definitions" "RequirementKind; RequirementKey; RequirementSummary; RequirementDetail; RequirementCriterion; RequirementMapping"
+                        "Layer definitions" "RequirementLayer; RequirementScope; EffectiveRequirementSet"
+                        "Recovery definitions" "RequirementRecoveryPayload; RequirementRecoveryApply; RequirementRecoveryAction; RequirementRecoveryRun"
+                        "Document definitions" "RequirementIngestRequest; RequirementIngestResult; RequirementBufferedDocument; RequirementExportDocument"
+                        "Use-case definitions" "RequirementUseCase; RequirementUseCaseActor; RequirementUseCaseFlow; RequirementUseCaseStep; RequirementRealizesLink; RequirementGraph; RequirementDiagram"
+                        "Audit definitions" "RequirementAuditRow; RequirementAuditFilter; RequirementPage"
+                        "Failure definitions" "RequirementResult; RequirementFailure; RequirementFailureKind; RequirementRefresh"
                         "Requirements" "FR-WEB-004 through FR-WEB-015"
                     }
                 }
 
-                targetServicePorts = component "Target Requirements Service Ports" "Interface-segregated host boundaries implemented by Web and Director adapters. Ports contain transport-neutral DTOs and cancellation only." "Planning definitions only" "Proposed,Interface" {
+                targetServicePorts = component "Requirements Service Ports" "Interface-segregated capability boundaries. Scoped registration supplies typed unavailability before Web transports are bound. Director retains its existing compatibility port." "RequirementPorts.cs; RequirementsFoundationRegistration.cs" "Current,Interface" {
                     properties {
-                        "Interfaces" "IRequirementCatalogApiClient; IRequirementTraceabilityApiClient; IRequirementLayerApiClient; IRequirementRecoveryApiClient; IRequirementDocumentApiClient; IUseCaseApiClient; IRequirementAuditApiClient; IRequirementIdentifierGenerator"
+                        "Interfaces" "IRequirementCatalogPort; IRequirementTraceabilityPort; IRequirementLayerPort; IRequirementRecoveryPort; IRequirementDocumentPort; IRequirementUseCasePort; IRequirementAuditPort; IRequirementIdentifierPort"
                         "Compatibility" "The existing IRequirementsApiClient remains until consumers migrate; do not duplicate behavior in host adapters"
                         "Requirements" "FR-WEB-005 through FR-WEB-014"
                     }
                 }
 
-                targetCqrsMessages = component "Target Requirements CQRS Messages" "Commands and queries carrying primitives or target DTOs only. No ViewModel references, HTTP types, or host services." "Planning definitions only" "Proposed,CQRS" {
+                targetCqrsMessages = component "Requirements CQRS Messages" "Commands and queries carrying primitives and host-neutral DTOs." "RequirementMessages.cs" "Current,CQRS" {
                     properties {
-                        "Overview and catalog queries" "GetRequirementsOverviewQuery; ListRequirementsQuery; GetRequirementQuery"
-                        "Catalog commands" "CreateRequirementCommand; UpdateRequirementCommand; DeleteRequirementCommand; CreateRequirementsBatchCommand; UpdateRequirementsBatchCommand; CopyAcceptanceCriteriaFromTodoCommand"
+                        "Catalog queries" "ListRequirementsQuery; GetRequirementDetailQuery; ReviewTodoCriteriaQuery"
+                        "Catalog commands" "SaveRequirementCommand; DeleteRequirementCommand; SubmitRequirementBatchCommand"
                         "Identifier query" "GenerateRequirementIdentifierQuery"
-                        "Traceability queries/commands" "GetRequirementTraceabilityQuery; UpsertRequirementMappingCommand; DeleteRequirementMappingCommand; LinkUseCaseToRequirementCommand; UnlinkUseCaseFromRequirementCommand"
-                        "Layer queries/commands" "ListRequirementLayersQuery; GetEffectiveRequirementsQuery; SetCurrentRequirementLayerCommand; CreateRequirementLayerCommand; UpdateRequirementLayerCommand"
-                        "Recovery queries/commands" "PlanRequirementRecoveryQuery; ApplyRequirementRecoveryCommand; GetRequirementRecoveryRunQuery"
-                        "Document queries/commands" "IngestRequirementsDocumentCommand; GenerateRequirementsDocumentQuery"
-                        "Use-case queries/commands" "ListUseCasesQuery; GetUseCaseQuery; GetUseCaseCoverageQuery; CreateUseCaseCommand; UpdateUseCaseCommand; DeleteUseCaseCommand; SetUseCaseApprovalCommand; SetUseCaseProductCommand; GetUseCaseDiagramQuery; SaveUseCaseDiagramCommand; GenerateUseCaseDiagramQuery"
-                        "Audit query" "ListRequirementAuditEventsQuery"
+                        "Traceability queries/commands" "GetRequirementTraceQuery; SaveRequirementMappingCommand; DeleteWorkspaceRequirementMappingCommand"
+                        "Layer queries/commands" "ListRequirementLayersQuery; GetEffectiveRequirementSetQuery; SelectRequirementLayerCommand; CreateRequirementLayerCommand; UpdateRequirementLayerCommand"
+                        "Recovery queries/commands" "PlanRequirementRecoveryCommand; ApplyRequirementRecoveryCommand; GetRequirementRecoveryRunQuery"
+                        "Document queries/commands" "IngestWorkspaceRequirementsCommand; GenerateWorkspaceRequirementsDocumentQuery"
+                        "Use-case queries/commands" "ListRequirementUseCasesQuery; GetRequirementUseCaseQuery; SaveRequirementUseCaseCommand; DeleteRequirementUseCaseCommand; SetRequirementUseCaseApprovalCommand; SetRequirementUseCaseProductCommand; SetRequirementRealizesCommand; GetRequirementGraphQuery; SaveRequirementGraphCommand; GenerateRequirementDiagramQuery"
+                        "Audit query" "ListRequirementAuditQuery"
                     }
                 }
 
-                targetHandlers = component "Target Requirements Handlers" "Own application behavior, authorization, validation sequencing, refresh/invalidation outcomes, and transport-neutral result mapping." "Planning definitions only" "Proposed,CQRS" {
+                targetHandlers = component "Requirements Handlers" "Own authorization, validation sequencing, refresh outcomes, and transport-neutral results." "RequirementHandlers.cs; RequirementIdentifierHandler.cs; RequirementOperations.cs" "Current,CQRS" {
                     properties {
                         "Rules" "Handlers call service ports; handlers never mutate ViewModels; reads and writes enforce McpArea.Requirements policies"
-                        "Identifier flow" "Validate entered ID or generate candidate; validate grammar; check collision; return editable candidate; create only after confirmation"
+                        "Identifier flow" "Validate generated candidate grammar and check the kind-specific catalog for a collision. The later catalog editor owns confirmation and creation."
                         "Audit gap" "Return authoritative-unavailable until the QBrain audit query contract exists"
                     }
                 }
 
-                targetViewModels = component "Reusable Requirements ViewModels" "Bindable projections and UI-only state that dispatch CQRS and remain reusable across Web, Hybrid, Director, and future shells." "Planning definitions only" "Proposed,ViewModel" {
+                targetViewModels = component "Reusable Requirements ViewModels" "The scoped foundation dispatches catalog queries, retains safe retry context, and invalidates stale workspace results. Feature-specific ViewModels follow in their owning phases." "RequirementsWorkspaceViewModel.cs" "Current,ViewModel" {
                     properties {
-                        "Definitions" "RequirementsShellViewModel; RequirementsOverviewViewModel; RequirementCatalogViewModel; RequirementEditorViewModel; RequirementTraceabilityViewModel; RequirementLayersViewModel; RequirementLayerEditorViewModel; RequirementRecoveryViewModel; RequirementDocumentsViewModel; UseCaseCatalogViewModel; UseCaseEditorViewModel; UseCaseDiagramViewModel; RequirementAuditViewModel"
-                        "Rules" "No network/filesystem/process/service construction; preserve filters and safe draft state; expose resolver/readiness gates for dynamic workspace and mutation readiness"
+                        "Phase 1 definition" "RequirementsWorkspaceViewModel"
+                        "Rules" "Dispatch scoped catalog queries; retain safe filter and retry context; clear drafts and discard stale completions after workspace changes; no direct I/O or service construction"
                         "Requirements" "FR-WEB-004 through FR-WEB-015"
                     }
                 }
 
-                targetOperationState = component "Requirements Operation State" "Shared loading, empty, stale, disconnected, partial failure, validation, permission, conflict, and retry state projected by ViewModels." "Planning definitions only" "Proposed" {
+                targetOperationState = component "Requirements Operation State" "Shared result, failure, filter, draft, and workspace snapshot types projected by the scoped foundation." "UI.Core Requirements records and ViewModels" "Current" {
                     properties {
-                        "Definition" "RequirementOperationState<T>; RequirementDraftState; RequirementFilterState; RequirementRefreshScope"
+                        "Definition" "RequirementWorkspaceState; RequirementEdit; RequirementFilter; RequirementRefresh"
                         "Requirement" "FR-WEB-015"
                     }
                 }
@@ -166,14 +166,14 @@ workspace "McpServerManager Web and Requirements Management" "Current and propos
                 currentRequirementsHandlers -> currentRequirementsContracts "Uses current service port and DTOs"
                 currentRequirementsViewModels -> dispatcher "Dispatches current commands and queries"
 
-                dispatcher -> targetHandlers "Will dispatch target messages to" "" "Proposed"
-                targetCqrsMessages -> dispatcher "Will be dispatched by" "" "Proposed"
-                targetHandlers -> targetServicePorts "Will depend on" "" "Proposed"
-                targetHandlers -> targetDomainContracts "Will return and consume" "" "Proposed"
-                targetViewModels -> targetCqrsMessages "Will construct and project" "" "Proposed"
-                targetViewModels -> targetOperationState "Will expose" "" "Proposed"
-                targetViewModels -> workspaceContext "Will resolve active workspace and invalidation version from" "" "Proposed"
-                targetDomainContracts -> currentRequirementsContracts "Will replace or expand without duplicating behavior" "" "Proposed"
+                dispatcher -> targetHandlers "Dispatches scoped capability messages to"
+                targetCqrsMessages -> dispatcher "Are dispatched by"
+                targetHandlers -> targetServicePorts "Invoke one scoped capability"
+                targetHandlers -> targetDomainContracts "Return and consume"
+                targetViewModels -> targetCqrsMessages "Dispatch shared messages"
+                targetViewModels -> targetOperationState "Expose"
+                targetViewModels -> workspaceContext "Read workspace and invalidation generation"
+                targetDomainContracts -> currentRequirementsContracts "Coexist with the existing compatibility contracts"
             }
 
             director = container "Director CLI and TUI" "Cross-platform terminal host that consumes UI.Core through singleton composition and Director-specific API, auth, workspace, and UI dispatcher adapters." ".NET 10 console/TUI and .NET tool, McpServerManager.Director" "Current,Executable" {
@@ -181,8 +181,8 @@ workspace "McpServerManager Web and Requirements Management" "Current and propos
                 directorComposition = component "Director Composition Root" "Creates control/workspace contexts, singleton UI.Core graph, authorization, and Director adapters." "DirectorServiceRegistration" "Current"
                 directorRequirementsAdapter = component "Current Director Requirements Adapter" "Maps QBrain typed-client objects to the current minimal requirements contracts." "RequirementsApiClientAdapter" "Current,CurrentLimited" {
                     properties {
-                        "Known debt" "Workspace assignment methods currently return simulated success and do not perform a server mutation"
-                        "Migration rule" "Adopt target ports incrementally while preserving current Director behavior and avoiding Web-specific dependencies"
+                        "Workspace assignment" "The legacy methods return typed Unavailable for FR, TR, and TEST"
+                        "Requirements plan scope" "Existing context only under D12"
                     }
                 }
                 directorComposition -> directorShell "Registers"
@@ -199,10 +199,9 @@ workspace "McpServerManager Web and Requirements Management" "Current and propos
             requirementsPages -> targetViewModels "Will bind and dispatch through" "" "Proposed"
             requirementsPages -> uiCore "Will dispatch requirements commands and queries through" ".NET API" "Proposed"
             uiCore -> requirementsWebAdapters "Will resolve interface-segregated requirements ports to" "Dependency injection" "Proposed"
-            uiCore -> quadBrainIdentifierAdapter "Will resolve IRequirementIdentifierGenerator to" "Dependency injection" "Proposed"
+            uiCore -> quadBrainIdentifierAdapter "Will resolve IRequirementIdentifierPort to" "Dependency injection" "Proposed"
             targetServicePorts -> requirementsWebAdapters "Will resolve to scoped Web implementations" "Dependency injection" "Proposed"
-            targetServicePorts -> directorRequirementsAdapter "Can resolve to Director implementations where parity is required" "Dependency injection" "Proposed"
-            targetServicePorts -> quadBrainIdentifierAdapter "IRequirementIdentifierGenerator will resolve to" "Dependency injection" "Proposed"
+            targetServicePorts -> quadBrainIdentifierAdapter "IRequirementIdentifierPort will resolve to" "Dependency injection" "Proposed"
         }
 
         qbrain = softwareSystem "QBrain.AI MCP Server" "Workspace-scoped source of truth for requirements, mappings, layers, recovery, documents, use cases, diagrams, authorization, and other management data." "External,Current" {
@@ -250,7 +249,6 @@ workspace "McpServerManager Web and Requirements Management" "Current and propos
         directorRequirementsAdapter -> qbrainApi "Calls through Director active-workspace or control client" "HTTPS/JSON"
         directorRequirementsAdapter -> qbrain "Calls the active workspace QBrain service" "HTTPS/JSON"
         quadBrainIdentifierAdapter -> chatCompletions "Will request a candidate identifier" "HTTPS/JSON" "Proposed"
-        quadBrainIdentifierAdapter -> quadBrain "Will request a candidate identifier" "HTTPS/JSON" "Proposed"
         webToolLauncher -> nuget "Is packaged and installed from" ".NET tool package"
         mcpManager -> qbrain "Uses workspace-scoped management APIs" "HTTPS/JSON"
         mcpManager -> quadBrain "Uses identifier generation when an author leaves an ID blank" "HTTPS/JSON" "Proposed"
@@ -476,7 +474,7 @@ workspace "McpServerManager Web and Requirements Management" "Current and propos
 
     properties {
         "structurizr.dsl.source" "docs/architecture/mcp-web/structurizr/workspace.dsl"
-        "architecture.status" "Planning only; implementation plan not approved"
+        "architecture.status" "Phase 0 passed implementation review and the shared D11 regression. Phase 1 passed independent review. Phases 2 through 12 remain gated. Director is outside the Requirements implementation plan under D12."
         "architecture.currentSourceDate" "2026-11-16"
         "architecture.requirements" "FR-WEB-004; FR-WEB-005; FR-WEB-006; FR-WEB-007; FR-WEB-008; FR-WEB-009; FR-WEB-010; FR-WEB-011; FR-WEB-012; FR-WEB-013; FR-WEB-014; FR-WEB-015"
         "architecture.useCases" "10230 through 10236"

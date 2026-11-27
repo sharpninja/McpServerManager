@@ -44,7 +44,7 @@ This uses default values:
 .\scripts\Setup-McpKeycloak.ps1 `
     -KeycloakUrl "http://keycloak:8080" `
     -AdminUser "admin" `
-    -AdminPassword "MySecurePassword" `
+    -AdminPassword "<your-keycloak-admin-password>" `
     -RealmName "mcpserver" `
     -McpServerUrl "https://mcp.example.com"
 ```
@@ -107,7 +107,7 @@ Clients configured:
   • mcp-web (confidential, Standard Flow)
 
 mcp-server-api client secret:
-  a1b2c3d4-e5f6-7890-abcd-ef1234567890
+  <client-secret-from-keycloak>
 
 mcp-web client secret:
   z9y8x7w6-v5u4-3210-zyxw-vu9876543210
@@ -131,7 +131,7 @@ Next steps:
        "Auth": {
          "Authority": "http://localhost:7080/realms/mcpserver",
          "Audience": "mcp-server-api",
-         "ClientSecret": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+         "ClientSecret": "<client-secret-from-keycloak>",
          "RequireHttpsMetadata": false,
          "DirectorClientId": "mcp-director"
        }
@@ -156,7 +156,7 @@ scripts/setup-mcp-keycloak.sh
 ```bash
 export KEYCLOAK_URL="http://keycloak:8080"
 export ADMIN_USER="admin"
-export ADMIN_PASSWORD="MySecurePassword"
+export ADMIN_PASSWORD="<your-keycloak-admin-password>"
 export REALM_NAME="mcpserver"
 export MCP_SERVER_URL="https://mcp.example.com"
 ./scripts/setup-mcp-keycloak.sh
@@ -211,7 +211,7 @@ Mcp:
   Auth:
     Authority: http://localhost:7080/realms/mcpserver
     Audience: mcp-server-api
-    ClientSecret: a1b2c3d4-e5f6-7890-abcd-ef1234567890
+    ClientSecret: <client-secret-from-keycloak>
     RequireHttpsMetadata: false
     DirectorClientId: mcp-director
 ```
@@ -220,19 +220,14 @@ Or use environment variables:
 ```bash
 export Mcp__Auth__Authority="http://localhost:7080/realms/mcpserver"
 export Mcp__Auth__Audience="mcp-server-api"
-export Mcp__Auth__ClientSecret="a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+export Mcp__Auth__ClientSecret="<client-secret-from-keycloak>"
 export Mcp__Auth__RequireHttpsMetadata="false"
 export Mcp__Auth__DirectorClientId="mcp-director"
 ```
 
 ### 4. Configure Web UI
-Use the helper script to sync the `mcp-web` client secret into the Web UI configuration:
 
-```powershell
-.\scripts\Update-McpWebClientSecret.ps1
-```
-
-See [Helper Scripts](./HelperScripts.md) for details.
+For the ASP.NET Core Web host, set `Authentication:Schemes:OpenIdConnect:Authority` and `Authentication:Schemes:OpenIdConnect:ClientId`. Supply the Web client secret from Keycloak through local host configuration or the `Authentication__Schemes__OpenIdConnect__ClientSecret` environment variable. Keep the secret out of source control.
 
 ## Troubleshooting
 
@@ -271,4 +266,3 @@ To adjust these values:
 ## Next Steps
 
 - [Client Architecture](./ClientArchitecture.md) — Understanding the three OIDC clients
-- [Helper Scripts](./HelperScripts.md) — Syncing client secrets into application configuration

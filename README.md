@@ -1,6 +1,6 @@
 # QBrain.AI Manager
 
-QBrain.AI Manager is an Avalonia UI desktop application. The GitHub repository remains sharpninja/McpServerManager designed to visualize and analyze session logs and request data from AI coding assistants like **GitHub Copilot** and **Cursor**. It provides a unified view of interactions, enabling developers to review prompt history, context usage, and automated actions taken by these tools.
+QBrain.AI Manager provides an Avalonia desktop app, the `mcp-web` management interface, and the Director terminal tool for QBrain.AI. The desktop app lets you inspect coding-assistant sessions, prompts, context, and recorded actions. The Web interface provides workspaces, TODOs, memory, sessions, templates, context search, and a health dashboard.
 
 Repository: [sharpninja/McpServerManager](https://github.com/sharpninja/McpServerManager)
 
@@ -47,15 +47,24 @@ Edit `src/McpServerManager/appsettings.config` (copied next to the executable) t
 
 ## Build and run
 
-```bash
-# From repo root
-cd src/McpServerManager
-dotnet run
+Install the published Web tool with the .NET 10 SDK:
+
+```powershell
+dotnet tool install --global SharpNinja.McpServer.Web
+mcp-web
+```
+
+Run the Avalonia desktop app from the repository root:
+
+```powershell
+dotnet run --project src/McpServerManager.Desktop/McpServerManager.Desktop.csproj
 ```
 
 ## Deployment automation
 
-Use NUKE from the repo root as the authoritative build/deploy entry point for local automation and CI.
+Use NUKE from the repo root as the build and deployment entry point for local automation and CI. To rebuild and reinstall only the local Web tool, run `./build.ps1 UpdateWebUiTool --configuration Release --skip-version-bump`.
+
+The shared CQRS foundation for Requirements Management passed Phase 1 review. The Requirements screens and cross-host UI validation are scheduled for subsequent phases. See the [mcp-web architecture](https://github.com/sharpninja/McpServerManager/wiki/Mcp-Web-Architecture) and [Web UI requirements](https://github.com/sharpninja/McpServerManager/wiki/Requirements-WebUI).
 
 ```powershell
 .\build.ps1

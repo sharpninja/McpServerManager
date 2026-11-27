@@ -79,26 +79,39 @@ documents:
   platforms:
   - github
   - azure
+- id: web-architecture
+  title: MCP Web Architecture
+  source: docs/architecture/mcp-web/README.md
+  target: Mcp-Web-Architecture.md
+  platforms:
+  - github
+  - azure
+- id: oidc-client-architecture
+  title: Keycloak Client Architecture
+  source: docs/Operations/ClientArchitecture.md
+  target: ClientArchitecture.md
+  platforms:
+  - github
+  - azure
+- id: oidc-setup
+  title: Keycloak Setup Scripts
+  source: docs/Operations/SetupScripts.md
+  target: SetupScripts.md
+  platforms:
+  - github
+  - azure
 navigation:
 - document: home
-  children: &o0 []
 - document: functional
-  children: *o0
 - document: technical
-  children: *o0
 - document: testing
-  children: *o0
 - document: mapping
-  children: *o0
 - document: matrix
-  children: *o0
 - document: project-readme
-  children: *o0
 - document: director-readme
-  children: *o0
 - document: requirements-director
-  children: *o0
 - document: requirements-webui
-  children: *o0
+- document: web-architecture
 - document: operations
-  children: *o0
+- document: oidc-client-architecture
+- document: oidc-setup

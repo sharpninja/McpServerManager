@@ -8,4 +8,7 @@
 - [Director](Director)
 - [Director Requirements](Requirements-Director)
 - [Web UI Requirements](Requirements-WebUI)
+- [MCP Web Architecture](Mcp-Web-Architecture)
 - [Operations](Operations)
+- [Keycloak Client Architecture](ClientArchitecture)
+- [Keycloak Setup Scripts](SetupScripts)

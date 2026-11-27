@@ -197,4 +197,3 @@ The MCP server validates these tokens using the `mcp-server-api` client credenti
 ## Next Steps
 
 - [Setup Scripts](./SetupScripts.md) — Running the Keycloak setup automation
-- [Helper Scripts](./HelperScripts.md) — Syncing client secrets into application configuration

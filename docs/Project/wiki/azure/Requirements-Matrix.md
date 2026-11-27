@@ -1,4 +1,4 @@
-# Requirements Matrix (MCP Server)
+# Requirements Matrix (QBrain.AI)
 
 Traceability policy: see `Requirements-Traceability-Policy.md`.
 
@@ -14,6 +14,8 @@ Traceability policy: see `Requirements-Traceability-Policy.md`.
 | FR8. | Tracked | Functional-Requirements.md |
 | FR-AUTH-CACHE-001 | Tracked | Functional-Requirements.md |
 | FR-DEPS-UPGRADE-001 | Tracked | Functional-Requirements.md |
+| FR-DIRECTOR-001 | Tracked | Functional-Requirements.md |
+| FR-DIRECTOR-002 | Tracked | Functional-Requirements.md |
 | FR-E1-001 | Tracked | Functional-Requirements.md |
 | FR-E1-002 | Tracked | Functional-Requirements.md |
 | FR-E1-003 | Tracked | Functional-Requirements.md |
@@ -21,6 +23,7 @@ Traceability policy: see `Requirements-Traceability-Policy.md`.
 | FR-E1-005 | Tracked | Functional-Requirements.md |
 | FR-GEN-001 | Tracked | Functional-Requirements.md |
 | FR-MCP-TRIAGE-002 | Tracked | Functional-Requirements.md |
+| FR-PUBLISH-TOOLS-001 | Tracked | Functional-Requirements.md |
 | FR-RTUI-001 | Tracked | Functional-Requirements.md |
 | FR-RTUI-002 | Tracked | Functional-Requirements.md |
 | FR-RTUI-003 | Tracked | Functional-Requirements.md |
@@ -51,6 +54,20 @@ Traceability policy: see `Requirements-Traceability-Policy.md`.
 | FR-VM-CQRS-ANDROIDVOICE-001 | Tracked | Functional-Requirements.md |
 | FR-VM-CQRS-EVENTS-001 | Tracked | Functional-Requirements.md |
 | FR-WEB-001 | Tracked | Functional-Requirements.md |
+| FR-WEB-002 | Tracked | Functional-Requirements.md |
+| FR-WEB-003 | Tracked | Functional-Requirements.md |
+| FR-WEB-004 | Tracked | Functional-Requirements.md |
+| FR-WEB-005 | Tracked | Functional-Requirements.md |
+| FR-WEB-006 | Tracked | Functional-Requirements.md |
+| FR-WEB-007 | Tracked | Functional-Requirements.md |
+| FR-WEB-008 | Tracked | Functional-Requirements.md |
+| FR-WEB-009 | Tracked | Functional-Requirements.md |
+| FR-WEB-010 | Tracked | Functional-Requirements.md |
+| FR-WEB-011 | Tracked | Functional-Requirements.md |
+| FR-WEB-012 | Tracked | Functional-Requirements.md |
+| FR-WEB-013 | Tracked | Functional-Requirements.md |
+| FR-WEB-014 | Tracked | Functional-Requirements.md |
+| FR-WEB-015 | Tracked | Functional-Requirements.md |
 | FR-WEB-HYBRID-TOOL-001 | Tracked | Functional-Requirements.md |
 | FR-WEB-NAV-001 | Tracked | Functional-Requirements.md |
 | TR1. | Tracked | Technical-Requirements.md |
@@ -66,11 +83,14 @@ Traceability policy: see `Requirements-Traceability-Policy.md`.
 | TR9. | Tracked | Technical-Requirements.md |
 | TR-AUTH-CACHE-001 | Tracked | Technical-Requirements.md |
 | TR-DEPS-LOCKSTEP-001 | Tracked | Technical-Requirements.md |
+| TR-DIRECTOR-AUTH-001 | Tracked | Technical-Requirements.md |
+| TR-DIRECTOR-TOOL-001 | Tracked | Technical-Requirements.md |
 | TR-E1-001 | Tracked | Technical-Requirements.md |
 | TR-E1-002 | Tracked | Technical-Requirements.md |
 | TR-E1-003 | Tracked | Technical-Requirements.md |
 | TR-GEN-YAML-001 | Tracked | Technical-Requirements.md |
 | TR-MCP-TRIAGE-004 | Tracked | Technical-Requirements.md |
+| TR-PUBLISH-TOOLS-001 | Tracked | Technical-Requirements.md |
 | TR-RTUI-001 | Tracked | Technical-Requirements.md |
 | TR-RTUI-002 | Tracked | Technical-Requirements.md |
 | TR-RTUI-003 | Tracked | Technical-Requirements.md |
@@ -110,14 +130,47 @@ Traceability policy: see `Requirements-Traceability-Policy.md`.
 | TR-TRIAGE-ACTIONS-001 | Tracked | Technical-Requirements.md |
 | TR-TRIAGE-CLIENT-001 | Tracked | Technical-Requirements.md |
 | TR-VM-CQRS-LAYER-001 | Tracked | Technical-Requirements.md |
+| TR-WEB-ARCH-004 | Tracked | Technical-Requirements.md |
+| TR-WEB-AUDIT-014 | Tracked | Technical-Requirements.md |
+| TR-WEB-CATALOG-005 | Tracked | Technical-Requirements.md |
+| TR-WEB-CRITERIA-007 | Tracked | Technical-Requirements.md |
+| TR-WEB-DIAGRAM-013 | Tracked | Technical-Requirements.md |
+| TR-WEB-DOCS-011 | Tracked | Technical-Requirements.md |
 | TR-WEB-HYBRID-001 | Tracked | Technical-Requirements.md |
 | TR-WEB-HYBRID-TOOL-001 | Tracked | Technical-Requirements.md |
+| TR-WEB-ID-006 | Tracked | Technical-Requirements.md |
+| TR-WEB-LAYER-009 | Tracked | Technical-Requirements.md |
+| TR-WEB-MEMORY-001 | Tracked | Technical-Requirements.md |
 | TR-WEB-NAV-001 | Tracked | Technical-Requirements.md |
+| TR-WEB-OPS-015 | Tracked | Technical-Requirements.md |
+| TR-WEB-QUALITY-016 | Tracked | Technical-Requirements.md |
+| TR-WEB-RECOVERY-010 | Tracked | Technical-Requirements.md |
+| TR-WEB-SHELL-004 | Tracked | Technical-Requirements.md |
+| TR-WEB-TOOL-001 | Tracked | Technical-Requirements.md |
+| TR-WEB-TRACE-008 | Tracked | Technical-Requirements.md |
+| TR-WEB-USECASE-012 | Tracked | Technical-Requirements.md |
 | TEST-AUTH-CACHE-001 | Tracked | Testing-Requirements.md |
 | TEST-DEPS-SUITES-001 | Tracked | Testing-Requirements.md |
+| TEST-DIRECTOR-001 | Tracked | Testing-Requirements.md |
+| TEST-DIRECTOR-002 | Tracked | Testing-Requirements.md |
+| TEST-PUBLISH-TOOLS-001 | Tracked | Testing-Requirements.md |
 | TEST-TRIAGE-001 | Tracked | Testing-Requirements.md |
 | TEST-TRIAGE-002 | Tracked | Testing-Requirements.md |
 | TEST-VM-CQRS-FINISH-001 | Tracked | Testing-Requirements.md |
 | TEST-WEB-001 | Tracked | Testing-Requirements.md |
+| TEST-WEB-002 | Tracked | Testing-Requirements.md |
+| TEST-WEB-003 | Tracked | Testing-Requirements.md |
+| TEST-WEB-004 | Tracked | Testing-Requirements.md |
+| TEST-WEB-005 | Tracked | Testing-Requirements.md |
+| TEST-WEB-006 | Tracked | Testing-Requirements.md |
+| TEST-WEB-007 | Tracked | Testing-Requirements.md |
+| TEST-WEB-008 | Tracked | Testing-Requirements.md |
+| TEST-WEB-009 | Tracked | Testing-Requirements.md |
+| TEST-WEB-010 | Tracked | Testing-Requirements.md |
+| TEST-WEB-011 | Tracked | Testing-Requirements.md |
+| TEST-WEB-012 | Tracked | Testing-Requirements.md |
+| TEST-WEB-013 | Tracked | Testing-Requirements.md |
+| TEST-WEB-014 | Tracked | Testing-Requirements.md |
+| TEST-WEB-015 | Tracked | Testing-Requirements.md |
 | TEST-WEB-HYBRID-TOOL-001 | Tracked | Testing-Requirements.md |
 | TEST-WEB-NAV-001 | Tracked | Testing-Requirements.md |

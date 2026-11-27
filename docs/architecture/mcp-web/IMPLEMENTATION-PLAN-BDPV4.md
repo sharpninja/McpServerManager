@@ -1,8 +1,9 @@
 # Web Requirements Management — Byrd Development Process v4 Plan
 
-- Status: Draft — planning only
+- Status: Phase 1 complete. Phases 2 through 12 remain gated.
 - Execution TODO: `PLAN-WEBREQS-001`
-- Implementation authorization: Not granted
+- Implementation authorization: Phase 0 and Phase 1 granted by the operator. Phase 1 authorization is recorded in MCP turn `req-20261126T194634Z-phase1-goal`.
+- Current scope: Director is outside this plan under D12.
 - Architecture baseline: `docs/architecture/mcp-web/README.md` and `docs/architecture/mcp-web/structurizr/workspace.dsl`
 - Approved UI baseline: `docs/wireframes/web-ui/requirements/_manifest.md`
 - Canonical functional requirements: `FR-WEB-004` through `FR-WEB-015`
@@ -12,7 +13,7 @@
 
 ### Viable
 
-McpServer Web provides a complete workspace-scoped Requirements Management subsystem that uses QBrain as the source of truth, QuadBrain chat completions for blank-ID candidate creation, UI.Core CQRS and reusable ViewModels for shared behavior, Web adapters for transport and authentication, and the same Razor component surface in Web and Windows Hybrid. Director remains separated from Web and consumes UI.Core through an approved compatibility or migrated adapter boundary.
+McpServer Web provides a complete workspace-scoped Requirements Management subsystem that uses QBrain as the source of truth, QuadBrain chat completions for blank-ID candidate creation, UI.Core CQRS and reusable ViewModels for shared behavior, Web adapters for transport and authentication, and the same Razor component surface in Web and Windows Hybrid.
 
 ### Valuable
 
@@ -42,7 +43,7 @@ Operators can author, inspect, trace, layer, recover, ingest, generate, and audi
 - Browser-derived or Web-local audit history as an authoritative substitute.
 - Expanding recovery beyond the fields QBrain recovery accepts.
 - Replacing QBrain persistence with a Web cache.
-- Director-to-Web references.
+- Director implementation, migration, parity, and review under D12. The repository architecture gate retains its existing separation check.
 - Unrelated Desktop, Android, TODO, session-log, or MCP server feature work.
 - CI/CD. All quality, packaging, and deployment gates in this plan are local NUKE or explicit operator-run actions.
 - Any modification to the repository's existing `build/Build.csproj`, `build/Build.cs`, partial build files, root `build.ps1`, or root `build.sh`. Requirements quality gates belong to a secondary NUKE project.
@@ -79,25 +80,27 @@ The transition rules are:
 
 - Draft → Planned: V², scope, requirements, interfaces, decisions, target projects, risks, rollback, and dependencies are explicit.
 - Planned → TestDesign: every scoped FR, TR, TEST, AC, and UC is mapped to named tests.
-- TestDesign → TestReady: the named tests exist, compile, and fail for the expected missing-behavior reason.
-- TestReady → Implementing: success mocks prove the test model and orchestration assumptions; no production behavior is changed to force RED.
+- TestDesign → TestReady: the named tests exist and their success-path substitutes prove the test model and orchestration assumptions while explicit negative controls fail for the expected missing or forbidden behavior.
+- TestReady → Implementing: the success-mock gate and expected negative controls are green and documented before production implementation begins.
 - Implementing → Validating: the real implementation passes the slice tests after refactoring without weakening assertions.
-- Validating → Complete: current and all prior unit groups pass with zero failed and zero skipped tests; coverage, configuration, traceability, architecture, integration, documentation, and hostile validation gates pass.
+- Validating → Complete: current and prior targeted unit groups pass with zero failures and zero skips. The full-unit gate requires zero failures and exactly the six permanent Copilot skips in D11. Coverage, configuration, traceability, architecture, integration, documentation, and hostile validation gates pass.
 
-The implementer never self-certifies a phase. A separate hostile validator reruns the declared gate and issues matching Markdown and JSON receipts with `OverallVerdict: AGREE` before the phase task is marked done.
+The implementer never self-certifies a phase. A separate hostile validator reviews final-head source and supplied immutable gate receipts without building or running tests, then issues matching Markdown and JSON receipts with `OverallVerdict: AGREE` before the phase task is marked done.
 
 ## 5. TDD and coverage policy
+
+CQRS handler evidence can establish acceptance of a criterion when it proves every behavior the criterion specifies. Require UI validation only for behavior the criterion explicitly assigns to the UI. For a criterion with several behaviors, record evidence for each before marking the criterion satisfied.
 
 Each phase follows this order:
 
 1. Derive acceptance tests from the scoped FR, AC, TR, TEST, UC, approved UI, and current QBrain contract.
-2. Add the named tests first and record the expected RED reason.
-3. Configure all success-path substitutes and prove the test model reaches the intended boundary. This is the Byrd success-mock validation step.
-4. Implement the smallest real behavior that reaches GREEN.
+2. Add the named tests with success-path substitutes and prove the test model reaches the intended boundary. This is the Byrd success-mock validation gate.
+3. Add and record explicit negative controls for each missing or forbidden behavior; verify they fail for the expected reason without changing production behavior.
+4. Begin production implementation only after the success-mock gate is green and every expected negative control is established, then implement the smallest real behavior that reaches GREEN.
 5. Refactor while the focused tests remain green.
 6. Run the phase unit group.
 7. Run every prior Requirements unit group.
-8. Run the full unit suite with zero failed and zero skipped tests.
+8. Run the full unit suite with zero failures and exactly the six permanent Copilot skips authorized in D11.
 9. Only then run integration, bUnit, aiUnit, smoke, or package validation in the phase scope.
 10. Run configuration, traceability, architecture, and hostile-validation gates.
 
@@ -107,7 +110,7 @@ Coverage requirements:
 - Touched handlers, adapters, and ViewModels achieve at least 90% line coverage in every feature phase.
 - Contract and mapper cases cover 100% of supported requirement kinds, result variants, and typed failure variants in the phase.
 - Accessibility and approved-wireframe coverage is scenario-based: every affected route, dialog, system state, and approved asset is exercised.
-- No declared gate permits failed or skipped tests. Deferred work remains in the TODO and is not represented by skipped tests.
+- Every declared gate requires zero failures. The full-unit gate requires the six D11 skips and rejects every other skip. All targeted and cumulative test groups require zero skips. Deferred work remains in the TODO.
 
 ## 6. Secondary NUKE quality-gate project contract
 
@@ -120,9 +123,9 @@ After Phase 0, every feature phase uses these exact commands from the repository
 ```powershell
 pwsh -File ./requirements-build.ps1 TestGroups --TestGroup Requirements.P<n>.<Name> --Configuration Release
 pwsh -File ./requirements-build.ps1 RequirementsCoverage --TestGroup Requirements.P<n>.<Name> --MinimumLineCoverage 90 --Configuration Release
-pwsh -File ./requirements-build.ps1 Test --Configuration Release
+pwsh -File ./requirements-build.ps1 Test --TestRunId <run-id> --Configuration Release
 pwsh -File ./requirements-build.ps1 ValidateConfig --Configuration Release
-pwsh -File ./requirements-build.ps1 ValidateTraceability --Configuration Release
+pwsh -File ./requirements-build.ps1 ValidateTraceability --TestGroup Requirements.P<n>.<Name> --TestRunId <run-id> --Configuration Release
 pwsh -File ./requirements-build.ps1 ValidateArchitecture --Configuration Release
 ```
 
@@ -136,23 +139,46 @@ The repository's existing NUKE project remains the unchanged packaging and deplo
 
 Phase 0 cannot exit until each item is recorded as an operator-approved PlanningDecision or an external dependency with an explicit blocked behavior.
 
-- D01 — Structurizr CLI version and reproducible local invocation.
-- D02 — Director disposition: preserve the monolithic compatibility adapter until Web completion, or migrate Director to the segregated ports in Phase 1.
-- D03 — QBrain audit query path, paging, retention, authorization, correlation, and before/after redaction. Until supplied, only authoritative-unavailable behavior is implementable.
-- D04 — Requirement document delivery. The proposed default is response-native behavior: buffered content where QBrain returns content and server-side export metadata where QBrain returns metadata.
-- D05 — Opaque concurrency token for requirement, layer, use-case, graph, and diagram updates.
-- D06 — Batch limits and validation shape. The proposed default is no invented browser limit; QBrain remains authoritative and per-record details are retained when returned.
-- D07 — Diagram stale token. It must be server-authored; the client must not infer authoritative freshness from browser timestamps.
-- D08 — Identifier collision query. The proposed default is the normal kind-specific QBrain get operation unless QBrain exposes a dedicated existence query.
-- D09 — Hostile-validator runtime identity and receipt command available in this workspace. The role is functionally separate even if the implementation agent changes.
+- D01 — APPROVED: Structurizr CLI `2026.10.26` through the pinned `structurizr/structurizr` container image and the secondary NUKE `ValidateArchitecture` target.
+- D02 — Historical Director compatibility decision. D12 supersedes its implementation and migration scope.
+- D03 — DEPENDENCY BLOCKED: no authoritative QBrain audit query contract is available; implement only explicit authoritative-unavailable behavior until paging, retention, authorization, correlation, and redaction are supplied.
+- D04 — APPROVED: response-native document delivery, using buffered content when QBrain returns content and server-side export metadata when QBrain returns metadata.
+- D05 — APPROVED: use opaque server-authored concurrency tokens for requirement, layer, use-case, graph, and diagram updates.
+- D06 — APPROVED: invent no browser batch limit; QBrain remains authoritative and returned per-record details are retained.
+- D07 — APPROVED: diagram stale tokens are server-authored; browser timestamps never establish authoritative freshness.
+- D08 — APPROVED: use the normal kind-specific QBrain get operation for collision checks unless QBrain exposes a dedicated existence query.
+- D09 — APPROVED: route hostile validation cross-machine from PAYTON-LEGION2 to LAB-OMARCHY with the live Global-memory-selected model and effort; reviewers consume supplied evidence and do not build or run tests.
+
+- D10 — APPROVED for Phase 0 only (operator, 2026-11-26, MCP request `req-20261126T124719Z-copilot-phase0-exception`): the full-unit gate permits the six named Copilot tests to be reported as skipped with reason `Copilot tests are disabled.`. Require all six approved test identities exactly once as passed or skipped with the approved reason, plus zero failures and zero other skips. This historical Phase 0 decision is superseded by the standing D11 rule.
+- D11 — APPROVED as a standing exception (operator, 2026-11-26, MCP turn `req-20261126T194945Z-copilot-permanent`): keep the six named Copilot tests permanently skipped and otherwise untouched. In every phase, the full-unit gate requires each of the six identities exactly once with reason `Copilot tests are disabled.`. Missing, duplicate, re-enabled, or additional skipped tests and any failure fail the gate. The `PermanentlySkippedCopilotTests` map in `build-requirements/RequirementsGatePlanner.cs` lists the exact identities. Targeted and cumulative `TestGroups` still require zero skips.
+- D12 — APPROVED by operator scope direction (MCP turn `req-20261127T022511Z-director-out-of-scope`): Director is outside this plan. This supersedes Director implementation, migration, parity, and review work in the prior plan. The existing separation boundary and the standard repository-wide unit inventory remain repository constraints.
 
 ## 8. Phase charters
 
 ### Phase 0 — Governance, quality-gate bootstrap, and baseline
 
-- State: Draft
+- State: Complete. Phase 1 Round 2 cleared the shared D11 regression R07 at AGREE, with 100% accuracy and 100% completeness (7 PASS, 0 FAIL, 0 UNKNOWN).
+- Regression review receipts: `docs/receipts/hv/phase1-r2-20261126T201958/request.jsonl`, `docs/receipts/hv/phase1-r2-20261126T201958/response.jsonl`, and `docs/receipts/hv/phase1-r2-20261126T201958/verdict.json`. Reviewer MCP session `Codex-20261127T022835Z-webreqs-phase1-r2-hv`, turn `req-20261127T022835Z-webreqs-phase1-r2-hv`. The local failsafe verified the complete verdict bytes. Server readback timed out.
 - TODO task: Phase 0
 - Trace: `TR-WEB-ARCH-004`, `TR-WEB-QUALITY-016`, `TEST-WEB-015`
+- Latest hostile validation: Round 14 `AGREE` overall and for Task 0, with 100% accuracy and 100% completeness. The reviewer recorded 15 claims PASS, 0 FAIL, 0 UNKNOWN and 9 criteria PASS, 0 FAIL, 0 UNKNOWN, with 1 out of scope. The full unit gate passed with 945 passed, 6 D10-approved skips, and 0 failed across 951 tests. Task 0 was marked complete after this review. Phase 1 Round 1 reopened the shared D11 metadata regression. Receipts: `docs/receipts/hv/phase0-r14-20261126T082009/request.jsonl`, `docs/receipts/hv/phase0-r14-20261126T082009/response.jsonl`, `docs/receipts/hv/phase0-r14-20261126T082009/verdict.json`, and `docs/receipts/hv/phase0-r14-20261126T082009/mcp-persistence-receipt.json`. MCP session `Codex-20261126T142627Z-plugin-session`, turn `req-20261126T142705Z-prompt-4ee6`. The reviewed plan is preserved as `docs/receipts/hv/phase0-r14-20261126T082009/plan-before-completion.md`.
+
+Round 12 remediation and review scope (2026-11-19):
+
+- Changes under review are limited to Round 11 findings F1 through F4 and their direct blast radius.
+- F1: preserve the complete receiver path for a transport invoked through conditional access before a tracked member, with `ArchitectureValidator_RejectsFactoryCreatedTransportCalledViaConditionalMemberChain`.
+- F2: reject fully qualified and static-import direct I/O in Requirements ViewModels, with `ArchitectureValidator_RejectsFullyQualifiedFileIoInRequirementsViewModel` and `ArchitectureValidator_RejectsStaticImportedFileIoInRequirementsViewModel`.
+- F3: evaluate legal false `Exists(...)` MSBuild conditions when selecting `Choose` branches, with `ArchitectureValidator_RejectsDirectorWebCompileViaChooseOtherwiseWhenWhenUsesFalseExistsCondition`.
+- F1-F3 remediation implemented: the four hostile-review controls and three direct blast-radius controls (`ArchitectureValidator_AllowsUntrackedConditionalMemberWithSameTerminalName`, `ArchitectureValidator_AllowsUnusedStaticFileImportInRequirementsViewModel`, and `ArchitectureValidator_AllowsSafeCompileWhenExistsConditionIsTrue`) pass 7/7 with zero skips on 2026-11-19.
+- F4: regenerate immutable unit, gate, and pre-HV evidence after the scoped Phase 0 project-source inventory is stable.
+- F4 scope boundary: auxiliary `sites/` and `.openai/` dashboard artifacts are not Phase 0 project source and are excluded from hostile-validation identity. A `.gitignore` change is material only when it removes or hides in-scope project source; rules affecting only those auxiliary artifacts do not invalidate evidence.
+- The first Round 12 launch was cancelled after its request incorrectly broadened F4 to auxiliary Site metadata. Its partial artifacts are diagnostic only and are not a verdict or completion authority.
+- Scoped Round 12 result: F1, F3, and F4 PASS. F2 FAIL remains only for two direct-blast-radius cases: a cross-file `global using static` direct-I/O call is not propagated into the ViewModel analysis, and a callable field/property that shadows a statically imported method is falsely classified.
+- Required F2 controls from the scoped verdict are `ArchitectureValidator_RejectsGlobalStaticImportedFileIoInRequirementsViewModel` and `ArchitectureValidator_AllowsMemberShadowedStaticImportCallInRequirementsViewModel`. Round 13 subsequently verified both controls, including separate delegate-field and delegate-property cases.
+- Requirements in flux are limited to `TR-WEB-ARCH-004` acceptance criteria 02 and 03, `TR-WEB-QUALITY-016` acceptance criteria 02 through 04, and `TEST-WEB-015` acceptance criterion 02.
+- Round 11 PASS claims A1 through A5, A7 through A10, and A12 through A15 are retained as prior evidence, not represented as completed plan tasks. Task 0 is the indivisible plan task and receives a full Round 12 verdict because it is open and shares requirements in flux (`MEMORY-HV-100` rule 3.2).
+- Tasks 1 through 12 have no implementation requirement in flux from these changes and remain out of scope (`MEMORY-HV-100` rule 3.4).
+- Task 0 is marked complete in this plan and the live TODO only if its own verdict for the current evidence is `AGREE` with accuracy and completeness both at least 98, citing the paired request/response JSONL and durable session-log verdict (`MEMORY-HV-100` rules 1.2 and 2.1).
 
 V²: Make every later slice mechanically enforce Byrd v4 locally before feature code begins.
 
@@ -172,12 +198,12 @@ Deliverables:
 - Resolve D01 through D09 or mark the dependent phase Blocked.
 - Record the PlanningDecision entries in the session log and TODO.
 
-First RED tests:
+Named acceptance and negative-control tests:
 
 - `tests/McpServerManager.Web.Tests/Architecture/RequirementsBuildGateTests.cs`
 - `tests/McpServerManager.UI.Core.Tests/Architecture/RequirementsTraceabilityGateTests.cs`
 
-Expected RED: the secondary NUKE project, independent launchers, required targets, parameters, trace rules, architecture checks, and isolation assertions are absent.
+Negative control established after the green success-mock gate: the secondary NUKE project, independent launchers, required targets, parameters, trace rules, architecture checks, and isolation assertions are absent.
 
 Success-mock validation: invoke the secondary target contract against a fake test runner and fake trace inventory; prove target selection, non-zero failure propagation, zero-skip enforcement, coverage threshold behavior, and that no path loads or modifies the existing repository NUKE project.
 
@@ -198,10 +224,18 @@ Rollback: remove only `build-requirements/`, `requirements-build.ps1`, `requirem
 
 ### Phase 1 — Host-neutral contracts, ports, CQRS, reusable state, and compatibility
 
-- State: Draft
+- State: Complete. Round 7 returned independent AGREE at 100% accuracy and 100% completeness overall (62 PASS, 0 FAIL, 0 UNKNOWN) and for Task 1 (61 PASS, 0 FAIL, 0 UNKNOWN). No Phase 0 regression.
+- Round 7 receipts: `docs/receipts/hv/phase1-r7-20261127T005522/request.jsonl`, `docs/receipts/hv/phase1-r7-20261127T005522/response.jsonl`, `docs/receipts/hv/phase1-r7-20261127T005522/verdict.json`, and `docs/receipts/hv/phase1-r7-20261127T005522/mcp-persistence-receipt.json`. MCP review session `Codex-20261127T070259Z-webreqs-r7-review`, request `req-20261127T070259Z-webreqs-r7-review`. Full Phase 1 gate: `docs/receipts/hv/phase1-r7-20261127T005522/validated-gates-final.json`.
 - TODO task: Phase 1
-- Trace: all FRs; `TR-WEB-ARCH-004`, `TR-WEB-QUALITY-016`; all TEST-WEB-004…015
-- Use cases: 10230…10236
+- Green mock gate: `TestResults/phase1-foundation-mock-20261126T135825/test-groups.log` (126 passed), followed by the capability-variant mock gate at `TestResults/phase1-capability-variants-mock-20261126T140216/test-groups.log` (135 passed).
+- Round 1 found that the original receipts did not establish the required order for later capability and state tests. The repeated increments retain the mock fixtures, negative controls, and pre-change source hashes in `TestResults/phase1-r2-remediation-mock-20261126T201229/mock-proof.json` (208 passed) and `TestResults/phase1-r2-trace-mock-20261126T201624/mock-proof.json` (209 passed). After each mock run, its frozen assertions bind to the corrected production path. The original receipts are retained as historical evidence.
+- Round 3 isolates the two host scopes and aligns candidate validation with normal creation. The mock and production runs each passed 217 tests before the D12 scoped roster update. With D12 applied, the cancelled retry, command prerequisites, failure routing, and trace ownership increment passed 226 tests in each lane. The Round 3 receipt lists each pair and its frozen inputs.
+- Round 4 retains the historical chronology finding and adds a new ordered increment. A cancelled catalog request discards late success and keeps only the prior result for the exact scope and filter. Recovery and direct ingest use one prerequisite boundary. The executable trace distinguishes Markdown and wiki confirmation (AC-WEB-011-01) from the authority's created, updated, deleted, skipped, and error results (AC-WEB-011-02). The independent mock, same-case production binding, and refactor each passed 233 tests. Receipts are `TestResults/phase1-r4-current-behavior-mock-20261126T220556/mock-proof.json`, `TestResults/phase1-r4-current-behavior-binding-20261126T221603/binding-proof.json`, and `TestResults/phase1-r4-current-behavior-refactor-20261126T221732/refactor-proof.json`.
+- Round 5 proves native canonical and wiki ingest success separately and preserves typed QBrain errors through the confirmed ingest port without refreshing on failure. The trace validator requires both result evidence owners for AC-WEB-011-02. The independent mock and same-case production binding each passed 236 tests. Receipts are `TestResults/phase1-r5-ingest-evidence-mock-20261126T230554/mock-proof.json` and `TestResults/phase1-r5-ingest-evidence-binding-20261126T230727/binding-proof.json`.
+- Round 6 preserves the optional actor name supplied by QBrain for an ordered use-case step under AC-WEB-012-02, including a referenced actor outside the attached actor list and a null name. The existing named use-case detail round trip rejects omitted names and invented names. The independent mock and same-case production binding each passed 236 tests. Receipts are `TestResults/phase1-r6-usecase-fidelity-mock-20261127T000041/mock-proof.json` and `TestResults/phase1-r6-usecase-fidelity-binding-20261127T000153/binding-proof.json`.
+- Round 7 preserves a successful ignored-only ingest result without requesting refresh. Ingest requests refresh only when QBrain reports a positive created, updated, or deleted count in any category. The exact AC-WEB-011-02 owners cover changed success, ignored-only success, and typed authority errors. The independent mock and same-case production binding each passed 238 tests. Receipts are `TestResults/phase1-r7-ingest-refresh-mock-20261127T005500/mock-proof.json` and `TestResults/phase1-r7-ingest-refresh-binding-20261127T005640/binding-proof.json`.
+- Trace: `FR-WEB-004`, `FR-WEB-005`, `FR-WEB-006`, `FR-WEB-007`, `FR-WEB-008`, `FR-WEB-009`, `FR-WEB-010`, `FR-WEB-011`, `FR-WEB-012`, `FR-WEB-013`, `FR-WEB-014`, `FR-WEB-015`; `TR-WEB-ARCH-004`, `TR-WEB-QUALITY-016`; `TEST-WEB-004`, `TEST-WEB-005`, `TEST-WEB-006`, `TEST-WEB-007`, `TEST-WEB-008`, `TEST-WEB-009`, `TEST-WEB-010`, `TEST-WEB-011`, `TEST-WEB-012`, `TEST-WEB-013`, `TEST-WEB-014`, `TEST-WEB-015`
+- Use cases: 10230, 10231, 10232, 10233, 10234, 10235, 10236
 
 V²: Establish one testable shared model and orchestration boundary before any page implements behavior.
 
@@ -212,21 +246,33 @@ Deliverables:
 - CQRS commands and queries grouped by capability; messages contain primitives and host-neutral domain DTOs only.
 - Handlers for authorization, sequencing, typed failure translation, and deterministic refresh outcomes.
 - Reusable state and ViewModel foundations with no network, filesystem, process, or service-construction work.
-- One compatibility boundary for existing `RequirementsMessages.cs`, `IRequirementsApiClient`, existing requirement ViewModels, and Director adapter according to D02.
+- One compatibility boundary for existing `RequirementsMessages.cs`, `IRequirementsApiClient`, and existing requirement ViewModels.
 - Scoped DI registration contract shared by Web and Hybrid.
 
-First RED tests:
+Named acceptance and negative-control tests:
 
 - `tests/McpServerManager.UI.Core.Tests/Requirements/RequirementContractRoundTripTests.cs`
 - `tests/McpServerManager.UI.Core.Tests/Requirements/RequirementsMessageShapeTests.cs`
 - `tests/McpServerManager.UI.Core.Tests/Requirements/RequirementsHandlerSuccessTests.cs`
 - `tests/McpServerManager.UI.Core.Tests/Requirements/RequirementsViewModelDispatchTests.cs`
 - `tests/McpServerManager.UI.Core.Tests/Architecture/RequirementsBoundaryTests.cs`
-- `tests/McpServerManager.Director.Tests/RequirementsCompatibilityTests.cs`
+- `tests/McpServerManager.Web.Tests/RequirementsFoundationHostTests.cs`
+- `tests/McpServerManager.Web.Tests/Architecture/RequirementsGateBehaviorTests.cs` (cumulative executable trace)
 
-Expected RED: missing records, ports, messages, handlers, ViewModels, registration, and lossless compatibility mapping.
+Negative control established after the green success-mock gate: missing records, ports, messages, handlers, ViewModels, registration, and lossless compatibility mapping.
 
 Success-mock validation: successful substitutes return every native result variant; handlers make the expected call once, make no unrelated calls, preserve workspace-independent data, and return deterministic refresh scopes.
+
+Phase 1 acceptance mapping:
+
+- `RequirementContractRoundTripTests` checks native details, ordered criteria, scope keys, schema-v1 graphs, and the native use-case aggregate including special requirements and extension points. `RequirementsHandlerSuccessTests` forwards populated authority fixtures for overview and traceability, the effective layer partitions, the stored recovery run, native document variants, and the audit port.
+- Host-neutral message shapes and segregated ports are covered by `RequirementsMessageShapeTests` and `RequirementsBoundaryTests` (TR-WEB-ARCH-004 and the Phase 1 contract portions of TEST-WEB-004 through TEST-WEB-015). Commands and queries carry workspace context, primitives, and domain models. Transport, rendering, and authentication types remain at the host boundary.
+- Capability routing, authorization, cancellation, failure translation, identifier sequencing, and deterministic refresh are covered by `RequirementsHandlerSuccessTests` (FR-WEB-004 through FR-WEB-015 as foundation contracts, including AC-WEB-006-03 and AC-WEB-015-02). A result may request refresh only for a completed mutation. Recovery replay and conflict remain distinct, and the audit dependency has an explicit unavailable outcome.
+- `RequirementsViewModelDispatchTests` exercises workspace switching, late replies, safe filter retention, and draft clearing. Generation changes use the same ordinal comparison as the host scope and authorization, including when only path casing changes. The original scope can also be selected again while an older request is pending. A cancelled retry retains only the previously loaded catalog for the exact scope and filter and preserves the current workspace draft.
+- `RequirementsFoundationHostTests` exercises the actual Web and Hybrid dispatcher and connection monitor. A disconnected catalog retains the last snapshot and avoids the catalog port. A retry after recovery replaces the snapshot, and the unbound audit capability reports its own unavailable state.
+- Normal candidate generation uses the kind-specific grammar enforced by QBrain `RequirementsWorkflow` on the normal FR, TR, and TEST create paths. The generated response must be the complete identifier, including valid alphanumeric segments and the three-decimal-digit suffix. Cancellation after generation stops before the collision query.
+- The same scoped registrations must resolve from the Web and Hybrid composition root. `RequirementsFoundationHostTests` verifies that concurrent scopes keep independent workspace selection, transport state, and authorization, including when one scope changes its selection while the other has an outstanding read. `RequirementsBoundaryTests` verifies the fail-closed behavior of unbound capability ports under AC-TR-WEB-ARCH-004-03.
+- Phase 1 acceptance requires the contract, handler, state, and host evidence named in the phase manifest. Read the cumulative run and Cobertura reports for AC-TEST-WEB-015-02 and the ordered mock, binding, and exit receipts for AC-TR-WEB-QUALITY-016-02. Apply the criterion acceptance rule in section 5 to behavior fully proven in this phase. Record any remaining evidence under the phase responsible for that behavior. The Phase 0 gates are re-run cumulatively, with full-unit results evaluated under D11.
 
 GREEN and refactor: add the smallest contracts and orchestration needed by later phases; centralize mapping and typed failures; keep page/rendering types out of UI.Core.
 
@@ -238,11 +284,10 @@ Exit:
 
 - UI.Core is host-neutral and interface-segregated.
 - Web and Hybrid can resolve the same scoped graph.
-- Director boundary follows D02 and contains no simulated-success workspace assignment.
 - Architecture and traceability gates pass.
 - Hostile validator agrees.
 
-Rollback: additive contracts remain behind unused registrations; compatibility adapter restores previous callers without Director referencing Web.
+Rollback: additive contracts can remain unused behind the existing compatibility boundary.
 
 ### Phase 2 — Requirements shell, overview, workspace scope, and operational states
 
@@ -262,7 +307,7 @@ Deliverables:
 - Permission-aware actions, focus management, status announcements, and route/query preservation.
 - Approved assets 00, 01, and 11.
 
-First RED tests:
+Named acceptance and negative-control tests:
 
 - `tests/McpServerManager.UI.Core.Tests/Requirements/RequirementsShellViewModelTests.cs`
 - `tests/McpServerManager.Web.Tests/Requirements/RequirementsShellComponentTests.cs`
@@ -270,7 +315,7 @@ First RED tests:
 - `tests/McpServerManager.Web.Tests/Requirements/RequirementsOperationalStateTests.cs`
 - `tests/McpServerManager.Web.Tests/Requirements/RequirementsWorkspaceSwitchTests.cs`
 
-Expected RED: routes, shell state, overview projection, invalidation, and accessible state presenters are absent.
+Negative control established after the green success-mock gate: routes, shell state, overview projection, invalidation, and accessible state presenters are absent.
 
 Success-mock validation: successful overview and permission substitutes produce the approved state; workspace switch proves the old snapshot is never presented as current.
 
@@ -286,7 +331,7 @@ Rollback: remove route/nav registration and shared shell components; no server s
 
 - State: Draft
 - TODO task: Phase 3
-- Trace: `FR-WEB-005`, `FR-WEB-006`, `FR-WEB-007`, `FR-WEB-015`; corresponding TRs and `TEST-WEB-005`, `TEST-WEB-006`, `TEST-WEB-007`, `TEST-WEB-015`
+- Trace: `FR-WEB-005`, `FR-WEB-006`, `FR-WEB-007`, `FR-WEB-015`; `TR-WEB-CATALOG-005`, `TR-WEB-ID-006`, `TR-WEB-CRITERIA-007`; `TEST-WEB-005`, `TEST-WEB-006`, `TEST-WEB-007`, `TEST-WEB-015`
 - Use case: 10230
 
 V²: Let authorized users safely maintain native requirement records without losing drafts, fields, criteria, or workspace authority.
@@ -301,7 +346,7 @@ Deliverables:
 - Blank-ID flow through QuadBrain chat completions; exact-one-candidate parsing; kind grammar; D08 collision query; editable confirmation; normal QBrain create.
 - Approved assets 02 and 03.
 
-First RED tests:
+Named acceptance and negative-control tests:
 
 - `tests/McpServerManager.UI.Core.Tests/Requirements/RequirementCatalogHandlerTests.cs`
 - `tests/McpServerManager.UI.Core.Tests/Requirements/RequirementEditorViewModelTests.cs`
@@ -311,7 +356,7 @@ First RED tests:
 - `tests/McpServerManager.Web.Tests/Requirements/RequirementCatalogComponentTests.cs`
 - `tests/McpServerManager.Web.Tests/Requirements/RequirementEditorComponentTests.cs`
 
-Expected RED: native detail round-trip, Markdown tabs, criteria operations, mutation sequencing, and identifier workflow are absent.
+Negative control established after the green success-mock gate: native detail round-trip, Markdown tabs, criteria operations, mutation sequencing, and identifier workflow are absent.
 
 Success-mock validation: all success substitutes return realistic native records; generated-ID tests prove create is not called before confirmation and no mutation occurs on generation, grammar, collision, or permission failure.
 
@@ -340,14 +385,14 @@ Deliverables:
 - Partial-failure projection and authoritative refresh.
 - Approved asset 04.
 
-First RED tests:
+Named acceptance and negative-control tests:
 
 - `tests/McpServerManager.UI.Core.Tests/Requirements/RequirementsTraceabilityQueryHandlerTests.cs`
 - `tests/McpServerManager.UI.Core.Tests/Requirements/RequirementsTraceabilityViewModelTests.cs`
 - `tests/McpServerManager.Web.Tests/Requirements/RequirementTraceabilityApiClientAdapterTests.cs`
 - `tests/McpServerManager.Web.Tests/Requirements/RequirementsTraceabilityComponentTests.cs`
 
-Expected RED: joined projection, filters, repairs, and refresh scopes are absent.
+Negative control established after the green success-mock gate: joined projection, filters, repairs, and refresh scopes are absent.
 
 Success-mock validation: independent success substitutes prove the join and refresh logic without browser authority; partial success remains explicitly partial.
 
@@ -376,14 +421,14 @@ Deliverables:
 - Concurrency behavior from D05.
 - Approved assets 05 and 06.
 
-First RED tests:
+Named acceptance and negative-control tests:
 
 - `tests/McpServerManager.UI.Core.Tests/Requirements/RequirementLayerHandlerTests.cs`
 - `tests/McpServerManager.UI.Core.Tests/Requirements/RequirementLayerViewModelTests.cs`
 - `tests/McpServerManager.Web.Tests/Requirements/RequirementLayerApiClientAdapterTests.cs`
 - `tests/McpServerManager.Web.Tests/Requirements/RequirementLayerComponentTests.cs`
 
-Expected RED: split service ownership, immutability, effective projection, and concurrency handling are absent.
+Negative control established after the green success-mock gate: split service ownership, immutability, effective projection, and concurrency handling are absent.
 
 Success-mock validation: Workspace and Requirements substitutes prove each call goes to the correct owner and no duplicate mutation occurs.
 
@@ -412,7 +457,7 @@ Deliverables:
 - Copy that excludes unsupported mappings, deletion, notes, criteria, and scope.
 - Approved assets 07 and 08.
 
-First RED tests:
+Named acceptance and negative-control tests:
 
 - `tests/McpServerManager.UI.Core.Tests/Requirements/RequirementRecoveryHashTests.cs`
 - `tests/McpServerManager.UI.Core.Tests/Requirements/RequirementRecoveryHandlerTests.cs`
@@ -420,7 +465,7 @@ First RED tests:
 - `tests/McpServerManager.Web.Tests/Requirements/RequirementRecoveryApiClientAdapterTests.cs`
 - `tests/McpServerManager.Web.Tests/Requirements/RequirementRecoveryComponentTests.cs`
 
-Expected RED: payload identity, sequencing, replay/conflict, and bounded field model are absent.
+Negative control established after the green success-mock gate: payload identity, sequencing, replay/conflict, and bounded field model are absent.
 
 Success-mock validation: dry run and apply success substitutes receive byte-for-byte equivalent normalized payload content, identical hash, and identical key; failure tests prove apply cannot bypass review.
 
@@ -449,7 +494,7 @@ Deliverables:
 - D04 response-native download/export handling.
 - Approved asset 09.
 
-First RED tests:
+Named acceptance and negative-control tests:
 
 - `tests/McpServerManager.UI.Core.Tests/Requirements/RequirementDocumentHandlerTests.cs`
 - `tests/McpServerManager.UI.Core.Tests/Requirements/RequirementDocumentViewModelTests.cs`
@@ -457,7 +502,7 @@ First RED tests:
 - `tests/McpServerManager.Web.Tests/Requirements/RequirementDocumentComponentTests.cs`
 - `tests/McpServerManager.Web.Tests/Requirements/RequirementDocumentWorkspaceIsolationTests.cs`
 
-Expected RED: confirmation, result projection, selectors, transfer behavior, and isolation are absent.
+Negative control established after the green success-mock gate: confirmation, result projection, selectors, transfer behavior, and isolation are absent.
 
 Success-mock validation: each format and result form succeeds through the correct workspace client; no unsupported preview is asserted as authoritative.
 
@@ -485,7 +530,7 @@ Deliverables:
 - Approval lifecycle, product membership, Realizes links, and QBrain coverage.
 - Approved assets 12 and 13.
 
-First RED tests:
+Named acceptance and negative-control tests:
 
 - `tests/McpServerManager.UI.Core.Tests/Requirements/UseCaseAggregateContractTests.cs`
 - `tests/McpServerManager.UI.Core.Tests/Requirements/UseCaseHandlerTests.cs`
@@ -494,7 +539,7 @@ First RED tests:
 - `tests/McpServerManager.Web.Tests/Requirements/UseCaseCatalogComponentTests.cs`
 - `tests/McpServerManager.Web.Tests/Requirements/UseCaseEditorComponentTests.cs`
 
-Expected RED: aggregate mapping, ordering, lifecycle, product, Realizes, and coverage behavior are absent.
+Negative control established after the green success-mock gate: aggregate mapping, ordering, lifecycle, product, Realizes, and coverage behavior are absent.
 
 Success-mock validation: complete successful aggregates round-trip without reordered steps or lost fields; lifecycle and Realizes calls remain distinct and refresh authoritative coverage.
 
@@ -522,7 +567,7 @@ Deliverables:
 - Mermaid and PlantUML from persisted graph; sequence views from current flows and steps.
 - Approved asset 14.
 
-First RED tests:
+Named acceptance and negative-control tests:
 
 - `tests/McpServerManager.UI.Core.Tests/Requirements/UseCaseGraphContractTests.cs`
 - `tests/McpServerManager.UI.Core.Tests/Requirements/UseCaseDiagramHandlerTests.cs`
@@ -530,7 +575,7 @@ First RED tests:
 - `tests/McpServerManager.Web.Tests/Requirements/UseCaseDiagramApiClientAdapterTests.cs`
 - `tests/McpServerManager.Web.Tests/Requirements/UseCaseDiagramComponentTests.cs`
 
-Expected RED: graph round trip, editor operations, source separation, stale protection, and last-valid rendering are absent.
+Negative control established after the green success-mock gate: graph round trip, editor operations, source separation, stale protection, and last-valid rendering are absent.
 
 Success-mock validation: graph-save and generation substitutes prove the correct source is used; invalid/stale responses never replace the last valid diagram.
 
@@ -559,7 +604,7 @@ Deliverables:
 - No browser-derived fallback.
 - Approved asset 10.
 
-First RED tests:
+Named acceptance and negative-control tests:
 
 - `tests/McpServerManager.UI.Core.Tests/Requirements/RequirementAuditContractTests.cs`
 - `tests/McpServerManager.UI.Core.Tests/Requirements/RequirementAuditHandlerTests.cs`
@@ -567,7 +612,7 @@ First RED tests:
 - `tests/McpServerManager.Web.Tests/Requirements/RequirementAuditUnavailableComponentTests.cs`
 - Deferred-but-not-skipped integration tests are created only when D03 exists; until then they remain a blocked TODO and are not part of a declared executable gate.
 
-Expected RED: audit contracts and explicit authoritative-unavailable behavior are absent.
+Negative control established after the green success-mock gate: audit contracts and explicit authoritative-unavailable behavior are absent.
 
 Success-mock validation: unavailable result produces the approved state and no local event synthesis. After D03, successful authoritative pages preserve server redaction and correlations.
 
@@ -584,17 +629,16 @@ Exit distinction:
 
 Rollback: remove live adapter registration and return to explicit authoritative-unavailable.
 
-### Phase 11 — Director disposition, cross-host integration, visual/accessibility validation, and smoke
+### Phase 11 — Web and Hybrid integration, visual and accessibility validation, and smoke
 
 - State: Draft
 - TODO task: Phase 11
-- Trace: all FR/TR/TEST; UCs 10230…10236
+- Trace: `FR-WEB-004`, `FR-WEB-005`, `FR-WEB-006`, `FR-WEB-007`, `FR-WEB-008`, `FR-WEB-009`, `FR-WEB-010`, `FR-WEB-011`, `FR-WEB-012`, `FR-WEB-013`, `FR-WEB-014`, `FR-WEB-015`; `TR-WEB-ARCH-004`, `TR-WEB-AUDIT-014`, `TR-WEB-CATALOG-005`, `TR-WEB-CRITERIA-007`, `TR-WEB-DIAGRAM-013`, `TR-WEB-DOCS-011`, `TR-WEB-ID-006`, `TR-WEB-LAYER-009`, `TR-WEB-OPS-015`, `TR-WEB-QUALITY-016`, `TR-WEB-RECOVERY-010`, `TR-WEB-SHELL-004`, `TR-WEB-TRACE-008`, `TR-WEB-USECASE-012`; `TEST-WEB-004`, `TEST-WEB-005`, `TEST-WEB-006`, `TEST-WEB-007`, `TEST-WEB-008`, `TEST-WEB-009`, `TEST-WEB-010`, `TEST-WEB-011`, `TEST-WEB-012`, `TEST-WEB-013`, `TEST-WEB-014`, `TEST-WEB-015`; UCs 10230, 10231, 10232, 10233, 10234, 10235, 10236
 
-V²: Prove the subsystem behaves consistently across shared Web and Hybrid surfaces and preserves the Director boundary.
+V²: Prove the subsystem behaves consistently across shared Web and Hybrid surfaces.
 
 Deliverables:
 
-- Execute D02: either migrate Director to segregated UI.Core ports now or retain and document the tested compatibility bridge with removal criteria.
 - QBrain and QuadBrain contract tests using the actual configured client package.
 - Web/Hybrid registration and scoped-lifetime validation.
 - End-to-end bUnit journeys for every use case and operational state.
@@ -602,15 +646,14 @@ Deliverables:
 - Windows Hybrid smoke and Linux `mcp-web` smoke on packaged binaries.
 - No CI/CD dependency.
 
-First RED tests:
+Named acceptance and negative-control tests:
 
 - `tests/McpServerManager.Web.Tests/Requirements/RequirementsCrossHostRegistrationTests.cs`
-- `tests/McpServerManager.Director.Tests/RequirementsDirectorParityTests.cs`
 - `tests/McpServerManager.Web.Tests/Requirements/RequirementsEndToEndComponentTests.cs`
 - `tests/McpServerManager.Web.Tests/Requirements/RequirementsAccessibilityTests.cs`
 - aiUnit scenario definitions and evidence under `tests/aiunit/requirements/`, keyed to every asset in `docs/wireframes/web-ui/requirements/_manifest.md`.
 
-Expected RED: cross-host parity, final Director disposition, complete journeys, approved-asset comparisons, and packaged runtime smoke are absent.
+Negative control established after the green success-mock gate: cross-host parity, complete journeys, approved-asset comparisons, and packaged runtime smoke are absent.
 
 Success-mock validation: full success journeys use controlled QBrain/QuadBrain fixtures before live smoke; auth and workspace changes are explicit in every fixture.
 
@@ -626,7 +669,7 @@ Rollback: restore compatibility registrations; package changes remain versioned 
 
 - State: Draft
 - TODO task: Phase 12
-- Trace: all FR/TR/TEST/AC/UC and `PLAN-WEBREQS-001`
+- Trace: `FR-WEB-004`, `FR-WEB-005`, `FR-WEB-006`, `FR-WEB-007`, `FR-WEB-008`, `FR-WEB-009`, `FR-WEB-010`, `FR-WEB-011`, `FR-WEB-012`, `FR-WEB-013`, `FR-WEB-014`, `FR-WEB-015`; `TR-WEB-ARCH-004`, `TR-WEB-AUDIT-014`, `TR-WEB-CATALOG-005`, `TR-WEB-CRITERIA-007`, `TR-WEB-DIAGRAM-013`, `TR-WEB-DOCS-011`, `TR-WEB-ID-006`, `TR-WEB-LAYER-009`, `TR-WEB-OPS-015`, `TR-WEB-QUALITY-016`, `TR-WEB-RECOVERY-010`, `TR-WEB-SHELL-004`, `TR-WEB-TRACE-008`, `TR-WEB-USECASE-012`; `TEST-WEB-004`, `TEST-WEB-005`, `TEST-WEB-006`, `TEST-WEB-007`, `TEST-WEB-008`, `TEST-WEB-009`, `TEST-WEB-010`, `TEST-WEB-011`, `TEST-WEB-012`, `TEST-WEB-013`, `TEST-WEB-014`, `TEST-WEB-015`; UCs 10230, 10231, 10232, 10233, 10234, 10235, 10236; all mapped ACs and `PLAN-WEBREQS-001`
 
 V²: Finish with reproducible evidence, truthful architecture, and a releasable local package rather than an implementation that is merely believed complete.
 
@@ -636,16 +679,16 @@ Deliverables:
 - XML documentation and dated change-log entries with canonical IDs, what changed, and why; no new CS1591 warnings.
 - Structurizr proposed elements promoted to current only where verified.
 - C4 diagrams, architecture README, operator configuration, audit-dependency status, migration notes, rollback notes, and package notes updated.
-- Local package build for `mcp-web` and Director, if affected, by invoking the repository NUKE project's already-existing packaging targets unchanged; Windows and Linux payload inspection and generic-launcher validation.
+- Local package build for `mcp-web` by invoking the repository NUKE project's already-existing packaging targets unchanged; Windows and Linux payload inspection and generic-launcher validation.
 - Matching hostile-validator Markdown and JSON receipts with AGREE.
 - Retrospective and durable follow-up TODOs for legitimately deferred work.
 - Release handoff. NuGet publish, production deployment, and Omarchy global installation require explicit release authorization.
 
-First RED tests: no new product tests. Closure starts only after all prior groups are green. Documentation/traceability/package assertions must fail if evidence, IDs, payloads, launcher selection, or architecture status is missing.
+Named acceptance and negative-control tests: no new product tests. Closure starts only after all prior groups are green. Documentation/traceability/package assertions must fail if evidence, IDs, payloads, launcher selection, or architecture status is missing.
 
 GREEN and refactor: correct only evidence, docs, packaging metadata, or defects exposed by full validation; any behavioral defect returns to the owning feature phase and repeats its TDD cycle.
 
-Coverage: no regression from prior thresholds; 100% traceability and approved-asset evidence; zero failed and zero skipped tests across the declared full scope.
+Coverage: no regression from prior thresholds, 100% traceability and approved-asset evidence, and the full-unit outcome required by D11.
 
 Gate: `Requirements.P12.Closure`, every prior group, full unit and integration scopes, local package validation, configuration, traceability, architecture, XML documentation, and hostile validation.
 
@@ -664,8 +707,7 @@ Rollback: retain the last known-good package and additive compatibility boundary
 - QBrain remains the only requirements data store; no Web schema or browser cache migration is introduced.
 - New UI.Core contracts are additive through Phase 10.
 - Existing requirements contracts are bridged at one compatibility boundary. No business rule is duplicated in the bridge.
-- Director migration timing follows D02. Director never references Web.
-- Existing placeholder workspace-assignment success behavior is not preserved as real behavior; it must call an approved service or return a typed unavailable result.
+- The repository architecture gate continues to enforce the separation boundary recorded in D12.
 - Cleanup and obsolete removal occur only after two green validation cycles and cross-host proof.
 - Rollback is registration- and package-based; no destructive requirement data backfill is planned.
 

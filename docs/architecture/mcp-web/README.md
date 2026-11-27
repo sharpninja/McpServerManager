@@ -1,12 +1,12 @@
 # mcp-web C4 architecture
 
-Status: planning only. The implementation plan is not approved.
+Status: Phase 0 passed implementation review and the shared D11 regression check. Phase 1 passed independent review. Phases 2 through 12 remain gated. Director is outside the Requirements implementation plan under D12.
 
 ## Purpose
 
-This architecture package reverse engineers the current mcp-web runtime and records the proposed Requirements Management definitions in Structurizr data only. It does not add product or test code.
+The Structurizr model describes the mcp-web runtime, the shared Requirements foundation, and the proposed product surfaces that depend on it.
 
-The model is at [structurizr/workspace.dsl](structurizr/workspace.dsl).
+The model is at [structurizr/workspace.dsl](https://github.com/sharpninja/McpServerManager/blob/cursor/qbrain-ai-rebrand-phase2-91dd/docs/architecture/mcp-web/structurizr/workspace.dsl).
 
 ## Diagrams of new and changed C4 elements
 
@@ -23,57 +23,57 @@ Color and line conventions:
 
 New requirements roles, the changed management-client boundary, QuadBrain identifier generation, and the missing authoritative audit-query capability.
 
-[Open SVG](diagrams/01-system-context-changes.svg) · [Graphviz source](diagrams/01-system-context-changes.dot)
+[Open SVG](https://github.com/sharpninja/McpServerManager/blob/cursor/qbrain-ai-rebrand-phase2-91dd/docs/architecture/mcp-web/diagrams/01-system-context-changes.svg) · [Graphviz source](https://github.com/sharpninja/McpServerManager/blob/cursor/qbrain-ai-rebrand-phase2-91dd/docs/architecture/mcp-web/diagrams/01-system-context-changes.dot)
 
-![C4 system context changes](diagrams/01-system-context-changes.svg)
+![C4 system context changes](https://raw.githubusercontent.com/sharpninja/McpServerManager/cursor/qbrain-ai-rebrand-phase2-91dd/docs/architecture/mcp-web/diagrams/01-system-context-changes.svg)
 
 ### Container changes
 
-The Web, UI.Core, and Director containers affected by the plan, plus the QBrain and QuadBrain containers they consume.
+The shared Web and UI.Core containers and their QBrain and QuadBrain dependencies. The retained design projection shows Director as historical context.
 
-[Open SVG](diagrams/02-container-changes.svg) · [Graphviz source](diagrams/02-container-changes.dot)
+[Open SVG](https://github.com/sharpninja/McpServerManager/blob/cursor/qbrain-ai-rebrand-phase2-91dd/docs/architecture/mcp-web/diagrams/02-container-changes.svg) · [Graphviz source](https://github.com/sharpninja/McpServerManager/blob/cursor/qbrain-ai-rebrand-phase2-91dd/docs/architecture/mcp-web/diagrams/02-container-changes.dot)
 
-![C4 container changes](diagrams/02-container-changes.svg)
+![C4 container changes](https://raw.githubusercontent.com/sharpninja/McpServerManager/cursor/qbrain-ai-rebrand-phase2-91dd/docs/architecture/mcp-web/diagrams/02-container-changes.svg)
 
 ### Shared Web Runtime component changes
 
 The new Requirements shell, thin pages, host adapters, and QuadBrain identifier adapter, together with the changed shell and composition root.
 
-[Open SVG](diagrams/03-web-components-changes.svg) · [Graphviz source](diagrams/03-web-components-changes.dot)
+[Open SVG](https://github.com/sharpninja/McpServerManager/blob/cursor/qbrain-ai-rebrand-phase2-91dd/docs/architecture/mcp-web/diagrams/03-web-components-changes.svg) · [Graphviz source](https://github.com/sharpninja/McpServerManager/blob/cursor/qbrain-ai-rebrand-phase2-91dd/docs/architecture/mcp-web/diagrams/03-web-components-changes.dot)
 
-![C4 Shared Web Runtime component changes](diagrams/03-web-components-changes.svg)
+![C4 Shared Web Runtime component changes](https://raw.githubusercontent.com/sharpninja/McpServerManager/cursor/qbrain-ai-rebrand-phase2-91dd/docs/architecture/mcp-web/diagrams/03-web-components-changes.svg)
 
 ### Shared UI.Core component changes
 
 The target domain contracts, CQRS messages and handlers, service ports, reusable ViewModels, operation state, and migration from the current lossy requirements contracts.
 
-[Open SVG](diagrams/04-ui-core-components-changes.svg) · [Graphviz source](diagrams/04-ui-core-components-changes.dot)
+[Open SVG](https://github.com/sharpninja/McpServerManager/blob/cursor/qbrain-ai-rebrand-phase2-91dd/docs/architecture/mcp-web/diagrams/04-ui-core-components-changes.svg) · [Graphviz source](https://github.com/sharpninja/McpServerManager/blob/cursor/qbrain-ai-rebrand-phase2-91dd/docs/architecture/mcp-web/diagrams/04-ui-core-components-changes.dot)
 
-![C4 Shared UI.Core component changes](diagrams/04-ui-core-components-changes.svg)
+![C4 Shared UI.Core component changes](https://raw.githubusercontent.com/sharpninja/McpServerManager/cursor/qbrain-ai-rebrand-phase2-91dd/docs/architecture/mcp-web/diagrams/04-ui-core-components-changes.svg)
 
 ### QBrain and QuadBrain dependencies
 
 The broader use of existing QBrain capabilities, the new QuadBrain dependency, and the proposed QBrain audit-query gap.
 
-[Open SVG](diagrams/05-qbrain-quadbrain-changes.svg) · [Graphviz source](diagrams/05-qbrain-quadbrain-changes.dot)
+[Open SVG](https://github.com/sharpninja/McpServerManager/blob/cursor/qbrain-ai-rebrand-phase2-91dd/docs/architecture/mcp-web/diagrams/05-qbrain-quadbrain-changes.svg) · [Graphviz source](https://github.com/sharpninja/McpServerManager/blob/cursor/qbrain-ai-rebrand-phase2-91dd/docs/architecture/mcp-web/diagrams/05-qbrain-quadbrain-changes.dot)
 
-![C4 QBrain and QuadBrain dependency changes](diagrams/05-qbrain-quadbrain-changes.svg)
+![C4 QBrain and QuadBrain dependency changes](https://raw.githubusercontent.com/sharpninja/McpServerManager/cursor/qbrain-ai-rebrand-phase2-91dd/docs/architecture/mcp-web/diagrams/05-qbrain-quadbrain-changes.svg)
 
 ### Director compatibility boundary
 
-The existing Director adapter and composition root, the current compatibility port, the proposed interface-segregated ports, and the unresolved migration-timing decision.
+This is a retained historical view of the existing legacy boundary. D12 excludes Director from the implementation plan.
 
-[Open SVG](diagrams/06-director-compatibility-changes.svg) · [Graphviz source](diagrams/06-director-compatibility-changes.dot)
+[Open SVG](https://github.com/sharpninja/McpServerManager/blob/cursor/qbrain-ai-rebrand-phase2-91dd/docs/architecture/mcp-web/diagrams/06-director-compatibility-changes.svg) · [Graphviz source](https://github.com/sharpninja/McpServerManager/blob/cursor/qbrain-ai-rebrand-phase2-91dd/docs/architecture/mcp-web/diagrams/06-director-compatibility-changes.dot)
 
-![C4 Director compatibility changes](diagrams/06-director-compatibility-changes.svg)
+![C4 Director compatibility changes](https://raw.githubusercontent.com/sharpninja/McpServerManager/cursor/qbrain-ai-rebrand-phase2-91dd/docs/architecture/mcp-web/diagrams/06-director-compatibility-changes.svg)
 
 ### Use-case dynamic summary
 
 The seven planned requirements workflows from actor and view state through UI.Core boundaries to QBrain or QuadBrain.
 
-[Open SVG](diagrams/07-use-case-dynamics.svg) · [Graphviz source](diagrams/07-use-case-dynamics.dot)
+[Open SVG](https://github.com/sharpninja/McpServerManager/blob/cursor/qbrain-ai-rebrand-phase2-91dd/docs/architecture/mcp-web/diagrams/07-use-case-dynamics.svg) · [Graphviz source](https://github.com/sharpninja/McpServerManager/blob/cursor/qbrain-ai-rebrand-phase2-91dd/docs/architecture/mcp-web/diagrams/07-use-case-dynamics.dot)
 
-![C4 Requirements Management dynamic summary](diagrams/07-use-case-dynamics.svg)
+![C4 Requirements Management dynamic summary](https://raw.githubusercontent.com/sharpninja/McpServerManager/cursor/qbrain-ai-rebrand-phase2-91dd/docs/architecture/mcp-web/diagrams/07-use-case-dynamics.svg)
 
 ## Scope represented
 
@@ -103,7 +103,7 @@ The following are observations from the repository and live QBrain contracts:
 - `WebMcpContext` owns control and active-workspace clients and synchronizes bearer/API-key authentication with the selected workspace.
 - `McpServerManager.UI.Core` is the host-agnostic shared library for CQRS contracts, handlers, API abstractions, state, and reusable ViewModels.
 - the existing requirements slice in UI.Core and Director is intentionally shown as `CurrentLimited`. Its DTOs retain only basic FR/TR/TEST/mapping fields and cannot support the approved subsystem without expansion.
-- the existing Director requirements adapter performs real basic CRUD/mapping/generation calls, but its workspace-assignment methods currently return simulated success.
+- the Director requirements adapter preserves CRUD, mappings, and document generation. Workspace assignment returns typed unavailability for FR, TR, and TEST.
 - QBrain already exposes the native requirements, acceptance criteria, mappings, layers/effective resolution, recovery, documents, use cases, diagram graph, lifecycle, product, and coverage behavior needed by FR-WEB-004 through FR-WEB-013 and most of FR-WEB-015.
 - the workspace current requirement layer is owned by the QBrain workspace service, while layer catalog/effective resolution is owned by the requirements service.
 - QBrain does not currently expose the durable cross-operation requirements audit query required by FR-WEB-014.
@@ -118,64 +118,25 @@ The target model applies the repository's cross-platform methodology:
 - CQRS messages carry primitives and transport-neutral DTOs only. They never carry ViewModel, HTTP, Razor, MAUI, or Terminal.Gui objects.
 - handlers own application behavior, authorization, validation sequencing, refresh/invalidation outcomes, and typed failure mapping.
 - interface-segregated UI.Core service ports define host-independent operations.
-- Web and Director adapters implement those ports and own typed-client calls, active-workspace propagation, authentication forwarding, and transport mapping.
+- Web adapters implement those ports and own typed-client calls, active-workspace propagation, authentication forwarding, and transport mapping for Web and Hybrid.
 - QBrain remains the source of truth. Browser or ViewModel state is never treated as authoritative requirements or audit data.
 - runtime workspace values are resolved from `WorkspaceContextViewModel` and readiness gates rather than pushed imperatively into services.
 - the existing `IRequirementsApiClient` remains as a compatibility boundary until consumers migrate. New behavior must not be implemented twice behind the old and new ports.
 
-## Proposed code definitions recorded in C4 data
+## Phase 1 contracts and planned host features
 
-The Structurizr properties record the proposed names, not implementations.
-
-### Domain contracts
-
-- `RequirementKind`
-- `RequirementKey`
-- `RequirementSummary`
-- `FunctionalRequirement`
-- `TechnicalRequirement`
-- `TestingRequirement`
-- `AcceptanceCriterion`
-- `RequirementMapping`
-- `RequirementLayer`
-- `RequirementScope`
-- `EffectiveRequirementSet`
-- `WorkspaceCurrentRequirementLayer`
-- `RequirementRecoveryPayload`
-- `RequirementRecoveryPlan`
-- `RequirementRecoveryAction`
-- `RequirementRecoveryRun`
-- `RequirementDocumentInput`
-- `RequirementIngestResult`
-- `GeneratedRequirementDocument`
-- `UseCaseSummary`
-- `UseCaseAggregate`
-- `UseCaseActor`
-- `UseCaseFlow`
-- `UseCaseStep`
-- `UseCaseFrLink`
-- `UseCaseCoverage`
-- `UseCaseDiagramGraph`
-- `UseCaseDiagram`
-- `RequirementAuditEvent`
-- `RequirementAuditFilter`
-- `RequirementAuditPage`
-- `RequirementOperationError`
-- `ValidationIssue`
-- `ConflictDetail`
-- `PermissionDetail`
-- `StaleDataState`
+The current foundation includes `RequirementDetail`, `RequirementCriterion`, and `RequirementScope` for the native catalog. Layer, recovery, document, use-case, graph, and audit contracts live alongside them in `src/McpServerManager.UI.Core/Requirements/`. The DSL lists the concrete types for each capability. It also records the proposed Web adapters and feature-specific ViewModels.
 
 ### Service ports
 
-- `IRequirementCatalogApiClient`
-- `IRequirementTraceabilityApiClient`
-- `IRequirementLayerApiClient`
-- `IRequirementRecoveryApiClient`
-- `IRequirementDocumentApiClient`
-- `IUseCaseApiClient`
-- `IRequirementAuditApiClient`
-- `IRequirementIdentifierGenerator`
+- `IRequirementCatalogPort`
+- `IRequirementTraceabilityPort`
+- `IRequirementLayerPort`
+- `IRequirementRecoveryPort`
+- `IRequirementDocumentPort`
+- `IRequirementUseCasePort`
+- `IRequirementAuditPort`
+- `IRequirementIdentifierPort`
 
 ### Reusable ViewModels
 
@@ -204,11 +165,11 @@ The Structurizr properties record the proposed names, not implementations.
 - `RequirementAuditApiClientAdapter`
 - `QuadBrainRequirementIdentifierGenerator`
 
-The complete command and query names are recorded on the `Target Requirements CQRS Messages` component in the DSL.
+The complete command and query names are recorded on the `Requirements CQRS Messages` component in the DSL. Phase 1 registers `RequirementsWorkspaceViewModel` and `WebRequirementAuthorization` through the shared Web and Hybrid service graph. Each scope owns the workspace selection used by its ViewModel, transport, and authorization. Until the host transport adapters listed above are wired, each capability port returns typed unavailability.
 
 ## Requirement and use-case trace
 
-The implementation handoff is governed by the [Byrd Development Process v4 plan](IMPLEMENTATION-PLAN-BDPV4.md) and durable TODO `PLAN-WEBREQS-001`. The plan defines phase state transitions, named RED tests, success-mock validation, real GREEN and refactor criteria, per-phase coverage, cumulative zero-fail/zero-skip gates, commands owned by a secondary Requirements-specific NUKE project, rollback, and independent hostile validation. The repository's existing NUKE project remains unchanged and retains packaging/deployment ownership. Product and test implementation remains unauthorized while that plan is `Draft`.
+The [Byrd Development Process v4 plan](https://github.com/sharpninja/McpServerManager/blob/cursor/qbrain-ai-rebrand-phase2-91dd/docs/architecture/mcp-web/IMPLEMENTATION-PLAN-BDPV4.md) and the `PLAN-WEBREQS-001` TODO govern the implementation handoff. The plan records phase authorization, named tests, green success mocks and negative controls, production binding, coverage, rollback, and independent hostile validation. Targeted and cumulative groups require zero failures and zero skips. The full-unit gate requires the six permanent Copilot skips under D11 and zero other skips or failures. The secondary Requirements NUKE project owns these checks. The repository's existing NUKE project retains packaging and deployment ownership.
 
 The QBrain workspace now maps every functional requirement below to its capability-specific technical requirement, the cross-cutting architecture, operational-state, and Byrd-quality technical requirements, and its capability-specific and cross-cutting test requirements. The canonical mapping is recorded in the implementation plan; Markdown remains a projection rather than the requirements source of truth.
 
@@ -245,36 +206,8 @@ The QBrain workspace now maps every functional requirement below to its capabili
 - Web and Hybrid reuse the same pages, adapters, CQRS, and ViewModels;
 - Director remains a compatibility consumer of UI.Core and must not gain a dependency on Web.
 
-## Design decisions still requiring operator review
+## Decisions and validation
 
-These are not implementation blockers for the C4 model, but they must be resolved before the implementation plan can be approved:
+The [implementation plan decision register](https://github.com/sharpninja/McpServerManager/blob/cursor/qbrain-ai-rebrand-phase2-91dd/docs/architecture/mcp-web/IMPLEMENTATION-PLAN-BDPV4.md#7-decision-register) governs document result shapes, concurrency, batch behavior, diagram freshness, and collision queries. D03 retains the dependency on an authoritative QBrain audit query. Until it exists, the shared port returns an explicit unavailable result.
 
-- whether the first implementation slice migrates Director from the current monolithic `IRequirementsApiClient` to the new interface-segregated ports or preserves Director on the compatibility interface until Web is complete;
-- the final QBrain audit endpoint path, pagination model, retention, authorization policy, and before/after payload-redaction rules;
-- whether generated requirement documents are returned as buffered content, streamed content, or server-side export metadata for each supported format;
-- the precise optimistic-concurrency token used by requirement, use-case, layer, and diagram updates;
-- the supported batch limits and whether mixed-kind batch failures return one aggregate problem or per-record validation details;
-- whether use-case diagram stale detection compares use-case version, diagram version, an ETag, or a server-generated concurrency token;
-- whether Web identifier collision checking uses a dedicated existence query or a normal kind-specific get operation.
-
-## Validation expectations
-
-Before architecture approval:
-
-- select and pin a Structurizr CLI version, because the repository does not currently declare one;
-- validate the Structurizr DSL with that pinned version;
-- render and inspect the system-context, container, Web component, UI.Core component, Director component, seven dynamic, and two deployment views;
-- verify every proposed element is tagged `Proposed` and every unavailable server dependency is tagged `Gap`;
-- reconcile all element properties against FR-WEB-004 through FR-WEB-015 and use cases 10230 through 10236;
-- run the repository architecture checks after any future code implementation, not during this planning-only change.
-
-Static checks completed on 2026-11-16:
-
-- the DSL has balanced braces;
-- all twelve FR identifiers and all seven use-case identifiers are explicitly present;
-- the model contains seven dynamic views, two deployment environments, and two deployment views;
-- deployment environments are declared under `model`, while deployment views are declared under `views`;
-- all seven tracked Graphviz sources render successfully to SVG, and the rendered diagrams were visually inspected;
-- `git diff --check` passes.
-
-Structurizr parser validation and Structurizr-native rendering remain pending. No Structurizr CLI or repository-pinned version is present, and the available Docker client has no running Linux engine. The Graphviz change diagrams do not substitute for that validation.
+Run `pwsh -File ./requirements-build.ps1 ValidateArchitecture --Configuration Release` to check the source boundaries and validate the DSL using the Structurizr CLI version pinned in `build-requirements/tool-versions.json`. The Phase 1 model identifies the registered foundation as current and the feature routes, editors, and host transport adapters as proposed. The Graphviz diagrams above are the retained design projections.

@@ -8,4 +8,7 @@ McpServerManager
 Director
 Requirements-Director
 Requirements-WebUI
+Mcp-Web-Architecture
 Operations
+ClientArchitecture
+SetupScripts

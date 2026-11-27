@@ -1,7 +1,7 @@
 {
   "schema": "mcp-requirements-wiki/v1",
   "platform": "azure",
-  "generatedAtUtc": "2026-10-01T16:58:00.419893+00:00",
+  "generatedAtUtc": "2026-11-27T14:13:35.4282859+00:00",
   "documents": [
     "Home.md",
     "Functional-Requirements.md",
@@ -13,6 +13,9 @@
     "Director.md",
     "Requirements-Director.md",
     "Requirements-WebUI.md",
-    "Operations.md"
+    "Operations.md",
+    "Mcp-Web-Architecture.md",
+    "ClientArchitecture.md",
+    "SetupScripts.md"
   ]
 }
