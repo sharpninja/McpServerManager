@@ -420,6 +420,8 @@ partial class Build
     /// AC-DIRECTOR-PACKAGE, AC-DIRECTOR-WINDOWS-LINUX, and AC-DIRECTOR-DEPLOY.
     /// Director pack, deploy, and publish paths now produce one package with a portable
     /// launcher and framework-dependent Windows and Linux x64 apphosts.
+    /// Change log: 2026-11-26 (FR-DIRECTOR-001, AC-DIRECTOR-PACKAGE, TEST-DIRECTOR-001, AC-DIRECTOR-DEPLOY).
+    /// Include the declared MIT license expression and the Director README in the NuGet package.
     /// </remarks>
     private string ExecuteDirectorToolPipeline(
         string nupkgDirectory,
@@ -466,6 +468,7 @@ partial class Build
         var windowsDirectory = Path.Combine(packageRoot, "runtimes", "win-x64");
         var linuxDirectory = Path.Combine(packageRoot, "runtimes", "linux-x64");
         var dotnetToolSettingsPath = Path.Combine(launcherDirectory, "DotnetToolSettings.xml");
+        var readmePath = Path.Combine(Path.GetDirectoryName(directorProjectPath)!, "README.md");
         var nuspecPath = Path.Combine(outputDirectory, $"{toolId}.nuspec");
         var nupkgPath = Path.Combine(outputDirectory, $"{toolId}.{version.SemVer}.nupkg");
 
@@ -573,6 +576,8 @@ partial class Build
                  <version>{version.SemVer}</version>
                  <authors>SharpNinja</authors>
                  <description>Cross-platform QBrain.AI Director tool for Windows and Linux.</description>
+                  <license type="expression">MIT</license>
+                  <readme>README.md</readme>
                  <packageTypes>
                    <packageType name="DotnetTool" />
                  </packageTypes>
@@ -581,6 +586,7 @@ partial class Build
                  <file src="{launcherDirectory}\**" target="tools/{toolTargetFramework}/any" />
                  <file src="{windowsDirectory}\**" target="tools/{toolTargetFramework}/any/runtimes/win-x64" />
                  <file src="{linuxDirectory}\**" target="tools/{toolTargetFramework}/any/runtimes/linux-x64" />
+                  <file src="{System.Security.SecurityElement.Escape(readmePath)}" target="" />
                </files>
              </package>
              """,
