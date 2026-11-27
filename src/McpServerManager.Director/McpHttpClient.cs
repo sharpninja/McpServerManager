@@ -347,51 +347,18 @@ internal sealed class McpHttpClient : IDisposable
     }
 
     /// <summary>
-    /// Creates a control-plane connection using the configured default base URL when present,
-    /// falling back to the detected workspace marker connection otherwise. When a default URL
-    /// is configured, the connection intentionally starts without a seeded API key so the
-    /// typed client can initialize against that server's own default key.
+    /// Creates a control-plane connection from the configured server, invocation marker,
+    /// or the local default server. Uses the invocation marker credential only for its server.
     /// </summary>
+    /// <remarks>2026-11-26, TR-DIRECTOR-AUTH-001, AC-DIRECTOR-REGISTRATION-BOOTSTRAP.</remarks>
     public static McpHttpClient? FromDefaultUrlOrMarker(string? directory = null)
     {
-        var dir = directory ?? Directory.GetCurrentDirectory();
-        var markerClient = FromMarkerOnly(dir);
-        var cfg = DirectorCliConfigStore.Load();
-        if (!string.IsNullOrWhiteSpace(cfg.DefaultBaseUrl))
-        {
-            // Use marker workspace path if available; otherwise try a local configured
-            // workspace from the deployed appsettings. Never fall back to CWD — it may be the service
-            // install directory (e.g. C:\ProgramData\McpServer), not a registered workspace.
-            var configuredClient = markerClient is null
-                ? TryFromLocalConfiguredWorkspaceMarker(cfg.DefaultBaseUrl)
-                : null;
-            var workspacePath = markerClient?.WorkspacePath
-                                ?? configuredClient?.WorkspacePath
-                                ?? string.Empty;
-            markerClient?.Dispose();
-            configuredClient?.Dispose();
-            return new McpHttpClient(
-                cfg.DefaultBaseUrl,
-                apiKey: string.Empty,
-                workspacePath);
-        }
+        var configuredUrl = DirectorCliConfigStore.Load().DefaultBaseUrl;
+        if (string.IsNullOrWhiteSpace(configuredUrl))
+            return FromMarkerOnly(directory) ?? new McpHttpClient(QBrainDefaultKey.DefaultServerUrl, string.Empty, string.Empty);
 
-        var primaryMarkerClient = TryFromLocalConfiguredWorkspaceMarker(primaryOnly: true);
-        if (primaryMarkerClient is not null)
-        {
-            markerClient?.Dispose();
-            return primaryMarkerClient;
-        }
-
-        var configuredMarkerClient = markerClient is null
-            ? TryFromLocalConfiguredWorkspaceMarker()
-            : null;
-        if (configuredMarkerClient is not null)
-        {
-            return configuredMarkerClient;
-        }
-
-        return markerClient;
+        using var marker = TryGetInvocationWorkspaceCredentialClient(configuredUrl, directory);
+        return new McpHttpClient(configuredUrl, marker?.ApiKey ?? string.Empty, marker?.WorkspacePath ?? string.Empty);
     }
 
     /// <summary>
@@ -403,17 +370,17 @@ internal sealed class McpHttpClient : IDisposable
     public static McpHttpClient? TryGetPrimaryWorkspaceClient() => TryFromLocalConfiguredWorkspaceMarker(primaryOnly: true);
 
     /// <summary>
-    /// Returns a full-access local workspace credential for control-plane mutations.
-    /// Prefers the current marker, then configured primary workspaces, then any configured workspace marker.
+    /// Returns the invocation workspace credential when its marker targets the selected server.
     /// </summary>
-    public static McpHttpClient? TryGetLocalWorkspaceCredentialClient(string? serverBaseUrl = null, string? directory = null)
+    /// <remarks>2026-11-26, TR-DIRECTOR-AUTH-001, AC-DIRECTOR-REGISTRATION-COMPATIBILITY.</remarks>
+    public static McpHttpClient? TryGetInvocationWorkspaceCredentialClient(string serverBaseUrl, string? directory = null)
     {
         var markerClient = FromMarkerOnly(directory);
         if (IsUsableCredentialForServer(markerClient, serverBaseUrl))
             return markerClient;
 
         markerClient?.Dispose();
-        return TryFromLocalConfiguredWorkspaceMarker(serverBaseUrl);
+        return null;
     }
 
     /// <summary>

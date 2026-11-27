@@ -12,7 +12,7 @@ A console application (`McpServerManager.Director`) shall provide agent orchestr
 
 **Covered by:** `McpServerManager.Director` project — 15 source files: `Program.cs`, `McpHttpClient.cs`, `Auth/DirectorAuthOptions.cs`, `Auth/OidcAuthService.cs`, `Auth/TokenCache.cs`, `Commands/AuthCommands.cs`, `Commands/CommandHelpers.cs`, `Commands/DirectorCommands.cs`, `Commands/InteractiveCommand.cs`, `Screens/MainScreen.cs`, `Screens/HealthScreen.cs`, `Screens/AgentScreen.cs`, `Screens/TodoScreen.cs`, `Screens/SessionLogScreen.cs`, `Screens/MemoryScreen.cs`, `Screens/WorkspaceListScreen.cs`, `Screens/WorkspacePolicyScreen.cs`, `Screens/LoginDialog.cs`, `Screens/ViewModelBinder.cs`
 
-**Implementation:** 17 CLI commands registered via System.CommandLine 2.0.12 (`SetAction`, `ParseResult.GetValue`). Publish clears the tool publish directory and `CommandLinePublishGuard` rejects an assembly older than 2.0.3 or one without `SetAction`. All commands communicate with the MCP server via `McpHttpClient` (reads connection details from `AGENTS-README-FIRST.yaml`). Auth uses OIDC Device Authorization Flow with token caching to `~/.mcpserver/tokens.json`. Interactive mode (`director interactive|tui|ui`) launches Terminal.Gui v2 including a Viewer-scoped Memory tab (after Sessions) for list/get/add/update/remove via `MemoryListViewModel` / `MemoryDetailViewModel`. Version is display-only (D11). ViewModels from `McpServerManager.UI.Core` are bound to Terminal.Gui controls via `ViewModelBinder` (INotifyPropertyChanged → Application.Invoke).
+**Implementation:** CLI commands are registered via System.CommandLine 2.0.12 (`SetAction`, `ParseResult.GetValue`). Publish clears the tool publish directory and `CommandLinePublishGuard` rejects an assembly older than 2.0.3 or one without `SetAction`. Director reads workspace connection details from `AGENTS-README-FIRST.yaml` and can obtain a default key for unmarked control-plane commands on demand. Auth uses OIDC Device Authorization Flow with token caching to `~/.mcpserver/tokens.json`. Interactive mode (`director interactive|tui|ui`) launches Terminal.Gui v2 including a Viewer-scoped Memory tab (after Sessions) for list/get/add/update/remove via `MemoryListViewModel` / `MemoryDetailViewModel`. Version is display-only (D11). ViewModels from `McpServerManager.UI.Core` are bound to Terminal.Gui controls via `ViewModelBinder` (INotifyPropertyChanged → Application.Invoke).
 
 ### FR-MANAGER-MEMORY-001 Director Memory Tab
 
@@ -46,13 +46,21 @@ Tab composition SHALL be role-aware and declarative, with registration metadata 
 
 **Technical Implementation:** [TR-MCP-DIR-005](./Requirements-Director.md#tr-mcp-dir-005) | [TR-MCP-DIR-006](./Requirements-Director.md#tr-mcp-dir-006) | [TR-MCP-DIR-007](./Requirements-Director.md#tr-mcp-dir-007) | [TR-MCP-DIR-008](./Requirements-Director.md#tr-mcp-dir-008)
 
+### FR-DIRECTOR-002 Markerless workspace registration
+
+Director can register a local directory before it has a workspace marker. `TR-DIRECTOR-AUTH-001` specifies on-demand key retrieval from the selected QBrain origin, same-origin registration, and trust verification of the resulting marker. The existing same-server marker path and offline command help remain supported.
+
+`TEST-DIRECTOR-002` covers key lookup, request and credential scope, compatibility, and credential-free failures. The shared registration suite runs against independent mocks and the Director implementation. The isolated QBrain check verifies the registered row, marker signature, and health nonce.
+
+See [Register a workspace](../src/McpServerManager.Director/README.md#register-a-workspace) for the CLI commands.
+
 ## Technical Requirements
 
 ### TR-MCP-DIR-001
 
-**Director Console App with CQRS**: `McpServerManager.Director` console application using System.CommandLine 2.0.12 for CLI parsing and `McpServer.Cqrs` for all action dispatch. CLI commands: `health`, `list`, `agents` (defs/ws/events), `add`, `ban`, `unban`, `delete`, `validate`, `init`, `sync` (status/run), `todo`, `session-log`, `login`, `logout`, `whoami`, `interactive` (aliases: `tui`, `ui`), `exec`, `list-viewmodels`. Interactive mode uses Terminal.Gui v2 with tabbed screens (Health, Workspaces, Agents, TODO, Sessions, Memory immediately after Sessions, Sync, Policy) plus LoginDialog, menu bar, auth status indicator, and keyboard shortcuts (F2 Login, F5 Refresh, Ctrl+Q Quit). Viewer Memory is list/get/add/update/remove; Version is display-only (D11). Headless lab path: `Application.Init(new FakeDriver())`, walk `MemoryScreen` Subviews, then MCP awaits after `Application.Shutdown()`.
+**Director Console App with CQRS**: `McpServerManager.Director` console application using System.CommandLine 2.0.12 for CLI parsing and `McpServer.Cqrs` for operations shared with the TUI. CLI commands: `health`, `list`, `agents` (defs/ws/events), `add`, `add-workspace`, `ban`, `unban`, `delete`, `validate`, `init`, `sync` (status/run), `todo`, `session-log`, `login`, `logout`, `whoami`, `interactive` (aliases: `tui`, `ui`), `exec`, `list-viewmodels`. Interactive mode uses Terminal.Gui v2 with tabbed screens (Health, Workspaces, Agents, TODO, Sessions, Memory immediately after Sessions, Sync, Policy) plus LoginDialog, menu bar, auth status indicator, and keyboard shortcuts (F2 Login, F5 Refresh, Ctrl+Q Quit). Viewer Memory is list/get/add/update/remove; Version is display-only (D11). Headless lab path: `Application.Init(new FakeDriver())`, walk `MemoryScreen` Subviews, then MCP awaits after `Application.Shutdown()`.
 
-**Status:** ✅ Complete — 18 CLI commands, 9 Terminal.Gui screens, solution builds with 0 warnings
+**Status:** ✅ Complete
 
 **Covered by:** `McpServerManager.Director` project (`Program.cs`, `DirectorCommands.cs`, `AuthCommands.cs`, `InteractiveCommand.cs`, `McpHttpClient.cs`, `MainScreen.cs`, `HealthScreen.cs`, `AgentScreen.cs`, `TodoScreen.cs`, `SessionLogScreen.cs`, `SyncScreen.cs`, `WorkspaceListScreen.cs`, `WorkspacePolicyScreen.cs`, `LoginDialog.cs`, `ViewModelBinder.cs`)
 

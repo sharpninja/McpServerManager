@@ -52,9 +52,21 @@ director config set-default-url http://localhost:7147
 director config show
 ```
 
-This enables non-workspace commands (for example `health`) when no marker file is present.
+Use a loopback URL for default-key access. When a control-plane command needs credentials and none are available, Director calls `GET /api-key` on the configured QBrain server. It keeps the key in memory for the current invocation. `director --help` works offline.
 
-Note: workspace/TODO operations still require a workspace marker/API key.
+### Register a workspace
+
+With Director 0.6.28 or later and a QBrain server that supports default-key registration, run from the directory you want to register.
+
+```powershell
+director add-workspace --server http://localhost:7147
+```
+
+`--server` defaults to `http://localhost:7147`. Use `--workspace <path>` to select another directory and `--name <name>` to override the directory name. If the invocation directory belongs to a workspace on the selected server, Director uses that workspace's marker credential. If the target already has a marker, Director verifies it.
+
+When Director starts without a suitable marker, it obtains a key from the selected QBrain server and sends it in `X-Api-Key` with the target path, name, and enabled state. On success, it verifies the signature and health nonce of the new `AGENTS-README-FIRST.yaml`.
+
+Workspace-scoped commands, such as TODO operations, still require workspace context.
 
 ## Common Commands
 
@@ -108,6 +120,7 @@ Headless lab path (box): `Application.Init(new FakeDriver())`, construct `Memory
 ## Troubleshooting
 
 - No marker found: set a default URL with `director config set-default-url <url>` or run inside a workspace.
+- `add-workspace` returns HTTP 403 from `/mcpserver/workspace`: use a loopback `--server` URL and confirm that QBrain supports default-key workspace registration.
 - Permission denied for workspace/policy tabs: re-login and confirm your token has the `admin` role.
 - Expired token: run `director login` again.
 

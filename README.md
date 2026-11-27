@@ -53,6 +53,17 @@ cd src/McpServerManager
 dotnet run
 ```
 
+### Register a workspace with Director
+
+Install or update `SharpNinja.McpServer.Director` to version 0.6.28 or later. Run this from the directory you want to register with the local QBrain server.
+
+```powershell
+dotnet tool install --global SharpNinja.McpServer.Director
+director add-workspace --server http://localhost:7147
+```
+
+QBrain must support default-key registration. Director obtains the key from the selected loopback server and verifies the workspace marker that QBrain creates. See the [Director guide](src/McpServerManager.Director/README.md#register-a-workspace).
+
 ## Deployment automation
 
 Use NUKE from the repo root as the authoritative build/deploy entry point for local automation and CI.

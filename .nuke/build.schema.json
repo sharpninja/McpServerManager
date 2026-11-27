@@ -42,6 +42,8 @@
         "PublishWebZip",
         "ReadVsix",
         "StartWebUi",
+        "TestDirector",
+        "TestManagerUnits",
         "UpdateDirectorTool",
         "UpdateDotnetTool",
         "UpdateWebUiTool",
@@ -143,6 +145,14 @@
         "DeviceSerial": {
           "type": "string",
           "description": "Android device serial number for deployment and diagnostics"
+        },
+        "DirectorTestFilter": {
+          "type": "string",
+          "description": "Optional xUnit filter for the Director test project"
+        },
+        "DirectorTestRunId": {
+          "type": "string",
+          "description": "Receipt directory name under TestResults for the Director run"
         },
         "ExpectedRepoUrl": {
           "type": "string",

@@ -16,6 +16,7 @@ internal sealed class DirectorMcpContext : IMcpHostContext, IDisposable
     private McpHttpClient? _activeWorkspaceClient;
     private McpServerClient? _controlApiClient;
     private McpServerClient? _activeWorkspaceApiClient;
+    private Task<string>? _controlKeyLookup;
 
     public DirectorMcpContext(McpHttpClient? controlClient, McpHttpClient? activeWorkspaceClient)
     {
@@ -159,20 +160,41 @@ internal sealed class DirectorMcpContext : IMcpHostContext, IDisposable
         return true;
     }
 
+    /// <summary>Gets the control-plane client, fetching a key only when its existing credentials are absent.</summary>
+    /// <remarks>2026-11-26, TR-DIRECTOR-AUTH-001, AC-DIRECTOR-REGISTRATION-BOOTSTRAP.</remarks>
     public async Task<McpServerClient> GetRequiredControlApiClientAsync(CancellationToken cancellationToken = default)
     {
-        McpServerClient? client;
+        cancellationToken.ThrowIfCancellationRequested();
+        McpServerClient client;
+        Task<string> lookup;
         lock (_gate)
-            client = _controlApiClient;
-
-        if (client is null)
-            throw new InvalidOperationException(
+        {
+            client = _controlApiClient ?? throw new InvalidOperationException(
                 "No control-plane connection is available. Configure a default URL with 'director config set-default-url <url>' " +
                 "or run Director from a workspace with AGENTS-README-FIRST.yaml.");
 
-        TrySeedControlApiKeyFromLocalWorkspaceMarker(client);
-        await EnsureInitializedAsync(client, cancellationToken).ConfigureAwait(true);
+            if (!string.IsNullOrWhiteSpace(client.ApiKey) || !string.IsNullOrWhiteSpace(client.BearerToken))
+                return client;
+
+            if (_controlKeyLookup is null || _controlKeyLookup.IsFaulted || _controlKeyLookup.IsCanceled)
+                _controlKeyLookup = FetchControlKeyAsync(_controlClient!.BaseUrl);
+            lookup = _controlKeyLookup;
+        }
+
+        // A caller cancelling its wait must not cancel a lookup shared by other control operations.
+        var key = await lookup.WaitAsync(cancellationToken).ConfigureAwait(true);
+        lock (_gate)
+        {
+            if (string.IsNullOrWhiteSpace(client.ApiKey))
+                client.ApiKey = key;
+        }
         return client;
+    }
+
+    private static async Task<string> FetchControlKeyAsync(string server)
+    {
+        using var client = QBrainDefaultKey.CreateClient(server);
+        return await QBrainDefaultKey.FetchAsync(client).ConfigureAwait(false);
     }
 
     public async Task<McpServerClient> GetRequiredActiveWorkspaceApiClientAsync(CancellationToken cancellationToken = default)
@@ -303,31 +325,6 @@ internal sealed class DirectorMcpContext : IMcpHostContext, IDisposable
             return null;
 
         return cached.AccessToken;
-    }
-
-    private void TrySeedControlApiKeyFromLocalWorkspaceMarker(McpServerClient client)
-    {
-        if (!string.IsNullOrWhiteSpace(client.ApiKey))
-            return;
-
-        var controlBaseUrl = ControlClient?.BaseUrl;
-        if (string.IsNullOrWhiteSpace(controlBaseUrl))
-            return;
-
-        try
-        {
-            var markerClient = McpHttpClient.TryGetLocalWorkspaceCredentialClient(controlBaseUrl);
-            if (markerClient is null)
-                return;
-
-            client.ApiKey = markerClient.ApiKey;
-            client.WorkspacePath = markerClient.WorkspacePath;
-            markerClient.Dispose();
-        }
-        catch
-        {
-            // Best-effort local bootstrap only; normal default-key initialization remains available.
-        }
     }
 
     public void Dispose()

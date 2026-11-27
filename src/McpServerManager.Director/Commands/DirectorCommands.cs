@@ -502,6 +502,12 @@ internal static class DirectorCommands
     /// waits for the server to write the AGENTS-README-FIRST.yaml marker file, then
     /// verifies trust via HMAC signature check and health nonce echo.
     /// </summary>
+    /// <summary>Registers a workspace and verifies the marker issued by the selected server.</summary>
+    /// <remarks>
+    /// 2026-11-26, FR-DIRECTOR-002, TR-DIRECTOR-AUTH-001.
+    /// AC-DIRECTOR-REGISTRATION-REQUEST, AC-DIRECTOR-REGISTRATION-COMPATIBILITY,
+    /// AC-DIRECTOR-REGISTRATION-FAILURES.
+    /// </remarks>
     private static Command BuildAddWorkspaceCommand()
     {
         var nameOption = new Option<string?>("--name")
@@ -512,7 +518,7 @@ internal static class DirectorCommands
         var serverOption = new Option<string>("--server")
         {
             Description = "QBrain.AI base URL",
-            DefaultValueFactory = _ => "http://localhost:7147",
+            DefaultValueFactory = _ => QBrainDefaultKey.DefaultServerUrl,
         };
         serverOption.Aliases.Add("-s");
 
@@ -523,11 +529,11 @@ internal static class DirectorCommands
             serverOption,
         };
 
-        cmd.SetAction(async parseResult =>
+        cmd.SetAction(async (parseResult, ct) =>
         {
             var workspace = parseResult.GetValue(s_workspaceOption);
             var name = parseResult.GetValue(nameOption);
-            var server = parseResult.GetValue(serverOption);
+            var server = parseResult.GetValue(serverOption) ?? QBrainDefaultKey.DefaultServerUrl;
             var workspacePath = Path.GetFullPath(
                 string.IsNullOrWhiteSpace(workspace) ? Environment.CurrentDirectory : workspace.Trim());
             var markerPath = Path.Combine(workspacePath, "AGENTS-README-FIRST.yaml");
@@ -535,97 +541,120 @@ internal static class DirectorCommands
             if (File.Exists(markerPath))
             {
                 Info($"Workspace already registered: validating trust for {markerPath}...");
-                await ValidateMarkerTrustAsync(workspacePath, markerPath).ConfigureAwait(true);
-                return 0;
+                return await ValidateMarkerTrustAsync(workspacePath, markerPath).ConfigureAwait(true) ? 0 : 1;
             }
 
             name ??= new DirectoryInfo(workspacePath).Name;
             Info($"Registering workspace '{name}' at {workspacePath}...");
 
-            // Step 1: Obtain a local full-access API key. The unauthenticated /api-key endpoint
-            // is read-only and must not be used for workspace registration mutations.
-            string apiKey;
-            string? credentialWorkspacePath;
-            var credentialClient = McpHttpClient.TryGetLocalWorkspaceCredentialClient(server, Environment.CurrentDirectory);
-            if (credentialClient is not null && !string.IsNullOrWhiteSpace(credentialClient.ApiKey))
-            {
-                apiKey = credentialClient.ApiKey;
-                credentialWorkspacePath = credentialClient.WorkspacePath;
-                credentialClient.Dispose();
-                Info("Using local workspace API key for authentication.");
-            }
-            else
-            {
-                Error("Failed to obtain a local full-access API key. Run Director from a registered local workspace or ensure a configured workspace marker exists.");
-                return 0;
-            }
+            if (!await RegisterWorkspaceAsync(server, workspacePath, name, ct).ConfigureAwait(true))
+                return 1;
 
-            // Step 2: Register the workspace (with retry for 503 during server startup).
-            // Uses raw HttpClient instead of McpHttpClient.PostAsync to get direct access
-            // to HttpResponseMessage.StatusCode for the retry decision.
-            const int maxRetries = 5;
-            using var registrationHttp = new HttpClient { BaseAddress = new Uri(server ?? "http://localhost:7147") };
-            registrationHttp.DefaultRequestHeaders.Add("X-Api-Key", apiKey);
-            if (!string.IsNullOrWhiteSpace(credentialWorkspacePath))
-                registrationHttp.DefaultRequestHeaders.Add("X-Workspace-Path", credentialWorkspacePath);
-            var requestBody = JsonSerializer.Serialize(new { workspacePath, name, isEnabled = true });
-
-            var registered = false;
-            for (var attempt = 1; attempt <= maxRetries; attempt++)
-            {
-                using var content = new StringContent(requestBody, Encoding.UTF8, "application/json");
-                using var response = await registrationHttp.PostAsync("/mcpserver/workspace", content).ConfigureAwait(true);
-
-                if (response.IsSuccessStatusCode)
-                {
-                    var resultJson = await response.Content.ReadAsStringAsync().ConfigureAwait(true);
-                    using var resultDoc = JsonDocument.Parse(resultJson);
-                    if (resultDoc.RootElement.TryGetProperty("success", out var successProp) && !successProp.GetBoolean())
-                    {
-                        var errorMsg = resultDoc.RootElement.TryGetProperty("error", out var errProp) ? errProp.GetString() : "Unknown error";
-                        Error($"Server rejected workspace registration: {errorMsg}");
-                        return 0;
-                    }
-
-                    Success("Workspace registered on the QBrain.AI.");
-                    registered = true;
-                    break;
-                }
-
-                if (response.StatusCode == System.Net.HttpStatusCode.ServiceUnavailable && attempt < maxRetries)
-                {
-                    var delay = TimeSpan.FromSeconds(Math.Pow(2, attempt - 1)); // 1s, 2s, 4s, 8s
-                    Warn($"Server returned 503 (startup in progress). Retrying in {delay.TotalSeconds:0}s... ({attempt}/{maxRetries})");
-                    await Task.Delay(delay).ConfigureAwait(true);
-                    continue;
-                }
-
-                var errorBody = await response.Content.ReadAsStringAsync().ConfigureAwait(true);
-                Error($"Failed to register workspace: HTTP {(int)response.StatusCode} {response.StatusCode}: {errorBody}");
-                return 0;
-            }
-
-            if (!registered)
-            {
-                Error("Failed to register workspace after all retry attempts.");
-                return 0;
-            }
-
-            // Step 3: Watch for AGENTS-README-FIRST.yaml to be created by the server
             Info("Waiting for AGENTS-README-FIRST.yaml...");
             var appeared = await WaitForFileAsync(markerPath, TimeSpan.FromSeconds(30)).ConfigureAwait(true);
             if (!appeared)
             {
                 Warn("Marker file was not created within 30 seconds. Check the QBrain.AI logs.");
-                return 0;
+                return 1;
             }
 
-            // Step 4: Validate trust on the new marker
-            await ValidateMarkerTrustAsync(workspacePath, markerPath).ConfigureAwait(true);
-            return 0;
+            return await ValidateMarkerTrustAsync(workspacePath, markerPath).ConfigureAwait(true) ? 0 : 1;
         });
 
         return cmd;
+    }
+
+    /// <summary>Submits the registration to the same QBrain origin that supplied its credential.</summary>
+    private static async Task<bool> RegisterWorkspaceAsync(string server, string workspacePath, string name, CancellationToken ct)
+    {
+        HttpClient client;
+        try
+        {
+            client = QBrainDefaultKey.CreateClient(server);
+        }
+        catch (ArgumentException)
+        {
+            Error("Supply a valid QBrain HTTP or HTTPS URL in --server.");
+            return false;
+        }
+
+        using (client)
+        using (var marker = McpHttpClient.TryGetInvocationWorkspaceCredentialClient(server))
+        {
+            string key;
+            try
+            {
+                key = marker?.ApiKey ?? await QBrainDefaultKey.FetchAsync(client, ct).ConfigureAwait(true);
+            }
+            catch (HttpRequestException ex)
+            {
+                var detail = ex.StatusCode is { } status ? $" (HTTP {(int)status})" : string.Empty;
+                Error($"Could not obtain a default key from QBrain /api-key{detail}. Check that QBrain is ready on the local server.");
+                return false;
+            }
+            catch (OperationCanceledException) when (!ct.IsCancellationRequested)
+            {
+                Error("Timed out waiting for QBrain /api-key.");
+                return false;
+            }
+
+            client.DefaultRequestHeaders.Add("X-Api-Key", key);
+            if (!string.IsNullOrWhiteSpace(marker?.WorkspacePath))
+                client.DefaultRequestHeaders.Add("X-Workspace-Path", marker.WorkspacePath);
+
+            var requestBody = JsonSerializer.Serialize(new { workspacePath, name, isEnabled = true });
+            try
+            {
+                const int maxAttempts = 5;
+                for (var attempt = 1; ; attempt++)
+                {
+                    using var content = new StringContent(requestBody, Encoding.UTF8, "application/json");
+                    using var response = await client.PostAsync(new Uri("/mcpserver/workspace", UriKind.Relative), content, ct).ConfigureAwait(true);
+                    if (response.StatusCode == System.Net.HttpStatusCode.ServiceUnavailable && attempt < maxAttempts)
+                    {
+                        var delay = TimeSpan.FromSeconds(Math.Pow(2, attempt - 1));
+                        Warn($"QBrain returned HTTP 503. Retrying registration in {delay.TotalSeconds:0}s.");
+                        await Task.Delay(delay, ct).ConfigureAwait(true);
+                        continue;
+                    }
+
+                    if (!response.IsSuccessStatusCode)
+                    {
+                        Error($"QBrain rejected workspace registration with HTTP {(int)response.StatusCode}.");
+                        if (marker is null && response.StatusCode == System.Net.HttpStatusCode.Forbidden)
+                            Info("Use loopback and verify that QBrain supports default-key registration.");
+                        return false;
+                    }
+
+                    using var result = JsonDocument.Parse(await response.Content.ReadAsStringAsync(ct).ConfigureAwait(true));
+                    if (result.RootElement.ValueKind != JsonValueKind.Object ||
+                        !result.RootElement.TryGetProperty("success", out var success) ||
+                        success.ValueKind != JsonValueKind.True)
+                    {
+                        Error("QBrain did not confirm workspace registration.");
+                        return false;
+                    }
+
+                    Success("Workspace registered on QBrain.");
+                    return true;
+                }
+            }
+            catch (JsonException)
+            {
+                Error("QBrain returned an invalid registration response.");
+                return false;
+            }
+            catch (HttpRequestException)
+            {
+                Error("The QBrain connection failed during workspace registration.");
+                return false;
+            }
+            catch (OperationCanceledException) when (!ct.IsCancellationRequested)
+            {
+                Error("Timed out waiting for QBrain to respond to workspace registration.");
+                return false;
+            }
+        }
     }
 
     /// <summary>Waits for a file to appear on disk using FileSystemWatcher + polling fallback.</summary>
@@ -677,13 +706,13 @@ internal static class DirectorCommands
     /// Reads the marker file, verifies its HMAC-SHA256 signature, and performs
     /// a health nonce echo check. Prints success/error via <see cref="CommandHelpers"/>.
     /// </summary>
-    private static async Task ValidateMarkerTrustAsync(string workspacePath, string markerPath)
+    private static async Task<bool> ValidateMarkerTrustAsync(string workspacePath, string markerPath)
     {
-        var markerClient = McpHttpClient.FromMarkerOnly(workspacePath);
+        using var markerClient = McpHttpClient.FromMarkerOnly(workspacePath);
         if (markerClient is null)
         {
             Error("Marker file could not be parsed.");
-            return;
+            return false;
         }
 
         // Signature verification
@@ -692,8 +721,7 @@ internal static class DirectorCommands
         if (!VerifyMarkerSignature(markerFields, out var sigError))
         {
             Error($"Marker signature INVALID: {sigError}");
-            markerClient.Dispose();
-            return;
+            return false;
         }
 
         Success("Marker signature verified.");
@@ -708,24 +736,21 @@ internal static class DirectorCommands
                 ? nonceProp.GetString() : null;
             if (!string.Equals(echoedNonce, nonce, StringComparison.Ordinal))
             {
-                Error($"Health nonce mismatch: sent '{nonce}', got '{echoedNonce}'.");
-                markerClient.Dispose();
-                return;
+                Error("QBrain did not echo the marker validation nonce.");
+                return false;
             }
 
             Success("Health nonce verified.");
         }
-        catch (Exception ex)
+        catch (Exception ex) when (ex is HttpRequestException or JsonException or OperationCanceledException)
         {
-            Error($"Health check failed: {ex.Message}");
-            markerClient.Dispose();
-            return;
+            Error("The QBrain health check failed during marker validation.");
+            return false;
         }
 
         Success($"Workspace trusted: {workspacePath}");
         Info($"Marker: {markerPath}");
-        Info($"API key: {markerClient.ApiKey[..Math.Min(8, markerClient.ApiKey.Length)]}...");
-        markerClient.Dispose();
+        return true;
     }
 
     /// <summary>
