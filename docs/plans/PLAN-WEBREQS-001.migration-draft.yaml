@@ -160,7 +160,7 @@ intent:
   shipBoundary: validation
 roles:
   accountableHuman: Payton Byrd
-  implementationOwner:
+  implementationOwner: Codex
   validationOwner:
   independentReviewer: Per D09 and live Global MEMORY-HV-100. Native final group HV also requires workflow independence from each member-attempt author.
   releaseOwner: Operator
@@ -372,7 +372,7 @@ delivery:
     objective: Make every later slice mechanically enforce Byrd v4 locally before feature code begins.
     riskRetired: See the source charter objective, gate, rollback and phase risk disposition in the migration ledger.
     defaultSlice:
-      ownerRef:
+      ownerRef: Codex
       behaviorBoundary: Phase 0 - Create the secondary Requirements NUKE quality-gate project and launchers, pin Structurizr, close the decision register, and capture baseline without modifying the repository NUKE project
       requirementRefs:
         functional: []
@@ -468,7 +468,7 @@ delivery:
     objective: Establish one testable shared model and orchestration boundary before any page implements behavior.
     riskRetired: See the source charter objective, gate, rollback and phase risk disposition in the migration ledger.
     defaultSlice:
-      ownerRef:
+      ownerRef: Codex
       behaviorBoundary: Phase 1 - Add host-neutral contracts, segregated ports, CQRS foundations, reusable state, and compatibility boundary
       requirementRefs:
         functional:
@@ -954,7 +954,7 @@ delivery:
     objective: Give users a trustworthy entry point that always shows which workspace and authority they are viewing.
     riskRetired: See the source charter objective, gate, rollback and phase risk disposition in the migration ledger.
     defaultSlice:
-      ownerRef:
+      ownerRef: Codex
       behaviorBoundary: Phase 2 - Implement Requirements shell, overview, workspace invalidation, and operational states
       requirementRefs:
         functional:
@@ -1080,7 +1080,7 @@ delivery:
     objective: Let authorized users safely maintain native requirement records without losing drafts, fields, criteria, or workspace authority.
     riskRetired: See the source charter objective, gate, rollback and phase risk disposition in the migration ledger.
     defaultSlice:
-      ownerRef:
+      ownerRef: Codex
       behaviorBoundary: Phase 3 - Implement catalog, editor, raw and rendered Markdown, acceptance criteria, CRUD batch delete, and QuadBrain blank-ID flow
       requirementRefs:
         functional:
@@ -1261,7 +1261,7 @@ delivery:
     objective: Make missing coverage actionable while distinguishing supported repair from unsupported server behavior.
     riskRetired: See the source charter objective, gate, rollback and phase risk disposition in the migration ledger.
     defaultSlice:
-      ownerRef:
+      ownerRef: Codex
       behaviorBoundary: Phase 4 - Implement traceability, coverage, and supported gap repair
       requirementRefs:
         functional:
@@ -1373,7 +1373,7 @@ delivery:
     objective: Let users understand which requirements apply without confusing layer catalog ownership with workspace selection.
     riskRetired: See the source charter objective, gate, rollback and phase risk disposition in the migration ledger.
     defaultSlice:
-      ownerRef:
+      ownerRef: Codex
       behaviorBoundary: Phase 5 - Implement requirement layers, current-layer selection, and effective-set inspection
       requirementRefs:
         functional:
@@ -1486,7 +1486,7 @@ delivery:
     objective: Permit bounded repair after store failures without turning recovery into a second editor or weakening idempotency.
     riskRetired: See the source charter objective, gate, rollback and phase risk disposition in the migration ledger.
     defaultSlice:
-      ownerRef:
+      ownerRef: Codex
       behaviorBoundary: Phase 6 - Implement exceptional recovery plan, apply, replay, conflict, and lookup
       requirementRefs:
         functional:
@@ -1606,7 +1606,7 @@ delivery:
     objective: Move requirements documents into and out of QBrain without hiding direct-apply semantics or crossing workspace boundaries.
     riskRetired: See the source charter objective, gate, rollback and phase risk disposition in the migration ledger.
     defaultSlice:
-      ownerRef:
+      ownerRef: Codex
       behaviorBoundary: Phase 7 - Implement document ingest, generation, and approved transfer behavior
       requirementRefs:
         functional:
@@ -1718,7 +1718,7 @@ delivery:
     objective: Manage behavioral requirements as first-class aggregates and connect them to functional requirements without duplicating workflow logic.
     riskRetired: See the source charter objective, gate, rollback and phase risk disposition in the migration ledger.
     defaultSlice:
-      ownerRef:
+      ownerRef: Codex
       behaviorBoundary: Phase 8 - Implement use-case aggregates, lifecycle, products, Realizes links, and coverage
       requirementRefs:
         functional:
@@ -1831,7 +1831,7 @@ delivery:
     objective: Keep diagram source authoritative and editable while preserving the last valid rendering when graph or aggregate state is invalid or stale.
     riskRetired: See the source charter objective, gate, rollback and phase risk disposition in the migration ledger.
     defaultSlice:
-      ownerRef:
+      ownerRef: Codex
       behaviorBoundary: Phase 9 - Implement persisted use-case graph authoring and generated diagrams
       requirementRefs:
         functional:
@@ -1943,7 +1943,7 @@ delivery:
     objective: 'Be honest about accountability: show durable QBrain history when it exists and a clear unavailable state when it does not.'
     riskRetired: See the source charter objective, gate, rollback and phase risk disposition in the migration ledger.
     defaultSlice:
-      ownerRef:
+      ownerRef: Codex
       behaviorBoundary: Phase 10 - Implement authoritative audit unavailable behavior and integrate the durable QBrain audit contract when available
       requirementRefs:
         functional:
@@ -2055,7 +2055,7 @@ delivery:
     objective: Prove the subsystem behaves consistently across shared Web and Hybrid surfaces.
     riskRetired: See the source charter objective, gate, rollback and phase risk disposition in the migration ledger.
     defaultSlice:
-      ownerRef:
+      ownerRef: Codex
       behaviorBoundary: Phase 11 - Complete Web and Hybrid cross-host integration, aiUnit visual and accessibility validation, and Windows and Linux smoke tests
       requirementRefs:
         functional:
@@ -2644,7 +2644,7 @@ delivery:
     objective: Finish with reproducible evidence, truthful architecture, and a releasable local package rather than an implementation that is merely believed complete.
     riskRetired: See the source charter objective, gate, rollback and phase risk disposition in the migration ledger.
     defaultSlice:
-      ownerRef:
+      ownerRef: Codex
       behaviorBoundary: Phase 12 - Complete traceability, C4 current-state promotion, hostile validation, unchanged repository-package target validation, release handoff, and retrospective
       requirementRefs:
         functional:
@@ -3229,7 +3229,7 @@ artifactDependencies:
   artifacts:
   - artifactId: ART-WEBREQS-CATALOG-001
     kind: requirements
-    ownerRef:
+    ownerRef: Payton Byrd
   - artifactId: ART-WEBREQS-ARCHITECTURE-001
     kind: architecture
     ownerRef: QBrain TODO SLICE-WEBREQS-012
@@ -3238,19 +3238,19 @@ artifactDependencies:
     ownerRef: QBrain TODO SLICE-WEBREQS-012
   - artifactId: ART-WEBREQS-WIREFRAMES-001
     kind: wireframe
-    ownerRef:
+    ownerRef: Payton Byrd
   - artifactId: ART-WEBREQS-STORYBOARD-001
     kind: storyboard
-    ownerRef:
+    ownerRef: Payton Byrd
   - artifactId: ART-WEBREQS-GROUPS-001
     kind: test
-    ownerRef:
+    ownerRef: Payton Byrd
   - artifactId: ART-WEBREQS-PACKAGE-CONFIG-001
     kind: other
-    ownerRef:
+    ownerRef: Payton Byrd
   - artifactId: ART-WEBREQS-LEGACY-PLAN-001
     kind: other
-    ownerRef:
+    ownerRef: Payton Byrd
   - artifactId: ART-WEBREQS-P00-GATES-001
     kind: test
     ownerRef: QBrain TODO SLICE-WEBREQS-000
