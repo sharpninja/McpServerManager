@@ -35,7 +35,7 @@ The application monitors a specified directory (e.g., `docs/requests`) for JSON 
 
 ## Configuration
 
-Edit `src/McpServerManager/appsettings.config` (copied next to the executable) to set `Mcp.BaseUrl`, `Paths.SessionsRootPath`, `Paths.HtmlCacheDirectory`, and `Paths.CssFallbackPath`. Session logs are loaded from `Mcp.BaseUrl` (`/mcpserver/sessionlog`), while `Paths.*` is still used for documents/source context and markdown CSS fallback. `Paths.HtmlCacheDirectory` supports environment variables such as `%TEMP%`.
+Edit `src/McpServerManager.Desktop/appsettings.config` (copied next to the executable) to set `Mcp.BaseUrl`, `Paths.SessionsRootPath`, `Paths.HtmlCacheDirectory`, and `Paths.CssFallbackPath`. Session logs are loaded from `Mcp.BaseUrl` (`/mcpserver/sessionlog`), while `Paths.*` is still used for documents/source context and markdown CSS fallback. `Paths.HtmlCacheDirectory` supports environment variables such as `%TEMP%`.
 
 ## Tech Stack
 
@@ -64,7 +64,7 @@ dotnet run --project src/McpServerManager.Desktop/McpServerManager.Desktop.cspro
 
 Use NUKE from the repo root as the build and deployment entry point for local automation and CI. To rebuild and reinstall only the local Web tool, run `./build.ps1 UpdateWebUiTool --configuration Release --skip-version-bump`.
 
-The shared CQRS foundation for Requirements Management passed Phase 1 review. The Requirements screens and cross-host UI validation are scheduled for subsequent phases. See the [mcp-web architecture](https://github.com/sharpninja/McpServerManager/wiki/Mcp-Web-Architecture) and [Web UI requirements](https://github.com/sharpninja/McpServerManager/wiki/Requirements-WebUI).
+The [migrated v0.8 plan](https://github.com/sharpninja/McpServerManager/blob/20be9bf72ed7011714eee4157cf72ab04e69530d/docs/plans/PLAN-WEBREQS-001.migration-draft.yaml) and [migration ledger](https://github.com/sharpninja/McpServerManager/blob/20be9bf72ed7011714eee4157cf72ab04e69530d/docs/plans/PLAN-WEBREQS-001.migration-ledger.md) track the shared CQRS foundation, Requirements screens, and cross-host UI validation under `PLAN-WEBREQS-001`. See the [mcp-web architecture](https://github.com/sharpninja/McpServerManager/wiki/Mcp-Web-Architecture) and [Web UI requirements](https://github.com/sharpninja/McpServerManager/wiki/Requirements-WebUI).
 
 ```powershell
 .\build.ps1

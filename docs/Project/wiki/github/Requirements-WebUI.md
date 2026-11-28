@@ -26,6 +26,6 @@ Mcp-Web SHALL expose Viewer-accessible Memory pages at `/memory` and `/memory/{I
 
 ## Requirements Management implementation status
 
-Phase 1 implemented the shared UI.Core contracts, CQRS handlers, service ports, and reusable ViewModel state for the planned Requirements workflows. The completed foundation includes kind-specific candidate identifier validation and the QBrain collision check. Subsequent gated phases cover the Web screens, host integration, and runtime UI validation.
+The [migrated v0.8 plan](https://github.com/sharpninja/McpServerManager/blob/20be9bf72ed7011714eee4157cf72ab04e69530d/docs/plans/PLAN-WEBREQS-001.migration-draft.yaml) defines the shared UI.Core contracts, CQRS handlers, service ports, ViewModel state, identifier validation, and QBrain collision check for the Requirements workflows. The [migration ledger](https://github.com/sharpninja/McpServerManager/blob/20be9bf72ed7011714eee4157cf72ab04e69530d/docs/plans/PLAN-WEBREQS-001.migration-ledger.md) records historical phase evidence and the state of the migration. The plan schedules the Web screens, host integration, and runtime UI validation at later gates.
 
 See the [mcp-web architecture](https://github.com/sharpninja/McpServerManager/wiki/Mcp-Web-Architecture) for the current model and planned surfaces.

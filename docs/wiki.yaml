@@ -100,6 +100,27 @@ documents:
   platforms:
   - github
   - azure
+- id: mvvm-data-resolution
+  title: MVVM Data Resolution Pattern
+  source: docs/architecture/MVVM-DATA-RESOLUTION-PATTERN.md
+  target: MVVM-Data-Resolution-Pattern.md
+  platforms:
+  - github
+  - azure
+- id: di-convergence-matrix
+  title: DI Convergence Matrix
+  source: docs/architecture/DI-Deviation-Matrix.md
+  target: DI-Convergence-Matrix.md
+  platforms:
+  - github
+  - azure
+- id: di-convergence-diagram
+  title: DI Convergence Diagram
+  source: docs/architecture/DI-Deviation-Diagram.md
+  target: DI-Convergence-Diagram.md
+  platforms:
+  - github
+  - azure
 navigation:
 - document: home
 - document: functional
@@ -115,3 +136,6 @@ navigation:
 - document: operations
 - document: oidc-client-architecture
 - document: oidc-setup
+- document: mvvm-data-resolution
+- document: di-convergence-matrix
+- document: di-convergence-diagram

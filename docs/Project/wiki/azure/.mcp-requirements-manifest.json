@@ -1,7 +1,7 @@
 {
   "schema": "mcp-requirements-wiki/v1",
   "platform": "azure",
-  "generatedAtUtc": "2026-11-27T14:13:35.4282859+00:00",
+  "generatedAtUtc": "2026-11-28T12:17:30.2837278+00:00",
   "documents": [
     "Home.md",
     "Functional-Requirements.md",
@@ -16,6 +16,9 @@
     "Operations.md",
     "Mcp-Web-Architecture.md",
     "ClientArchitecture.md",
-    "SetupScripts.md"
+    "SetupScripts.md",
+    "MVVM-Data-Resolution-Pattern.md",
+    "DI-Convergence-Matrix.md",
+    "DI-Convergence-Diagram.md"
   ]
 }

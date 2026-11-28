@@ -1,6 +1,6 @@
 # mcp-web C4 architecture
 
-Status: Phase 0 passed implementation review and the shared D11 regression check. Phase 1 passed independent review. Phases 2 through 12 remain gated. Director is outside the Requirements implementation plan under D12.
+The [migration ledger](https://github.com/sharpninja/McpServerManager/blob/20be9bf72ed7011714eee4157cf72ab04e69530d/docs/plans/PLAN-WEBREQS-001.migration-ledger.md) retains the historical Phase 0 and Phase 1 review receipts. The [migrated v0.8 plan](https://github.com/sharpninja/McpServerManager/blob/20be9bf72ed7011714eee4157cf72ab04e69530d/docs/plans/PLAN-WEBREQS-001.migration-draft.yaml) defines authorization for future execution against a pinned revision. D12 excludes Director from this plan.
 
 ## Purpose
 
@@ -125,7 +125,7 @@ The target model applies the repository's cross-platform methodology:
 
 ## Phase 1 contracts and planned host features
 
-The current foundation includes `RequirementDetail`, `RequirementCriterion`, and `RequirementScope` for the native catalog. Layer, recovery, document, use-case, graph, and audit contracts live alongside them in `src/McpServerManager.UI.Core/Requirements/`. The DSL lists the concrete types for each capability. It also records the proposed Web adapters and feature-specific ViewModels.
+The Phase 1 design specifies `RequirementDetail`, `RequirementCriterion`, and `RequirementScope` for the native catalog, together with contracts for layers, recovery, documents, use cases, graphs, and audit. The DSL lists the designed types, Web adapters, and feature-specific ViewModels.
 
 ### Service ports
 
@@ -165,11 +165,11 @@ The current foundation includes `RequirementDetail`, `RequirementCriterion`, and
 - `RequirementAuditApiClientAdapter`
 - `QuadBrainRequirementIdentifierGenerator`
 
-The complete command and query names are recorded on the `Requirements CQRS Messages` component in the DSL. Phase 1 registers `RequirementsWorkspaceViewModel` and `WebRequirementAuthorization` through the shared Web and Hybrid service graph. Each scope owns the workspace selection used by its ViewModel, transport, and authorization. Until the host transport adapters listed above are wired, each capability port returns typed unavailability.
+The complete command and query names are recorded on the `Requirements CQRS Messages` component in the DSL. The Phase 1 design registers `RequirementsWorkspaceViewModel` and `WebRequirementAuthorization` through the shared Web and Hybrid service graph. Each scope owns the workspace selection used by its ViewModel, transport, and authorization. The design calls for each capability port to report typed unavailability until its host transport adapter is wired.
 
 ## Requirement and use-case trace
 
-The [Byrd Development Process v4 plan](https://github.com/sharpninja/McpServerManager/blob/cursor/qbrain-ai-rebrand-phase2-91dd/docs/architecture/mcp-web/IMPLEMENTATION-PLAN-BDPV4.md) and the `PLAN-WEBREQS-001` TODO govern the implementation handoff. The plan records phase authorization, named tests, green success mocks and negative controls, production binding, coverage, rollback, and independent hostile validation. Targeted and cumulative groups require zero failures and zero skips. The full-unit gate requires the six permanent Copilot skips under D11 and zero other skips or failures. The secondary Requirements NUKE project owns these checks. The repository's existing NUKE project retains packaging and deployment ownership.
+The [migrated v0.8 plan](https://github.com/sharpninja/McpServerManager/blob/20be9bf72ed7011714eee4157cf72ab04e69530d/docs/plans/PLAN-WEBREQS-001.migration-draft.yaml) and the `PLAN-WEBREQS-001` TODO govern the implementation handoff. The plan records phase authorization, named tests, green success mocks and negative controls, production binding, coverage, rollback, and independent hostile validation. Targeted and cumulative groups require zero failures and zero skips. The full-unit gate requires the six permanent Copilot skips under D11 and zero other skips or failures. The secondary Requirements NUKE project owns these checks. The repository's existing NUKE project retains packaging and deployment ownership.
 
 The QBrain workspace now maps every functional requirement below to its capability-specific technical requirement, the cross-cutting architecture, operational-state, and Byrd-quality technical requirements, and its capability-specific and cross-cutting test requirements. The canonical mapping is recorded in the implementation plan; Markdown remains a projection rather than the requirements source of truth.
 
@@ -210,4 +210,4 @@ The QBrain workspace now maps every functional requirement below to its capabili
 
 The [implementation plan decision register](https://github.com/sharpninja/McpServerManager/blob/cursor/qbrain-ai-rebrand-phase2-91dd/docs/architecture/mcp-web/IMPLEMENTATION-PLAN-BDPV4.md#7-decision-register) governs document result shapes, concurrency, batch behavior, diagram freshness, and collision queries. D03 retains the dependency on an authoritative QBrain audit query. Until it exists, the shared port returns an explicit unavailable result.
 
-Run `pwsh -File ./requirements-build.ps1 ValidateArchitecture --Configuration Release` to check the source boundaries and validate the DSL using the Structurizr CLI version pinned in `build-requirements/tool-versions.json`. The Phase 1 model identifies the registered foundation as current and the feature routes, editors, and host transport adapters as proposed. The Graphviz diagrams above are the retained design projections.
+The [Structurizr validation receipt](https://github.com/sharpninja/McpServerManager/blob/20be9bf72ed7011714eee4157cf72ab04e69530d/docs/receipts/migration/PLAN-WEBREQS-001/structurizr-validation.txt) pins the DSL revision and CLI used for the migration. The [rendered-view review](https://github.com/sharpninja/McpServerManager/blob/20be9bf72ed7011714eee4157cf72ab04e69530d/docs/receipts/migration/PLAN-WEBREQS-001/structurizr-view-review.md) records the views inspected. The Phase 0 plan specifies the Requirements NUKE architecture check for execution. The Graphviz diagrams above remain the retained design projections.
