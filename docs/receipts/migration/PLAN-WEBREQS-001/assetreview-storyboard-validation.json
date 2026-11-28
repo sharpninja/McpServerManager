@@ -1,0 +1,713 @@
+{
+  "timeLocal": "2026-11-28T04:45:17",
+  "host": "PAYTON-LEGION2",
+  "parserCommit": "84f1e4640b544ebc7bdebdffb45570677449c300",
+  "method": "Pinned upstream AssetReview manifest and graph parser, followed by automated forward paths and one retry and exit per loop. This is a headless graph simulation.",
+  "manifest": "docs/wireframes/web-ui/requirements/_manifest.md",
+  "manifestSha256": "F8B7E3000DB3B6054C21F9AB85C20430EB8EE545DFC04DC2F6F99264DE4C4FB6",
+  "deferred": "UC 10236 steps 554 and 555 require the D03 live-audit contract; 553 and 556 cover authoritative unavailability and operational responses.",
+  "graphs": [
+    {
+      "id": "requirements-author-map",
+      "useCase": 10230,
+      "flow": 10358,
+      "owningPhases": "PHASE-WEBREQS-003",
+      "frames": [
+        {
+          "id": "catalog",
+          "useCaseStep": 529,
+          "svg": "02-catalog.svg",
+          "sha256": "8E68543667854AC7A9FA88184DC48D6F00A779B699956FE27AD8D661AC8E6BE2"
+        },
+        {
+          "id": "identifier",
+          "useCaseStep": 530,
+          "svg": "03-requirement-editor.svg",
+          "sha256": "E89542948E30AD599DE4E2644C9E0E28F0083BF802B694F09D983CED86A41AD7"
+        },
+        {
+          "id": "criteria",
+          "useCaseStep": 531,
+          "svg": "03-requirement-editor.svg",
+          "sha256": "E89542948E30AD599DE4E2644C9E0E28F0083BF802B694F09D983CED86A41AD7"
+        },
+        {
+          "id": "submit",
+          "useCaseStep": 532,
+          "svg": "03-requirement-editor.svg",
+          "sha256": "E89542948E30AD599DE4E2644C9E0E28F0083BF802B694F09D983CED86A41AD7"
+        },
+        {
+          "id": "refreshed",
+          "useCaseStep": 532,
+          "svg": "04-traceability-matrix.svg",
+          "sha256": "81BBD65554CC897C2EA51CF129C2651D022A962BED298CA05CD8669DED01ABED"
+        },
+        {
+          "id": "correct",
+          "useCaseStep": 532,
+          "svg": "03-requirement-editor.svg",
+          "sha256": "E89542948E30AD599DE4E2644C9E0E28F0083BF802B694F09D983CED86A41AD7"
+        },
+        {
+          "id": "leave-draft",
+          "useCaseStep": 532,
+          "svg": "02-catalog.svg",
+          "sha256": "8E68543667854AC7A9FA88184DC48D6F00A779B699956FE27AD8D661AC8E6BE2"
+        }
+      ],
+      "transitions": [
+        {
+          "FromFrameId": "catalog",
+          "ToFrameId": "identifier",
+          "Kind": "next",
+          "Label": null
+        },
+        {
+          "FromFrameId": "identifier",
+          "ToFrameId": "criteria",
+          "Kind": "next",
+          "Label": null
+        },
+        {
+          "FromFrameId": "criteria",
+          "ToFrameId": "submit",
+          "Kind": "next",
+          "Label": null
+        },
+        {
+          "FromFrameId": "submit",
+          "ToFrameId": "refreshed",
+          "Kind": "branch",
+          "Label": "Saved"
+        },
+        {
+          "FromFrameId": "submit",
+          "ToFrameId": "correct",
+          "Kind": "branch",
+          "Label": "Validation or collision requires correction"
+        },
+        {
+          "FromFrameId": "correct",
+          "ToFrameId": "identifier",
+          "Kind": "loop",
+          "Label": "Return to the draft"
+        },
+        {
+          "FromFrameId": "correct",
+          "ToFrameId": "leave-draft",
+          "Kind": "next",
+          "Label": null
+        }
+      ],
+      "terminalPaths": [
+        "catalog > identifier > criteria > submit > refreshed",
+        "catalog > identifier > criteria > submit > correct > leave-draft"
+      ],
+      "loopSimulations": [
+        {
+          "label": "Return to the draft",
+          "backTo": "identifier",
+          "exit": "leave-draft",
+          "simulation": "catalog > identifier > criteria > submit > correct > identifier > criteria > submit > correct > leave-draft"
+        }
+      ]
+    },
+    {
+      "id": "requirements-coverage",
+      "useCase": 10231,
+      "flow": 10359,
+      "owningPhases": "PHASE-WEBREQS-004",
+      "frames": [
+        {
+          "id": "overview",
+          "useCaseStep": 533,
+          "svg": "01-overview.svg",
+          "sha256": "CECD09EB2C669F953179DEBABB65F5CF1D0CBDEA26B1BDED3AE0EB69155EAD70"
+        },
+        {
+          "id": "filter",
+          "useCaseStep": 534,
+          "svg": "04-traceability-matrix.svg",
+          "sha256": "81BBD65554CC897C2EA51CF129C2651D022A962BED298CA05CD8669DED01ABED"
+        },
+        {
+          "id": "repair",
+          "useCaseStep": 535,
+          "svg": "04-traceability-matrix.svg",
+          "sha256": "81BBD65554CC897C2EA51CF129C2651D022A962BED298CA05CD8669DED01ABED"
+        },
+        {
+          "id": "refresh",
+          "useCaseStep": 536,
+          "svg": "04-traceability-matrix.svg",
+          "sha256": "81BBD65554CC897C2EA51CF129C2651D022A962BED298CA05CD8669DED01ABED"
+        },
+        {
+          "id": "repair-error",
+          "useCaseStep": 535,
+          "svg": "04-traceability-matrix.svg",
+          "sha256": "81BBD65554CC897C2EA51CF129C2651D022A962BED298CA05CD8669DED01ABED"
+        },
+        {
+          "id": "leave-repair",
+          "useCaseStep": 535,
+          "svg": "04-traceability-matrix.svg",
+          "sha256": "81BBD65554CC897C2EA51CF129C2651D022A962BED298CA05CD8669DED01ABED"
+        }
+      ],
+      "transitions": [
+        {
+          "FromFrameId": "overview",
+          "ToFrameId": "filter",
+          "Kind": "next",
+          "Label": null
+        },
+        {
+          "FromFrameId": "filter",
+          "ToFrameId": "repair",
+          "Kind": "next",
+          "Label": null
+        },
+        {
+          "FromFrameId": "repair",
+          "ToFrameId": "refresh",
+          "Kind": "branch",
+          "Label": "Stored repair"
+        },
+        {
+          "FromFrameId": "repair",
+          "ToFrameId": "repair-error",
+          "Kind": "branch",
+          "Label": "Actionable repair error"
+        },
+        {
+          "FromFrameId": "repair-error",
+          "ToFrameId": "filter",
+          "Kind": "loop",
+          "Label": "Return to the matrix filters"
+        },
+        {
+          "FromFrameId": "repair-error",
+          "ToFrameId": "leave-repair",
+          "Kind": "next",
+          "Label": null
+        }
+      ],
+      "terminalPaths": [
+        "overview > filter > repair > refresh",
+        "overview > filter > repair > repair-error > leave-repair"
+      ],
+      "loopSimulations": [
+        {
+          "label": "Return to the matrix filters",
+          "backTo": "filter",
+          "exit": "leave-repair",
+          "simulation": "overview > filter > repair > repair-error > filter > repair > repair-error > leave-repair"
+        }
+      ]
+    },
+    {
+      "id": "requirements-layer-scope",
+      "useCase": 10232,
+      "flow": 10360,
+      "owningPhases": "PHASE-WEBREQS-005",
+      "frames": [
+        {
+          "id": "choose-layer",
+          "useCaseStep": 537,
+          "svg": "05-layers-effective.svg",
+          "sha256": "798331B1B8082E0DC4E2282F304433380D88B36581685CE6347ABA8234C79642"
+        },
+        {
+          "id": "layer-editor",
+          "useCaseStep": 538,
+          "svg": "06-layer-editor.svg",
+          "sha256": "5C0D7954D0AB450D5973E41476723CBFA964D145B71F7C12136B124DB80D7E91"
+        },
+        {
+          "id": "scope",
+          "useCaseStep": 539,
+          "svg": "03-requirement-editor.svg",
+          "sha256": "E89542948E30AD599DE4E2644C9E0E28F0083BF802B694F09D983CED86A41AD7"
+        },
+        {
+          "id": "effective",
+          "useCaseStep": 540,
+          "svg": "05-layers-effective.svg",
+          "sha256": "798331B1B8082E0DC4E2282F304433380D88B36581685CE6347ABA8234C79642"
+        },
+        {
+          "id": "scope-error",
+          "useCaseStep": 539,
+          "svg": "03-requirement-editor.svg",
+          "sha256": "E89542948E30AD599DE4E2644C9E0E28F0083BF802B694F09D983CED86A41AD7"
+        },
+        {
+          "id": "leave-scope",
+          "useCaseStep": 539,
+          "svg": "05-layers-effective.svg",
+          "sha256": "798331B1B8082E0DC4E2282F304433380D88B36581685CE6347ABA8234C79642"
+        }
+      ],
+      "transitions": [
+        {
+          "FromFrameId": "choose-layer",
+          "ToFrameId": "layer-editor",
+          "Kind": "next",
+          "Label": null
+        },
+        {
+          "FromFrameId": "layer-editor",
+          "ToFrameId": "scope",
+          "Kind": "next",
+          "Label": null
+        },
+        {
+          "FromFrameId": "scope",
+          "ToFrameId": "effective",
+          "Kind": "branch",
+          "Label": "Valid scope keys"
+        },
+        {
+          "FromFrameId": "scope",
+          "ToFrameId": "scope-error",
+          "Kind": "branch",
+          "Label": "Invalid layer reference"
+        },
+        {
+          "FromFrameId": "scope-error",
+          "ToFrameId": "scope",
+          "Kind": "loop",
+          "Label": "Review the scope keys"
+        },
+        {
+          "FromFrameId": "scope-error",
+          "ToFrameId": "leave-scope",
+          "Kind": "next",
+          "Label": null
+        }
+      ],
+      "terminalPaths": [
+        "choose-layer > layer-editor > scope > effective",
+        "choose-layer > layer-editor > scope > scope-error > leave-scope"
+      ],
+      "loopSimulations": [
+        {
+          "label": "Review the scope keys",
+          "backTo": "scope",
+          "exit": "leave-scope",
+          "simulation": "choose-layer > layer-editor > scope > scope-error > scope > scope-error > leave-scope"
+        }
+      ]
+    },
+    {
+      "id": "requirements-recovery",
+      "useCase": 10233,
+      "flow": 10361,
+      "owningPhases": "PHASE-WEBREQS-006",
+      "frames": [
+        {
+          "id": "recovery-boundary",
+          "useCaseStep": 541,
+          "svg": "07-recovery-plan.svg",
+          "sha256": "1A9C35377AAA54A8023A046D66C699488318A4CBF8B36CB5C234921F427CE0A7"
+        },
+        {
+          "id": "dry-run",
+          "useCaseStep": 542,
+          "svg": "07-recovery-plan.svg",
+          "sha256": "1A9C35377AAA54A8023A046D66C699488318A4CBF8B36CB5C234921F427CE0A7"
+        },
+        {
+          "id": "authorize",
+          "useCaseStep": 543,
+          "svg": "07-recovery-plan.svg",
+          "sha256": "1A9C35377AAA54A8023A046D66C699488318A4CBF8B36CB5C234921F427CE0A7"
+        },
+        {
+          "id": "inspect",
+          "useCaseStep": 544,
+          "svg": "08-recovery-applied.svg",
+          "sha256": "A2BD68E480BF4E7DF76C819AAB78B4F58C950C15ABB58AB7AD567C0A08046A5D"
+        },
+        {
+          "id": "applied",
+          "useCaseStep": 544,
+          "svg": "08-recovery-applied.svg",
+          "sha256": "A2BD68E480BF4E7DF76C819AAB78B4F58C950C15ABB58AB7AD567C0A08046A5D"
+        },
+        {
+          "id": "replay",
+          "useCaseStep": 544,
+          "svg": "08-recovery-applied.svg",
+          "sha256": "A2BD68E480BF4E7DF76C819AAB78B4F58C950C15ABB58AB7AD567C0A08046A5D"
+        },
+        {
+          "id": "conflict",
+          "useCaseStep": 544,
+          "svg": "08-recovery-applied.svg",
+          "sha256": "A2BD68E480BF4E7DF76C819AAB78B4F58C950C15ABB58AB7AD567C0A08046A5D"
+        }
+      ],
+      "transitions": [
+        {
+          "FromFrameId": "recovery-boundary",
+          "ToFrameId": "dry-run",
+          "Kind": "next",
+          "Label": null
+        },
+        {
+          "FromFrameId": "dry-run",
+          "ToFrameId": "authorize",
+          "Kind": "next",
+          "Label": null
+        },
+        {
+          "FromFrameId": "authorize",
+          "ToFrameId": "inspect",
+          "Kind": "next",
+          "Label": null
+        },
+        {
+          "FromFrameId": "inspect",
+          "ToFrameId": "applied",
+          "Kind": "branch",
+          "Label": "Atomic apply succeeded"
+        },
+        {
+          "FromFrameId": "inspect",
+          "ToFrameId": "replay",
+          "Kind": "branch",
+          "Label": "Same payload replays stored result"
+        },
+        {
+          "FromFrameId": "inspect",
+          "ToFrameId": "conflict",
+          "Kind": "branch",
+          "Label": "Same key with a different payload"
+        }
+      ],
+      "terminalPaths": [
+        "recovery-boundary > dry-run > authorize > inspect > applied",
+        "recovery-boundary > dry-run > authorize > inspect > replay",
+        "recovery-boundary > dry-run > authorize > inspect > conflict"
+      ],
+      "loopSimulations": []
+    },
+    {
+      "id": "requirements-documents",
+      "useCase": 10234,
+      "flow": 10362,
+      "owningPhases": "PHASE-WEBREQS-007",
+      "frames": [
+        {
+          "id": "choose-operation",
+          "useCaseStep": 545,
+          "svg": "09-documents.svg",
+          "sha256": "8F93CE01E8EBF53B906E77DB00F20711F7766E6F2339AC21BD19E3EEA917C85A"
+        },
+        {
+          "id": "ingest",
+          "useCaseStep": 546,
+          "svg": "09-documents.svg",
+          "sha256": "8F93CE01E8EBF53B906E77DB00F20711F7766E6F2339AC21BD19E3EEA917C85A"
+        },
+        {
+          "id": "generate",
+          "useCaseStep": 547,
+          "svg": "09-documents.svg",
+          "sha256": "8F93CE01E8EBF53B906E77DB00F20711F7766E6F2339AC21BD19E3EEA917C85A"
+        },
+        {
+          "id": "result",
+          "useCaseStep": 548,
+          "svg": "09-documents.svg",
+          "sha256": "8F93CE01E8EBF53B906E77DB00F20711F7766E6F2339AC21BD19E3EEA917C85A"
+        },
+        {
+          "id": "complete",
+          "useCaseStep": 548,
+          "svg": "09-documents.svg",
+          "sha256": "8F93CE01E8EBF53B906E77DB00F20711F7766E6F2339AC21BD19E3EEA917C85A"
+        },
+        {
+          "id": "error",
+          "useCaseStep": 548,
+          "svg": "09-documents.svg",
+          "sha256": "8F93CE01E8EBF53B906E77DB00F20711F7766E6F2339AC21BD19E3EEA917C85A"
+        },
+        {
+          "id": "finish-with-errors",
+          "useCaseStep": 548,
+          "svg": "09-documents.svg",
+          "sha256": "8F93CE01E8EBF53B906E77DB00F20711F7766E6F2339AC21BD19E3EEA917C85A"
+        }
+      ],
+      "transitions": [
+        {
+          "FromFrameId": "choose-operation",
+          "ToFrameId": "ingest",
+          "Kind": "branch",
+          "Label": "Confirm direct ingest"
+        },
+        {
+          "FromFrameId": "choose-operation",
+          "ToFrameId": "generate",
+          "Kind": "branch",
+          "Label": "Generate workspace documents"
+        },
+        {
+          "FromFrameId": "ingest",
+          "ToFrameId": "result",
+          "Kind": "next",
+          "Label": null
+        },
+        {
+          "FromFrameId": "generate",
+          "ToFrameId": "result",
+          "Kind": "next",
+          "Label": null
+        },
+        {
+          "FromFrameId": "result",
+          "ToFrameId": "complete",
+          "Kind": "branch",
+          "Label": "Review content or download metadata"
+        },
+        {
+          "FromFrameId": "result",
+          "ToFrameId": "error",
+          "Kind": "branch",
+          "Label": "Review errors and retain retry context"
+        },
+        {
+          "FromFrameId": "error",
+          "ToFrameId": "choose-operation",
+          "Kind": "loop",
+          "Label": "Return to document operations"
+        },
+        {
+          "FromFrameId": "error",
+          "ToFrameId": "finish-with-errors",
+          "Kind": "next",
+          "Label": null
+        }
+      ],
+      "terminalPaths": [
+        "choose-operation > ingest > result > complete",
+        "choose-operation > generate > result > complete",
+        "choose-operation > ingest > result > error > finish-with-errors",
+        "choose-operation > generate > result > error > finish-with-errors"
+      ],
+      "loopSimulations": [
+        {
+          "label": "Return to document operations",
+          "backTo": "choose-operation",
+          "exit": "finish-with-errors",
+          "simulation": "choose-operation > ingest > result > error > choose-operation > ingest > result > error > finish-with-errors"
+        }
+      ]
+    },
+    {
+      "id": "requirements-use-cases",
+      "useCase": 10235,
+      "flow": 10363,
+      "owningPhases": "PHASE-WEBREQS-008 and PHASE-WEBREQS-009",
+      "frames": [
+        {
+          "id": "catalog",
+          "useCaseStep": 549,
+          "svg": "12-use-case-catalog.svg",
+          "sha256": "697EE563307639C91EF8B681275CB5F8D193E6B319E273CE430970F8593EA049"
+        },
+        {
+          "id": "aggregate",
+          "useCaseStep": 550,
+          "svg": "13-use-case-editor.svg",
+          "sha256": "2E3A6B6591D48424B63CA5782AE31FFBAB244D5EA330B88427B890FF56EA3955"
+        },
+        {
+          "id": "graph-edit",
+          "useCaseStep": 551,
+          "svg": "14-use-case-diagram.svg",
+          "sha256": "ACD9A21FBE59B1ABDDD53A9346ABC18BCC1BCF44E5139BBC9D6F06D7107F1130"
+        },
+        {
+          "id": "render",
+          "useCaseStep": 552,
+          "svg": "14-use-case-diagram.svg",
+          "sha256": "ACD9A21FBE59B1ABDDD53A9346ABC18BCC1BCF44E5139BBC9D6F06D7107F1130"
+        },
+        {
+          "id": "coverage",
+          "useCaseStep": 552,
+          "svg": "04-traceability-matrix.svg",
+          "sha256": "81BBD65554CC897C2EA51CF129C2651D022A962BED298CA05CD8669DED01ABED"
+        },
+        {
+          "id": "graph-recovery",
+          "useCaseStep": 551,
+          "svg": "14-use-case-diagram.svg",
+          "sha256": "ACD9A21FBE59B1ABDDD53A9346ABC18BCC1BCF44E5139BBC9D6F06D7107F1130"
+        },
+        {
+          "id": "leave-graph",
+          "useCaseStep": 551,
+          "svg": "13-use-case-editor.svg",
+          "sha256": "2E3A6B6591D48424B63CA5782AE31FFBAB244D5EA330B88427B890FF56EA3955"
+        }
+      ],
+      "transitions": [
+        {
+          "FromFrameId": "catalog",
+          "ToFrameId": "aggregate",
+          "Kind": "next",
+          "Label": null
+        },
+        {
+          "FromFrameId": "aggregate",
+          "ToFrameId": "graph-edit",
+          "Kind": "next",
+          "Label": null
+        },
+        {
+          "FromFrameId": "graph-edit",
+          "ToFrameId": "render",
+          "Kind": "branch",
+          "Label": "Saved QBrain graph"
+        },
+        {
+          "FromFrameId": "graph-edit",
+          "ToFrameId": "graph-recovery",
+          "Kind": "branch",
+          "Label": "Validation or unsaved changes"
+        },
+        {
+          "FromFrameId": "render",
+          "ToFrameId": "coverage",
+          "Kind": "next",
+          "Label": null
+        },
+        {
+          "FromFrameId": "graph-recovery",
+          "ToFrameId": "graph-edit",
+          "Kind": "loop",
+          "Label": "Return to the editable graph"
+        },
+        {
+          "FromFrameId": "graph-recovery",
+          "ToFrameId": "leave-graph",
+          "Kind": "next",
+          "Label": null
+        }
+      ],
+      "terminalPaths": [
+        "catalog > aggregate > graph-edit > render > coverage",
+        "catalog > aggregate > graph-edit > graph-recovery > leave-graph"
+      ],
+      "loopSimulations": [
+        {
+          "label": "Return to the editable graph",
+          "backTo": "graph-edit",
+          "exit": "leave-graph",
+          "simulation": "catalog > aggregate > graph-edit > graph-recovery > graph-edit > graph-recovery > leave-graph"
+        }
+      ]
+    },
+    {
+      "id": "requirements-governance",
+      "useCase": 10236,
+      "flow": 10364,
+      "owningPhases": "PHASE-WEBREQS-002 and PHASE-WEBREQS-010",
+      "frames": [
+        {
+          "id": "overview",
+          "useCaseStep": 553,
+          "svg": "01-overview.svg",
+          "sha256": "CECD09EB2C669F953179DEBABB65F5CF1D0CBDEA26B1BDED3AE0EB69155EAD70"
+        },
+        {
+          "id": "audit-unavailable",
+          "useCaseStep": 553,
+          "svg": "10-audit-history.svg",
+          "sha256": "8359F8C68BFD51B2906DABBE1BC61FFE896D1255541B3B416C7F1804D207F989"
+        },
+        {
+          "id": "operational-states",
+          "useCaseStep": 556,
+          "svg": "11-system-states.svg",
+          "sha256": "3BD8C51B0F15B7FD81EFDA1DDEF66D966B69ADBA350A1B24B00E7BF31F3E5CC0"
+        },
+        {
+          "id": "retry",
+          "useCaseStep": 556,
+          "svg": "11-system-states.svg",
+          "sha256": "3BD8C51B0F15B7FD81EFDA1DDEF66D966B69ADBA350A1B24B00E7BF31F3E5CC0"
+        },
+        {
+          "id": "permission",
+          "useCaseStep": 556,
+          "svg": "11-system-states.svg",
+          "sha256": "3BD8C51B0F15B7FD81EFDA1DDEF66D966B69ADBA350A1B24B00E7BF31F3E5CC0"
+        },
+        {
+          "id": "leave-retry",
+          "useCaseStep": 556,
+          "svg": "01-overview.svg",
+          "sha256": "CECD09EB2C669F953179DEBABB65F5CF1D0CBDEA26B1BDED3AE0EB69155EAD70"
+        }
+      ],
+      "transitions": [
+        {
+          "FromFrameId": "overview",
+          "ToFrameId": "audit-unavailable",
+          "Kind": "next",
+          "Label": null
+        },
+        {
+          "FromFrameId": "audit-unavailable",
+          "ToFrameId": "operational-states",
+          "Kind": "next",
+          "Label": null
+        },
+        {
+          "FromFrameId": "operational-states",
+          "ToFrameId": "retry",
+          "Kind": "branch",
+          "Label": "Retry or refresh safely"
+        },
+        {
+          "FromFrameId": "operational-states",
+          "ToFrameId": "permission",
+          "Kind": "branch",
+          "Label": "Review access or navigate away"
+        },
+        {
+          "FromFrameId": "retry",
+          "ToFrameId": "overview",
+          "Kind": "loop",
+          "Label": "Refresh workspace health"
+        },
+        {
+          "FromFrameId": "retry",
+          "ToFrameId": "leave-retry",
+          "Kind": "next",
+          "Label": null
+        }
+      ],
+      "terminalPaths": [
+        "overview > audit-unavailable > operational-states > permission",
+        "overview > audit-unavailable > operational-states > retry > leave-retry"
+      ],
+      "loopSimulations": [
+        {
+          "label": "Refresh workspace health",
+          "backTo": "overview",
+          "exit": "leave-retry",
+          "simulation": "overview > audit-unavailable > operational-states > retry > overview > audit-unavailable > operational-states > retry > leave-retry"
+        }
+      ]
+    }
+  ]
+}

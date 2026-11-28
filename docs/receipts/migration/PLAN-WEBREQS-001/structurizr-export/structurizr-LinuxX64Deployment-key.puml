@@ -1,0 +1,100 @@
+@startuml
+
+set separator none
+hide stereotype
+
+<style>
+  root {
+    BackgroundColor: #ffffff;
+    FontColor: #444444;
+  }
+  // Element
+  .Element-RWxlbWVudA== {
+    BackgroundColor: #ffffff;
+    LineColor: #444444;
+    LineStyle: 0;
+    LineThickness: 2;
+    FontColor: #444444;
+    FontSize: 24;
+    HorizontalAlignment: center;
+    Shadowing: 0;
+    MaximumWidth: 200;
+  }
+  // Element,Container,Executable
+  .Element-RWxlbWVudCxDb250YWluZXIsRXhlY3V0YWJsZQ== {
+    BackgroundColor: #438dd5;
+    LineColor: #2e6295;
+    LineStyle: 0;
+    LineThickness: 2;
+    RoundCorner: 20;
+    FontColor: #ffffff;
+    FontSize: 24;
+    HorizontalAlignment: center;
+    Shadowing: 0;
+    MaximumWidth: 200;
+  }
+  // Element,Container,SharedLibrary
+  .Element-RWxlbWVudCxDb250YWluZXIsU2hhcmVkTGlicmFyeQ== {
+    BackgroundColor: #438dd5;
+    LineColor: #2e6295;
+    LineStyle: 0;
+    LineThickness: 2;
+    FontColor: #ffffff;
+    FontSize: 24;
+    HorizontalAlignment: center;
+    Shadowing: 0;
+    MaximumWidth: 200;
+  }
+  // Relationship
+  .Relationship-UmVsYXRpb25zaGlw {
+    LineThickness: 2;
+    LineStyle: 10-10;
+    LineColor: #4b5563;
+    FontColor: #4b5563;
+    FontSize: 24;
+    MaximumWidth: 200;
+  }
+  // Relationship,Proposed
+  .Relationship-UmVsYXRpb25zaGlwLFByb3Bvc2Vk {
+    LineThickness: 2;
+    LineStyle: 10-10;
+    LineColor: #b7791f;
+    FontColor: #b7791f;
+    FontSize: 24;
+    MaximumWidth: 200;
+  }
+  // Element
+  .DeploymentNode-RWxlbWVudA== {
+    BackgroundColor: #ffffff;
+    LineColor: #444444;
+    LineStyle: 0;
+    LineThickness: 2;
+    FontColor: #444444;
+    FontSize: 24;
+    HorizontalAlignment: center;
+    Shadowing: 0;
+    MaximumWidth: 200;
+  }
+  // transparent element for relationships in legend
+  .Element-Transparent {
+    BackgroundColor: transparent;
+    LineColor: transparent;
+    FontColor: transparent;
+  }
+</style>
+
+rectangle "==Element" <<DeploymentNode-RWxlbWVudA==>>
+
+rectangle "==Element" <<Element-RWxlbWVudA==>>
+
+rectangle "==Container, Executable" <<Element-RWxlbWVudCxDb250YWluZXIsRXhlY3V0YWJsZQ==>>
+
+hexagon "==Container, SharedLibrary" <<Element-RWxlbWVudCxDb250YWluZXIsU2hhcmVkTGlicmFyeQ==>>
+
+rectangle "." <<.Element-Transparent>> as 1
+1 --> 1 <<Relationship-UmVsYXRpb25zaGlw>> : "Relationship"
+
+rectangle "." <<.Element-Transparent>> as 2
+2 --> 2 <<Relationship-UmVsYXRpb25zaGlwLFByb3Bvc2Vk>> : "Proposed"
+
+@enduml

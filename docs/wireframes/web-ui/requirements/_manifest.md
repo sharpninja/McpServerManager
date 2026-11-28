@@ -21,48 +21,115 @@ Asset root: F:\GitHub\McpServerManager\docs\wireframes\web-ui\requirements
 
 ## Storyboards
 
-### Sequence: Author and map a requirement {#requirements-author-map}
+### Storyboard: Author and map a requirement {#requirements-author-map}
 
-- `01-overview.svg`
-- `02-catalog.svg`
-- `03-requirement-editor.svg`
-- `12-use-case-catalog.svg`
-- `13-use-case-editor.svg`
-- `14-use-case-diagram.svg`
-- `04-traceability-matrix.svg`
+- `02-catalog.svg` {#catalog}
+  - Next: identifier
+- `03-requirement-editor.svg` {#identifier}
+  - Next: criteria
+- `03-requirement-editor.svg` {#criteria}
+  - Next: submit
+- `03-requirement-editor.svg` {#submit}
+  - Branch: Saved -> refreshed
+  - Branch: Validation or collision requires correction -> correct
+- `04-traceability-matrix.svg` {#refreshed}
+- `03-requirement-editor.svg` {#correct}
+  - Loop: Return to the draft -> identifier
+  - Next: leave-draft
+- `02-catalog.svg` {#leave-draft}
 
-### Sequence: Manage use cases and diagrams {#requirements-use-cases}
+### Storyboard: Analyze and repair coverage {#requirements-coverage}
 
-- `01-overview.svg`
-- `12-use-case-catalog.svg`
-- `13-use-case-editor.svg`
-- `14-use-case-diagram.svg`
-- `04-traceability-matrix.svg`
+- `01-overview.svg` {#overview}
+  - Next: filter
+- `04-traceability-matrix.svg` {#filter}
+  - Next: repair
+- `04-traceability-matrix.svg` {#repair}
+  - Branch: Stored repair -> refresh
+  - Branch: Actionable repair error -> repair-error
+- `04-traceability-matrix.svg` {#refresh}
+- `04-traceability-matrix.svg` {#repair-error}
+  - Loop: Return to the matrix filters -> filter
+  - Next: leave-repair
+- `04-traceability-matrix.svg` {#leave-repair}
 
-### Sequence: Select and inspect requirement layers {#requirements-layer-scope}
+### Storyboard: Select and inspect requirement layers {#requirements-layer-scope}
 
-- `01-overview.svg`
-- `05-layers-effective.svg`
-- `06-layer-editor.svg`
-- `05-layers-effective.svg`
+- `05-layers-effective.svg` {#choose-layer}
+  - Next: layer-editor
+- `06-layer-editor.svg` {#layer-editor}
+  - Next: scope
+- `03-requirement-editor.svg` {#scope}
+  - Branch: Valid scope keys -> effective
+  - Branch: Invalid layer reference -> scope-error
+- `05-layers-effective.svg` {#effective}
+- `03-requirement-editor.svg` {#scope-error}
+  - Loop: Review the scope keys -> scope
+  - Next: leave-scope
+- `05-layers-effective.svg` {#leave-scope}
 
-### Sequence: Dry-run and apply recovery {#requirements-recovery}
+### Storyboard: Dry-run and apply recovery {#requirements-recovery}
 
-- `01-overview.svg`
-- `07-recovery-plan.svg`
-- `08-recovery-applied.svg`
+- `07-recovery-plan.svg` {#recovery-boundary}
+  - Next: dry-run
+- `07-recovery-plan.svg` {#dry-run}
+  - Next: authorize
+- `07-recovery-plan.svg` {#authorize}
+  - Next: inspect
+- `08-recovery-applied.svg` {#inspect}
+  - Branch: Atomic apply succeeded -> applied
+  - Branch: Same payload replays stored result -> replay
+  - Branch: Same key with a different payload -> conflict
+- `08-recovery-applied.svg` {#applied}
+- `08-recovery-applied.svg` {#replay}
+- `08-recovery-applied.svg` {#conflict}
 
-### Sequence: Ingest and generate documents {#requirements-documents}
+### Storyboard: Ingest and generate documents {#requirements-documents}
 
-- `01-overview.svg`
-- `09-documents.svg`
+- `09-documents.svg` {#choose-operation}
+  - Branch: Confirm direct ingest -> ingest
+  - Branch: Generate workspace documents -> generate
+- `09-documents.svg` {#ingest}
+  - Next: result
+- `09-documents.svg` {#generate}
+  - Next: result
+- `09-documents.svg` {#result}
+  - Branch: Review content or download metadata -> complete
+  - Branch: Review errors and retain retry context -> error
+- `09-documents.svg` {#complete}
+- `09-documents.svg` {#error}
+  - Loop: Return to document operations -> choose-operation
+  - Next: finish-with-errors
+- `09-documents.svg` {#finish-with-errors}
 
-### Sequence: Review system states and proposed audit {#requirements-governance}
+### Storyboard: Manage use cases and diagrams {#requirements-use-cases}
 
-- `00-subsystem-map.svg`
-- `10-audit-history.svg`
-- `11-system-states.svg`
+- `12-use-case-catalog.svg` {#catalog}
+  - Next: aggregate
+- `13-use-case-editor.svg` {#aggregate}
+  - Next: graph-edit
+- `14-use-case-diagram.svg` {#graph-edit}
+  - Branch: Saved QBrain graph -> render
+  - Branch: Validation or unsaved changes -> graph-recovery
+- `14-use-case-diagram.svg` {#render}
+  - Next: coverage
+- `04-traceability-matrix.svg` {#coverage}
+- `14-use-case-diagram.svg` {#graph-recovery}
+  - Loop: Return to the editable graph -> graph-edit
+  - Next: leave-graph
+- `13-use-case-editor.svg` {#leave-graph}
 
+### Storyboard: Review system states and audit availability {#requirements-governance}
 
-> Storyboard sequences are optional and are not inferred. Add a heading like "### Sequence: Name" and list ordered frame paths beneath it. Re-running --generate-manifest keeps those sections.
-
+- `01-overview.svg` {#overview}
+  - Next: audit-unavailable
+- `10-audit-history.svg` {#audit-unavailable}
+  - Next: operational-states
+- `11-system-states.svg` {#operational-states}
+  - Branch: Retry or refresh safely -> retry
+  - Branch: Review access or navigate away -> permission
+- `11-system-states.svg` {#retry}
+  - Loop: Refresh workspace health -> overview
+  - Next: leave-retry
+- `11-system-states.svg` {#permission}
+- `01-overview.svg` {#leave-retry}

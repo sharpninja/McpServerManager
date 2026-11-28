@@ -1,0 +1,164 @@
+@startuml
+
+set separator none
+hide stereotype
+
+<style>
+  root {
+    BackgroundColor: #ffffff;
+    FontColor: #444444;
+  }
+  // Element,Component
+  .Element-RWxlbWVudCxDb21wb25lbnQ= {
+    BackgroundColor: #85bbf0;
+    LineColor: #5d82a8;
+    LineStyle: 0;
+    LineThickness: 2;
+    FontColor: #111111;
+    FontSize: 24;
+    HorizontalAlignment: center;
+    Shadowing: 0;
+    MaximumWidth: 200;
+  }
+  // Element,Component,CQRS
+  .Element-RWxlbWVudCxDb21wb25lbnQsQ1FSUw== {
+    BackgroundColor: #85bbf0;
+    LineColor: #5d82a8;
+    LineStyle: 0;
+    LineThickness: 2;
+    FontColor: #111111;
+    FontSize: 24;
+    HorizontalAlignment: center;
+    Shadowing: 0;
+    MaximumWidth: 200;
+  }
+  // Element,Component,CurrentLimited
+  .Element-RWxlbWVudCxDb21wb25lbnQsQ3VycmVudExpbWl0ZWQ= {
+    BackgroundColor: #ffe8cc;
+    LineColor: #b2a28e;
+    LineStyle: 0;
+    LineThickness: 2;
+    FontColor: #7c2d12;
+    FontSize: 24;
+    HorizontalAlignment: center;
+    Shadowing: 0;
+    MaximumWidth: 200;
+  }
+  // Element,Component,Interface
+  .Element-RWxlbWVudCxDb21wb25lbnQsSW50ZXJmYWNl {
+    BackgroundColor: #85bbf0;
+    LineColor: #5d82a8;
+    LineStyle: 0;
+    LineThickness: 2;
+    FontColor: #111111;
+    FontSize: 24;
+    HorizontalAlignment: center;
+    Shadowing: 0;
+    MaximumWidth: 200;
+  }
+  // Element,Component,ViewModel
+  .Element-RWxlbWVudCxDb21wb25lbnQsVmlld01vZGVs {
+    BackgroundColor: #85bbf0;
+    LineColor: #5d82a8;
+    LineStyle: 0;
+    LineThickness: 2;
+    FontColor: #111111;
+    FontSize: 24;
+    HorizontalAlignment: center;
+    Shadowing: 0;
+    MaximumWidth: 200;
+  }
+  // Element,Container,Executable
+  .Element-RWxlbWVudCxDb250YWluZXIsRXhlY3V0YWJsZQ== {
+    BackgroundColor: #438dd5;
+    LineColor: #2e6295;
+    LineStyle: 0;
+    LineThickness: 2;
+    RoundCorner: 20;
+    FontColor: #ffffff;
+    FontSize: 24;
+    HorizontalAlignment: center;
+    Shadowing: 0;
+    MaximumWidth: 200;
+  }
+  // Element,Container,SharedLibrary
+  .Element-RWxlbWVudCxDb250YWluZXIsU2hhcmVkTGlicmFyeQ== {
+    BackgroundColor: #438dd5;
+    LineColor: #2e6295;
+    LineStyle: 0;
+    LineThickness: 2;
+    FontColor: #ffffff;
+    FontSize: 24;
+    HorizontalAlignment: center;
+    Shadowing: 0;
+    MaximumWidth: 200;
+  }
+  // Relationship
+  .Relationship-UmVsYXRpb25zaGlw {
+    LineThickness: 2;
+    LineStyle: 10-10;
+    LineColor: #4b5563;
+    FontColor: #4b5563;
+    FontSize: 24;
+    MaximumWidth: 200;
+  }
+  // Relationship,Proposed
+  .Relationship-UmVsYXRpb25zaGlwLFByb3Bvc2Vk {
+    LineThickness: 2;
+    LineStyle: 10-10;
+    LineColor: #b7791f;
+    FontColor: #b7791f;
+    FontSize: 24;
+    MaximumWidth: 200;
+  }
+  // McpServerManager Management Clients
+  .Boundary-TWNwU2VydmVyTWFuYWdlciBNYW5hZ2VtZW50IENsaWVudHM= {
+    BackgroundColor: #ffffff;
+    LineColor: #0b4884;
+    LineStyle: 0;
+    LineThickness: 2;
+    FontColor: #ffffff;
+    FontSize: 24;
+    HorizontalAlignment: center;
+    Shadowing: 0;
+  }
+  // Shared UI Application Core
+  .Boundary-U2hhcmVkIFVJIEFwcGxpY2F0aW9uIENvcmU= {
+    BackgroundColor: #ffffff;
+    LineColor: #2e6295;
+    LineStyle: 0;
+    LineThickness: 2;
+    FontColor: #ffffff;
+    FontSize: 24;
+    HorizontalAlignment: center;
+    Shadowing: 0;
+  }
+  // transparent element for relationships in legend
+  .Element-Transparent {
+    BackgroundColor: transparent;
+    LineColor: transparent;
+    FontColor: transparent;
+  }
+</style>
+
+rectangle "==Component" <<Element-RWxlbWVudCxDb21wb25lbnQ=>>
+
+component "==Component, CQRS" <<Element-RWxlbWVudCxDb21wb25lbnQsQ1FSUw==>>
+
+rectangle "==Component, CurrentLimited" <<Element-RWxlbWVudCxDb21wb25lbnQsQ3VycmVudExpbWl0ZWQ=>>
+
+hexagon "==Component, Interface" <<Element-RWxlbWVudCxDb21wb25lbnQsSW50ZXJmYWNl>>
+
+component "==Component, ViewModel" <<Element-RWxlbWVudCxDb21wb25lbnQsVmlld01vZGVs>>
+
+rectangle "==Container, Executable" <<Element-RWxlbWVudCxDb250YWluZXIsRXhlY3V0YWJsZQ==>>
+
+hexagon "==Container, SharedLibrary" <<Element-RWxlbWVudCxDb250YWluZXIsU2hhcmVkTGlicmFyeQ==>>
+
+rectangle "." <<.Element-Transparent>> as 1
+1 --> 1 <<Relationship-UmVsYXRpb25zaGlw>> : "Relationship"
+
+rectangle "." <<.Element-Transparent>> as 2
+2 --> 2 <<Relationship-UmVsYXRpb25zaGlwLFByb3Bvc2Vk>> : "Proposed"
+
+@enduml

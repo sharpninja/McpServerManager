@@ -1,0 +1,4789 @@
+# yaml-language-server: $schema=./BDPv4-QBrain-Implementation-Plan.schema.json
+# Keep the schema JSON next to this YAML file, or update the relative path when moving it.
+
+# AGENT PROMPT: POPULATE THIS BDPv4 + QBRAIN IMPLEMENTATION PLAN
+#
+# Act as the planning agent for the user's exact request in the intended QBrain
+# workspace. Produce a populated implementation plan, not production code or a
+# release. Copy this template to its planFile path; keep this header and the
+# schema. Replace example values and placeholder rows. Never treat the
+# illustrative example as project scope or evidence.
+#
+# 1. Establish authority. Use the supported QBrain workspace bootstrap. Read
+#    the exact user request and decisions, applicable BDPv4 and workspace
+#    policy, current requirements, approved architecture, and relevant source
+#    and test baselines. Resolve references at immutable revisions or record a
+#    verifiable snapshot. Search results and chat summaries are leads only.
+#    If trust or a required source is missing, record the blocker; do not
+#    guess or claim a durable QBrain update.
+# 2. Define the outcome. Record the problem, users, measurable result, scope,
+#    exclusions, changed behavior, constraints, and accountable roles. Set the
+#    ship boundary and explicitly assess UI impact. Put unresolved decisions
+#    in openDecisions with owner and impact; never invent IDs, evidence,
+#    approvals, or design decisions to get past a gate.
+# 3. Link the design. Reference the versioned Structurizr DSL, required C4
+#    views, validation command and evidence. For new or changed UI, reference
+#    the use cases, SVG wireframes, and AssetReview storyboard manifest, and
+#    trace each affected flow and branch to its frames, SVGs, FR/AC, and
+#    slice. For no UI impact, record why. Propose missing artifacts in their
+#    owning sources only within the authorized planning scope.
+# 4. Sequence the work. Give every phase a canonical phaseId. In v0.8 use
+#    exactly one sliceRef with kind todo (exact TODO ID) or task-group
+#    (canonical group UUID). A native group must resolve in the current
+#    workspace under metadata.umbrellaTodoId. Do not create a mirror TODO.
+#    Choose one inline defaultSlice or a nonempty sliceRefs list resolving to
+#    delivery.slices, never both in one phase. Omit delivery.slices when all
+#    phases use the inline form. Use the same typed identity for artifact edges
+#    and slice-scoped completion and receipts. An inline slice has the same gates.
+#    Read v0.7 TODO-only plans in place; treat legacy IDs as TODO slice references
+#    without rewriting the plan or receipt IDs. Do not mix version-specific fields.
+#    Keep membership, dependencies, assignment and live task state in QBrain.
+#    Register each artifact once
+#    under its canonical artifactId, then link its versions to the slices that
+#    consume or produce them. Record gate timing and prior versions. Link FR/TR/TEST/UC
+#    and qualified AC IDs to checks and architecture; do not duplicate their
+#    text. If authorized to write QBrain records, bind turns to planFile and
+#    the actual TODO (use the umbrella TODO for native groups) and relevant
+#    native Task/turn, and verify durable persistence. Otherwise report missing
+#    records as pending rather than minting IDs.
+# 5. Set the gates and evidence. Specify checks, scopes, commands, owners,
+#    and evidence locations. Keep pre-code mock-first TDD and full unit
+#    regression separate from integration, human validation, and deployment.
+#    Before production, require a zero-failure, zero-skip contract suite against
+#    a test-owned fake plus a wrong-fake negative control rejected by the same
+#    assertions. Retain both receipts; reuse the same cases against the real
+#    implementation. For native Task Groups:
+#    - At slice-entry verify only inputs needed for design and mocks. Design
+#      and mock-test members in parallel while Planning when those inputs are
+#      available, even with unfinished execution predecessors. Every v0.8
+#      implementation slice lists execution-entry and implementation-exit in
+#      its own gateIds, inline or explicit. Verification-only slices do not
+#      declare implementation gates. At execution-entry
+#      verify implementation inputs and execution prerequisites; for native
+#      Tasks do this at Ready -> Started, with every member's current design
+#      and applicable mock evidence. Verification-only Tasks need reviewed
+#      pass criteria and inputs, not a mock suite.
+#    - A TODO-backed consumer of a native group's output cannot implement until
+#      execution-entry verifies both the exact artifact version and that group
+#      is Completed with current final HV AGREE. Derive the producer from the
+#      artifact edge; do not put its UUID in the legacy TODO dependency list.
+#      A pending-group early handoff requires a scoped, expiring human approval
+#      and current evidence; it cannot override failed HV, native prerequisites,
+#      or phase exit. At phase-exit verify every native group is Completed with
+#      its current final HV, in addition to the separate phase review.
+#    - Let members pass their own gates and reach Success before the last HV
+#      Task. It must depend on every other member and independently inspect
+#      their exact evidence, requiring AGREE at 98/98 or the higher configured
+#      floor. Require different agent/model families per the workflow
+#      contract. Keep separate slice and phase reviews at their own scope.
+#    - Dispatch only independent groups with satisfied prerequisites. Keep
+#      at most one Started Task per group and one active assignment. Assign
+#      one integration owner per shared project file, package pin or generated
+#      build file. Separate worktrees, outputs and disposable fixtures, check
+#      combined disk needs, and permit one Nuke invocation per worktree.
+#    - Log collisions/reruns in the group. Lead Task updates with the latest
+#      verified checkpoint, revision, host, receipt and next unmet AC. Use
+#      those records to decide whether to continue parallel dispatch.
+#    Every applicable stage exit requires its own current independent HV:
+#    AGREE, accuracy >= 98 and completeness >= 98, with no FAIL, UNKNOWN or
+#    missing required claims. Keep approval and HV distinct. Do not record a
+#    pass for future work, stale evidence, or an unrun review.
+#    Link authoritative completion records and receipts. Populate live
+#    tracking only in a generated snapshot, not in the plan revision.
+# 6. Verify and hand off. Parse the YAML, check references and dependency
+#    cycles, reconcile coverage and gate applicability, and save the draft.
+#    Verify artifact availability before use. When an artifact changes, derive
+#    the affected slices and receipts from the map; do not maintain a second list.
+#    Run the applicable planning checks and independent reviews when
+#    authorized and available. Report the plan path and revision, verified
+#    evidence, and blockers. Request human approval of the exact revision
+#    after plan readiness passes. Do not implement under an unapproved plan.
+#
+# END AGENT PROMPT
+#
+# Copy this file to docs/plans/PLAN-<AREA>-<NNN>.yaml and replace the placeholders.
+# Drafts may contain nulls and empty lists. Resolve applicable fields before approval.
+# This is a proposed BDPv4 plan format, not a native QBrain import or API payload.
+# Migration draft. All 13 TODO-backed sliceRefs and their artifact edges are bound. The ledger records readbacks and readiness gaps.
+---
+schemaVersion: "0.8"
+kind: BdpImplementationPlan
+metadata:
+  planId: PLAN-WEBREQS-001
+  title: Web Requirements Management
+  revision: migration-draft-20261127
+  workspaceId: F:/GitHub/McpServerManager
+  planFile: docs/plans/PLAN-WEBREQS-001.migration-draft.yaml
+  umbrellaTodoId: PLAN-WEBREQS-001
+intent:
+  problem: Operators need consistent workspace-scoped Requirements Management across Web and Windows Hybrid with QBrain as the durable authority.
+  intendedUsers:
+  - Workspace operators and requirement authors
+  measurableOutcome: Deliver the scoped workflow in 13 ordered phases with executable acceptance traceability, cross-host validation, approved UI evidence, and a reproducible local package handoff.
+  viability: McpServer Web provides a complete workspace-scoped Requirements Management subsystem that uses QBrain as the source of truth, QuadBrain chat completions for blank-ID candidate creation, UI.Core CQRS and reusable ViewModels for shared behavior, Web adapters for transport and authentication, and the same Razor component surface in Web and Windows Hybrid.
+  value: Operators can author, inspect, trace, layer, recover, ingest, generate, and audit requirements and use cases from one coherent interface without browser-owned authority, duplicated host logic, hidden workspace changes, or unsafe recovery behavior. The implementation remains maintainable across Windows and Linux and is demonstrably traceable from FR and AC through TR, TEST, implementation, and independent validation evidence.
+  inScope:
+  - Requirements shell, overview, navigation, and workspace invalidation.
+  - FR, TR, and TEST catalog, detail, create, update, atomic batch, and hard delete.
+  - Raw-text and rendered-Markdown tabs in requirement editing.
+  - QuadBrain-assisted blank-ID candidate generation followed by local grammar validation, QBrain collision checking, operator confirmation, and normal QBrain creation.
+  - Structured acceptance criteria, TODO-copy review, completion projection, and evidence.
+  - FR-to-TR and FR-to-TEST mappings, use-case Realizes coverage, diagram coverage, and supported gap repair.
+  - Requirement layers, workspace current-layer selection, scope fields, and effective-set inspection.
+  - Exceptional recovery planning, exact-payload hashing, atomic apply, replay, conflict, and run lookup.
+  - Requirements document ingest and generation using the formats and result forms QBrain actually exposes.
+  - Use-case aggregate CRUD, actors, ordered flows and steps, special requirements, extension points, lifecycle, product membership, Realizes links, and coverage.
+  - Persisted schema-v1 use-case graph editing plus Mermaid, PlantUML, and sequence generation.
+  - Authoritative audit unavailable behavior now and durable QBrain audit integration only when the required query contract exists.
+  - Authorization, accessibility, recoverable system states, aiUnit visual validation, Windows Hybrid smoke, Linux Web smoke, local NUKE packaging validation, C4 and traceability reconciliation.
+  outOfScope:
+  - A new QBrain requirement-ID endpoint. Blank-ID generation uses the existing QuadBrain chat-completions surface.
+  - Browser-derived or Web-local audit history as an authoritative substitute.
+  - Expanding recovery beyond the fields QBrain recovery accepts.
+  - Replacing QBrain persistence with a Web cache.
+  - Director implementation, migration, parity, and review under D12. The repository architecture gate retains its existing separation check.
+  - Unrelated Desktop, Android, TODO, session-log, or MCP server feature work.
+  - CI/CD. All quality, packaging, and deployment gates in this plan are local NUKE or explicit operator-run actions.
+  - Any modification to the repository's existing `build/Build.csproj`, `build/Build.cs`, partial build files, root `build.ps1`, or root `build.sh`. Requirements quality gates belong to a secondary NUKE project.
+  - NuGet publishing, production deployment, or remote installation without a separate release authorization at execution time.
+  changedExistingBehavior:
+  - Add workspace-scoped Requirements Management to the shared Web and Hybrid surface with QBrain-backed operations and existing compatibility registrations.
+  - Retain typed outcomes and safe drafts through workspace, transport, authorization, conflict and partial-result transitions as the owning criteria specify.
+  compatibilityConstraints:
+  - Keep UI.Core contracts additive through Phase 10 and one bridge without duplicated rules. Retain QBrain as the sole data store without destructive backfill. Remove obsolete code only after two green validation cycles and cross-host proof. Roll back through versioned packages or registrations.
+  - Keep standard repository unit inventory and the existing separation check under D12. Use the separate Requirements NUKE project for quality targets. Preserve the existing repository packaging authority.
+  externalDependencies:
+  - 'D03: No authoritative QBrain audit query contract is established. Preserve explicit authoritative-unavailable behavior until paging, retention, authorization, correlation and redaction are supplied.'
+  - Use the existing configured QBrain and QuadBrain surfaces and the required versioned deployment/configuration inputs.
+  uiImpact: changes-ui
+  uiImpactRationaleRef: docs/architecture/mcp-web/IMPLEMENTATION-PLAN-BDPV4.md:24-38
+  shipBoundary: validation
+roles:
+  accountableHuman: Payton Byrd
+  implementationOwner:
+  validationOwner:
+  independentReviewer: Per D09 and live Global MEMORY-HV-100. Native final group HV also requires workflow independence from each member-attempt author.
+  releaseOwner: Operator
+authority:
+  bdp:
+    version: "4"
+    sourceUri: https://github.com/sharpninja/McpServer/blob/develop/docs/Development-Process-draft-v4.md
+    expectedBlobSha: 655cd6fee0f8c341ba54e7a5c09d72b76eeb9b46
+  workspacePolicyRefs:
+  - AGENTS.md
+  - AGENTS-README-FIRST.yaml
+  - MCP Global MEMORY-HV-100
+  - MCP Global MEMORY-BESTPRACTICE-100
+  - MCP Workspace MEMORY-PROCEDURE-103
+  tailoringDecisionRefs:
+  - docs/architecture/mcp-web/IMPLEMENTATION-PLAN-BDPV4.md:138-155#D01
+  - docs/architecture/mcp-web/IMPLEMENTATION-PLAN-BDPV4.md:138-155#D02
+  - docs/architecture/mcp-web/IMPLEMENTATION-PLAN-BDPV4.md:138-155#D03
+  - docs/architecture/mcp-web/IMPLEMENTATION-PLAN-BDPV4.md:138-155#D04
+  - docs/architecture/mcp-web/IMPLEMENTATION-PLAN-BDPV4.md:138-155#D05
+  - docs/architecture/mcp-web/IMPLEMENTATION-PLAN-BDPV4.md:138-155#D06
+  - docs/architecture/mcp-web/IMPLEMENTATION-PLAN-BDPV4.md:138-155#D07
+  - docs/architecture/mcp-web/IMPLEMENTATION-PLAN-BDPV4.md:138-155#D08
+  - docs/architecture/mcp-web/IMPLEMENTATION-PLAN-BDPV4.md:138-155#D09
+  - docs/architecture/mcp-web/IMPLEMENTATION-PLAN-BDPV4.md:138-155#D10
+  - docs/architecture/mcp-web/IMPLEMENTATION-PLAN-BDPV4.md:138-155#D11
+  - docs/architecture/mcp-web/IMPLEMENTATION-PLAN-BDPV4.md:138-155#D12
+  - MCP req-20261126T194945Z-copilot-permanent
+  - MCP req-20261127T022511Z-director-out-of-scope
+  - MCP req-20261126T203531Z-cqrs-acceptance
+  requirementBaseline:
+    catalogRef: QBrain effective workspace criteria and mappings, request req-20261127T151843Z-64ba
+    revision: QBrain effective read req-20261127T151843Z-64ba
+    snapshotRef: docs/requirements/requirements-wiki-documents.zip
+    snapshotDigest: sha256:3ec3c5281497d7b06ac669b33cb56a956af8c7370f536f34beebde533d795d8e
+    scope:
+      functionalRequirementIds:
+      - FR-WEB-004
+      - FR-WEB-005
+      - FR-WEB-006
+      - FR-WEB-007
+      - FR-WEB-008
+      - FR-WEB-009
+      - FR-WEB-010
+      - FR-WEB-011
+      - FR-WEB-012
+      - FR-WEB-013
+      - FR-WEB-014
+      - FR-WEB-015
+      technicalRequirementIds:
+      - TR-WEB-ARCH-004
+      - TR-WEB-AUDIT-014
+      - TR-WEB-CATALOG-005
+      - TR-WEB-CRITERIA-007
+      - TR-WEB-DIAGRAM-013
+      - TR-WEB-DOCS-011
+      - TR-WEB-ID-006
+      - TR-WEB-LAYER-009
+      - TR-WEB-OPS-015
+      - TR-WEB-QUALITY-016
+      - TR-WEB-RECOVERY-010
+      - TR-WEB-SHELL-004
+      - TR-WEB-TRACE-008
+      - TR-WEB-USECASE-012
+      testRequirementIds:
+      - TEST-WEB-004
+      - TEST-WEB-005
+      - TEST-WEB-006
+      - TEST-WEB-007
+      - TEST-WEB-008
+      - TEST-WEB-009
+      - TEST-WEB-010
+      - TEST-WEB-011
+      - TEST-WEB-012
+      - TEST-WEB-013
+      - TEST-WEB-014
+      - TEST-WEB-015
+      useCaseIds:
+      - "10230"
+      - "10231"
+      - "10232"
+      - "10233"
+      - "10234"
+      - "10235"
+      - "10236"
+  architectureBaseline:
+    revision: 15537b2a2f61213f23020aa9ad84ddc97fdfaa52
+    documentRefs:
+    - docs/architecture/mcp-web/README.md
+    - docs/architecture/mcp-web/structurizr/workspace.dsl
+    adrRefs: []
+    publicContractRefs:
+    - docs/architecture/mcp-web/IMPLEMENTATION-PLAN-BDPV4.md:52-70
+    - docs/architecture/mcp-web/IMPLEMENTATION-PLAN-BDPV4.md:225-291
+    - docs/architecture/mcp-web/IMPLEMENTATION-PLAN-BDPV4.md:705-732
+  uiDesign:
+    revision: sha256:f8b7e3000db3b6054c21f9ab85c20430eb8ee545dfc04dc2f6f99264de4c4fb6
+    useCases:
+      catalogRef: QBrain use cases in F:/GitHub/McpServerManager. Canonical records read at version 1.
+      ids:
+      - "10230"
+      - "10231"
+      - "10232"
+      - "10233"
+      - "10234"
+      - "10235"
+      - "10236"
+    wireframes:
+      format: SVG
+      assetRefs:
+      - docs/wireframes/web-ui/requirements/00-subsystem-map.svg
+      - docs/wireframes/web-ui/requirements/01-overview.svg
+      - docs/wireframes/web-ui/requirements/02-catalog.svg
+      - docs/wireframes/web-ui/requirements/03-requirement-editor.svg
+      - docs/wireframes/web-ui/requirements/04-traceability-matrix.svg
+      - docs/wireframes/web-ui/requirements/05-layers-effective.svg
+      - docs/wireframes/web-ui/requirements/06-layer-editor.svg
+      - docs/wireframes/web-ui/requirements/07-recovery-plan.svg
+      - docs/wireframes/web-ui/requirements/08-recovery-applied.svg
+      - docs/wireframes/web-ui/requirements/09-documents.svg
+      - docs/wireframes/web-ui/requirements/10-audit-history.svg
+      - docs/wireframes/web-ui/requirements/11-system-states.svg
+      - docs/wireframes/web-ui/requirements/12-use-case-catalog.svg
+      - docs/wireframes/web-ui/requirements/13-use-case-editor.svg
+      - docs/wireframes/web-ui/requirements/14-use-case-diagram.svg
+    storyboards:
+      format: AssetReview _manifest.md
+      manifestRef: docs/wireframes/web-ui/requirements/_manifest.md
+      storyboardIds:
+      - requirements-author-map
+      - requirements-coverage
+      - requirements-layer-scope
+      - requirements-recovery
+      - requirements-documents
+      - requirements-use-cases
+      - requirements-governance
+    traceabilityRef: docs/plans/PLAN-WEBREQS-001.migration-ledger.md#ui-design-trace
+  c4Model:
+    tool: Structurizr DSL
+    workspaceDslRef: docs/architecture/mcp-web/structurizr/workspace.dsl
+    modelRevision: sha256:fe2c9d3dc6f3e0c87287d4ffd223e6ec93faa468caff66ae2435d4c33045a01a
+    toolVersion: 2026.10.26
+    viewKeys:
+      systemContext:
+      - SystemContext
+      container:
+      - Containers
+      - QBrainContainers
+      component:
+      - WebRuntimeComponents
+      - UiCoreComponents
+      supplemental:
+      - UC10230AuthorRequirement
+      - UC10231AnalyzeCoverage
+      - UC10232ManageLayers
+      - UC10233ExceptionalRecovery
+      - UC10234Documents
+      - UC10235UseCasesAndDiagrams
+      - UC10236AuditAndHealth
+      - WindowsX64Deployment
+      - LinuxX64Deployment
+    renderedViewRefs:
+    - docs/receipts/migration/PLAN-WEBREQS-001/structurizr-export/structurizr-SystemContext.svg
+    - docs/receipts/migration/PLAN-WEBREQS-001/structurizr-export/structurizr-Containers.svg
+    - docs/receipts/migration/PLAN-WEBREQS-001/structurizr-export/structurizr-QBrainContainers.svg
+    - docs/receipts/migration/PLAN-WEBREQS-001/structurizr-export/structurizr-WebRuntimeComponents.svg
+    - docs/receipts/migration/PLAN-WEBREQS-001/structurizr-export/structurizr-UiCoreComponents.svg
+    - docs/receipts/migration/PLAN-WEBREQS-001/structurizr-export/structurizr-UC10230AuthorRequirement.svg
+    - docs/receipts/migration/PLAN-WEBREQS-001/structurizr-export/structurizr-UC10231AnalyzeCoverage.svg
+    - docs/receipts/migration/PLAN-WEBREQS-001/structurizr-export/structurizr-UC10232ManageLayers.svg
+    - docs/receipts/migration/PLAN-WEBREQS-001/structurizr-export/structurizr-UC10233ExceptionalRecovery.svg
+    - docs/receipts/migration/PLAN-WEBREQS-001/structurizr-export/structurizr-UC10234Documents.svg
+    - docs/receipts/migration/PLAN-WEBREQS-001/structurizr-export/structurizr-UC10235UseCasesAndDiagrams.svg
+    - docs/receipts/migration/PLAN-WEBREQS-001/structurizr-export/structurizr-UC10236AuditAndHealth.svg
+    - docs/receipts/migration/PLAN-WEBREQS-001/structurizr-export/structurizr-WindowsX64Deployment.svg
+    - docs/receipts/migration/PLAN-WEBREQS-001/structurizr-export/structurizr-LinuxX64Deployment.svg
+    coverageMappingRef: docs/architecture/mcp-web/README.md:170-195
+  sourceBaselines:
+  - repository: sharpninja/McpServerManager
+    commitSha: 15537b2a2f61213f23020aa9ad84ddc97fdfaa52
+    buildConfigurationRef: build/Build.csproj (tracked packaging authority)
+    unitTestConfigurationRef: build-requirements/requirements-phases.json (separate local byte-pinned charter and group inventory)
+  approval:
+    required: true
+    recordRef:
+ownership:
+  plan: Sequences delivery and assigns scope and gates. References requirements and architecture.
+  requirements: Own FR, TR, TEST, use cases and acceptance criteria.
+  architecture: Owns design decisions, interfaces, models, contracts and diagrams.
+  uiDesign: Versioned SVG assets and the AssetReview manifest own UI layout and frame transitions. The use-case catalog owns behavior; connect them by ID.
+  qbrainTodos: Own TODO and native Task Group identities, membership, task-to-task dependencies, assignment, priority, remaining work and live status.
+  artifactDependencies: Owns the plan’s artifact-to-slice input and output links; artifact content and QBrain task order remain with their existing owners.
+  qbrainSessionLogs: Own turn identity, decisions, actions, blockers and links to evidence.
+  versionedArtifacts: Own immutable evidence artifacts and source version history.
+  projections: Read-only views. Never edit generated TODO YAML.
+identity:
+  scope: 'Workspace-qualified: use metadata.workspaceId with the canonical ID in cross-workspace references.'
+  artifactId: Required, unique and stable for the logical artifact. Reuse its authoritative ID if one exists; otherwise allocate ART-<AREA>-<NAME>-<NNN> in the owning workspace. Never derive identity from filename or revision.
+  artifactVersionId: Required, unique within this plan, and bound to exactly one canonical artifactId. Pin dependency edges to this version ID.
+  phaseId: Required, unique in the owning workspace and stable across revisions. For a new phase allocate PHASE-<AREA>-<NNN>; keep display name and order separate.
+  sliceId: Use one typed sliceRef for the exact TODO ID or native Task Group UUID. Do not allocate a second slice ID.
+  rules:
+  - Reuse established IDs across plans. Keep IDs when artifacts or phases are renamed, moved, reordered or revised; never recycle retired IDs.
+  - One registry record owns each logical identity. Reject duplicate definitions, placeholder or unresolved IDs at plan readiness; references may repeat.
+delivery:
+  phases:
+  - phaseId: PHASE-WEBREQS-000
+    title: Governance, quality-gate bootstrap, and baseline
+    objective: Make every later slice mechanically enforce Byrd v4 locally before feature code begins.
+    riskRetired: See the source charter objective, gate, rollback and phase risk disposition in the migration ledger.
+    defaultSlice:
+      ownerRef:
+      behaviorBoundary: Phase 0 - Create the secondary Requirements NUKE quality-gate project and launchers, pin Structurizr, close the decision register, and capture baseline without modifying the repository NUKE project
+      requirementRefs:
+        functional: []
+        technical:
+        - TR-WEB-ARCH-004
+        - TR-WEB-QUALITY-016
+        testing:
+        - TEST-WEB-015
+        useCases: []
+      architectureRefs:
+      - docs/architecture/mcp-web/README.md
+      - docs/architecture/mcp-web/IMPLEMENTATION-PLAN-BDPV4.md:158-224
+      c4ElementRefs:
+      - SystemContext
+      - Containers
+      - QBrainContainers
+      - WebRuntimeComponents
+      - UiCoreComponents
+      uiTraceRefs: []
+      acceptanceTrace:
+      - requirementId: TEST-WEB-015
+        criterionId: AC-TEST-WEB-015-01
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: TEST-WEB-015
+        criterionId: AC-TEST-WEB-015-02
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: TEST-WEB-015
+        criterionId: AC-TEST-WEB-015-03
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: TR-WEB-ARCH-004
+        criterionId: AC-TR-WEB-ARCH-004-01
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: TR-WEB-ARCH-004
+        criterionId: AC-TR-WEB-ARCH-004-02
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: TR-WEB-ARCH-004
+        criterionId: AC-TR-WEB-ARCH-004-03
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: TR-WEB-QUALITY-016
+        criterionId: AC-TR-WEB-QUALITY-016-01
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: TR-WEB-QUALITY-016
+        criterionId: AC-TR-WEB-QUALITY-016-02
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: TR-WEB-QUALITY-016
+        criterionId: AC-TR-WEB-QUALITY-016-03
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: TR-WEB-QUALITY-016
+        criterionId: AC-TR-WEB-QUALITY-016-04
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      gateIds:
+      - slice-entry
+      - mocks-validated
+      - execution-entry
+      - implementation-exit
+      sliceRef:
+        kind: todo
+        todoId: SLICE-WEBREQS-000
+    exitGateIds:
+    - phase-00-exit
+  - phaseId: PHASE-WEBREQS-001
+    title: Host-neutral contracts, ports, CQRS, reusable state, and compatibility
+    objective: Establish one testable shared model and orchestration boundary before any page implements behavior.
+    riskRetired: See the source charter objective, gate, rollback and phase risk disposition in the migration ledger.
+    defaultSlice:
+      ownerRef:
+      behaviorBoundary: Phase 1 - Add host-neutral contracts, segregated ports, CQRS foundations, reusable state, and compatibility boundary
+      requirementRefs:
+        functional:
+        - FR-WEB-004
+        - FR-WEB-005
+        - FR-WEB-006
+        - FR-WEB-007
+        - FR-WEB-008
+        - FR-WEB-009
+        - FR-WEB-010
+        - FR-WEB-011
+        - FR-WEB-012
+        - FR-WEB-013
+        - FR-WEB-014
+        - FR-WEB-015
+        technical:
+        - TR-WEB-ARCH-004
+        - TR-WEB-QUALITY-016
+        testing:
+        - TEST-WEB-004
+        - TEST-WEB-005
+        - TEST-WEB-006
+        - TEST-WEB-007
+        - TEST-WEB-008
+        - TEST-WEB-009
+        - TEST-WEB-010
+        - TEST-WEB-011
+        - TEST-WEB-012
+        - TEST-WEB-013
+        - TEST-WEB-014
+        - TEST-WEB-015
+        useCases:
+        - "10230"
+        - "10231"
+        - "10232"
+        - "10233"
+        - "10234"
+        - "10235"
+        - "10236"
+      architectureRefs:
+      - docs/architecture/mcp-web/README.md
+      - docs/architecture/mcp-web/IMPLEMENTATION-PLAN-BDPV4.md:225-291
+      c4ElementRefs:
+      - SystemContext
+      - Containers
+      - QBrainContainers
+      - WebRuntimeComponents
+      - UiCoreComponents
+      uiTraceRefs:
+      - docs/plans/PLAN-WEBREQS-001.migration-ledger.md#ui-design-trace
+      acceptanceTrace:
+      - requirementId: TEST-WEB-004
+        criterionId: AC-TEST-WEB-004-02
+        testRequirementIds:
+        - TEST-WEB-004
+        unitTestRefs:
+        - McpServerManager.UI.Core.Tests.Requirements.RequirementsViewModelDispatchTests.WorkspaceChange_CaseOnly_ClearsDraftCursorAndRejectsOldCompletion
+        separateValidationRefs: []
+      - requirementId: TEST-WEB-015
+        criterionId: AC-TEST-WEB-015-02
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs:
+        - 'build-requirements/requirements-phases.json: CumulativeCoverage'
+      - requirementId: TR-WEB-ARCH-004
+        criterionId: AC-TR-WEB-ARCH-004-01
+        testRequirementIds:
+        - TEST-WEB-004
+        - TEST-WEB-005
+        - TEST-WEB-006
+        - TEST-WEB-007
+        - TEST-WEB-008
+        - TEST-WEB-009
+        - TEST-WEB-010
+        - TEST-WEB-011
+        - TEST-WEB-012
+        - TEST-WEB-013
+        - TEST-WEB-014
+        - TEST-WEB-015
+        unitTestRefs:
+        - McpServerManager.UI.Core.Tests.Requirements.RequirementsMessageShapeTests.CapabilityMessages_AreTypedAndContainWorkspaceScope
+        separateValidationRefs: []
+      - requirementId: TR-WEB-ARCH-004
+        criterionId: AC-TR-WEB-ARCH-004-02
+        testRequirementIds:
+        - TEST-WEB-004
+        - TEST-WEB-005
+        - TEST-WEB-006
+        - TEST-WEB-007
+        - TEST-WEB-008
+        - TEST-WEB-009
+        - TEST-WEB-010
+        - TEST-WEB-011
+        - TEST-WEB-012
+        - TEST-WEB-013
+        - TEST-WEB-014
+        - TEST-WEB-015
+        unitTestRefs:
+        - McpServerManager.UI.Core.Tests.Requirements.RequirementsViewModelDispatchTests.WorkspaceChange_CaseOnly_ClearsDraftCursorAndRejectsOldCompletion
+        separateValidationRefs: []
+      - requirementId: TR-WEB-ARCH-004
+        criterionId: AC-TR-WEB-ARCH-004-03
+        testRequirementIds:
+        - TEST-WEB-004
+        - TEST-WEB-005
+        - TEST-WEB-006
+        - TEST-WEB-007
+        - TEST-WEB-008
+        - TEST-WEB-009
+        - TEST-WEB-010
+        - TEST-WEB-011
+        - TEST-WEB-012
+        - TEST-WEB-013
+        - TEST-WEB-014
+        - TEST-WEB-015
+        unitTestRefs:
+        - McpServerManager.UI.Core.Tests.Architecture.RequirementsBoundaryTests.RequirementsGraph_UnboundCapabilitiesNeverReportSuccess
+        - McpServerManager.Web.Tests.RequirementsFoundationHostTests.SharedHostGraph_EnforcesWorkspaceAndRole
+        - McpServerManager.Web.Tests.RequirementsFoundationHostTests.SharedHostGraph_TwoScopesKeepIndependentSelectionAndAuthorization
+        separateValidationRefs: []
+      - requirementId: TR-WEB-QUALITY-016
+        criterionId: AC-TR-WEB-QUALITY-016-02
+        testRequirementIds:
+        - TEST-WEB-004
+        - TEST-WEB-005
+        - TEST-WEB-006
+        - TEST-WEB-007
+        - TEST-WEB-008
+        - TEST-WEB-009
+        - TEST-WEB-010
+        - TEST-WEB-011
+        - TEST-WEB-012
+        - TEST-WEB-013
+        - TEST-WEB-014
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs:
+        - 'build-requirements/requirements-phases.json: BdpChronology'
+      - requirementId: TR-WEB-QUALITY-016
+        criterionId: AC-TR-WEB-QUALITY-016-03
+        testRequirementIds:
+        - TEST-WEB-004
+        - TEST-WEB-005
+        - TEST-WEB-006
+        - TEST-WEB-007
+        - TEST-WEB-008
+        - TEST-WEB-009
+        - TEST-WEB-010
+        - TEST-WEB-011
+        - TEST-WEB-012
+        - TEST-WEB-013
+        - TEST-WEB-014
+        - TEST-WEB-015
+        unitTestRefs:
+        - McpServerManager.Web.Tests.BuildGates.RequirementsBuildGateTests.FullTestGate_RequiresExactPermanentCopilotSkips
+        separateValidationRefs: []
+      - requirementId: FR-WEB-004
+        criterionId: AC-WEB-004-02
+        testRequirementIds:
+        - TEST-WEB-004
+        - TEST-WEB-015
+        unitTestRefs:
+        - McpServerManager.UI.Core.Tests.Requirements.RequirementsHandlerSuccessTests.Traceability_RoutesEachOperationWithExpectedScopeAndRefresh
+        separateValidationRefs: []
+      - requirementId: FR-WEB-004
+        criterionId: AC-WEB-004-04
+        testRequirementIds:
+        - TEST-WEB-004
+        - TEST-WEB-015
+        unitTestRefs:
+        - McpServerManager.UI.Core.Tests.Requirements.RequirementsViewModelDispatchTests.CatalogState_PreservesOnlyMatchingScopeOnCancelledRetry
+        - McpServerManager.UI.Core.Tests.Requirements.RequirementsViewModelDispatchTests.WorkspaceChange_CaseOnly_ClearsDraftCursorAndRejectsOldCompletion
+        separateValidationRefs: []
+      - requirementId: FR-WEB-005
+        criterionId: AC-WEB-005-01
+        testRequirementIds:
+        - TEST-WEB-005
+        - TEST-WEB-015
+        unitTestRefs:
+        - McpServerManager.UI.Core.Tests.Requirements.RequirementsHandlerSuccessTests.Catalog_RoutesEachOperationWithExpectedScopeAndRefresh
+        separateValidationRefs: []
+      - requirementId: FR-WEB-005
+        criterionId: AC-WEB-005-02
+        testRequirementIds:
+        - TEST-WEB-005
+        - TEST-WEB-015
+        unitTestRefs:
+        - McpServerManager.UI.Core.Tests.Requirements.RequirementContractRoundTripTests.Detail_RoundTripsNativeFields
+        separateValidationRefs: []
+      - requirementId: FR-WEB-005
+        criterionId: AC-WEB-005-03
+        testRequirementIds:
+        - TEST-WEB-005
+        - TEST-WEB-015
+        unitTestRefs:
+        - McpServerManager.UI.Core.Tests.Requirements.RequirementsHandlerSuccessTests.Catalog_RoutesEachOperationWithExpectedScopeAndRefresh
+        separateValidationRefs: []
+      - requirementId: FR-WEB-006
+        criterionId: AC-WEB-006-02
+        testRequirementIds:
+        - TEST-WEB-006
+        - TEST-WEB-015
+        unitTestRefs:
+        - McpServerManager.UI.Core.Tests.Requirements.RequirementsHandlerSuccessTests.IdentifierCandidate_ValidatesBeforeCheckingCollision
+        separateValidationRefs: []
+      - requirementId: FR-WEB-006
+        criterionId: AC-WEB-006-03
+        testRequirementIds:
+        - TEST-WEB-006
+        - TEST-WEB-015
+        unitTestRefs:
+        - McpServerManager.UI.Core.Tests.Requirements.RequirementsHandlerSuccessTests.IdentifierCandidate_UsesCanonicalKindGrammar
+        separateValidationRefs: []
+      - requirementId: FR-WEB-006
+        criterionId: AC-WEB-006-05
+        testRequirementIds:
+        - TEST-WEB-006
+        - TEST-WEB-015
+        unitTestRefs:
+        - McpServerManager.UI.Core.Tests.Requirements.RequirementsHandlerSuccessTests.IdentifierCandidate_CancelledAfterGenerationDoesNotLookupOrReturnCandidate
+        separateValidationRefs: []
+      - requirementId: FR-WEB-007
+        criterionId: AC-WEB-007-01
+        testRequirementIds:
+        - TEST-WEB-007
+        - TEST-WEB-015
+        unitTestRefs:
+        - McpServerManager.UI.Core.Tests.Requirements.RequirementContractRoundTripTests.Detail_RoundTripsNativeFields
+        separateValidationRefs: []
+      - requirementId: FR-WEB-007
+        criterionId: AC-WEB-007-03
+        testRequirementIds:
+        - TEST-WEB-007
+        - TEST-WEB-015
+        unitTestRefs:
+        - McpServerManager.UI.Core.Tests.Requirements.RequirementsHandlerSuccessTests.Catalog_RoutesEachOperationWithExpectedScopeAndRefresh
+        separateValidationRefs: []
+      - requirementId: FR-WEB-007
+        criterionId: AC-WEB-007-04
+        testRequirementIds:
+        - TEST-WEB-007
+        - TEST-WEB-015
+        unitTestRefs:
+        - McpServerManager.UI.Core.Tests.Requirements.RequirementContractRoundTripTests.Detail_RoundTripsNativeFields
+        separateValidationRefs: []
+      - requirementId: FR-WEB-008
+        criterionId: AC-WEB-008-01
+        testRequirementIds:
+        - TEST-WEB-008
+        - TEST-WEB-015
+        unitTestRefs:
+        - McpServerManager.UI.Core.Tests.Requirements.RequirementsHandlerSuccessTests.Traceability_RoutesEachOperationWithExpectedScopeAndRefresh
+        separateValidationRefs: []
+      - requirementId: FR-WEB-008
+        criterionId: AC-WEB-008-02
+        testRequirementIds:
+        - TEST-WEB-008
+        - TEST-WEB-015
+        unitTestRefs:
+        - McpServerManager.UI.Core.Tests.Requirements.RequirementsViewModelDispatchTests.WorkspaceReselection_IgnoresOldCompletionAndRetainsSafeFilter
+        separateValidationRefs: []
+      - requirementId: FR-WEB-008
+        criterionId: AC-WEB-008-03
+        testRequirementIds:
+        - TEST-WEB-008
+        - TEST-WEB-015
+        unitTestRefs:
+        - McpServerManager.UI.Core.Tests.Requirements.RequirementsHandlerSuccessTests.Traceability_MappingAndRealizesPreserveFailure
+        - McpServerManager.UI.Core.Tests.Requirements.RequirementsHandlerSuccessTests.Traceability_RoutesEachOperationWithExpectedScopeAndRefresh
+        - McpServerManager.UI.Core.Tests.Requirements.RequirementsHandlerSuccessTests.UseCase_RoutesEachOperationWithExpectedScopeAndRefresh
+        separateValidationRefs: []
+      - requirementId: FR-WEB-009
+        criterionId: AC-WEB-009-01
+        testRequirementIds:
+        - TEST-WEB-009
+        - TEST-WEB-015
+        unitTestRefs:
+        - McpServerManager.UI.Core.Tests.Requirements.RequirementsHandlerSuccessTests.Layer_RoutesEachOperationWithExpectedScopeAndRefresh
+        separateValidationRefs: []
+      - requirementId: FR-WEB-009
+        criterionId: AC-WEB-009-02
+        testRequirementIds:
+        - TEST-WEB-009
+        - TEST-WEB-015
+        unitTestRefs:
+        - McpServerManager.UI.Core.Tests.Requirements.RequirementsHandlerSuccessTests.Layer_RoutesEachOperationWithExpectedScopeAndRefresh
+        separateValidationRefs: []
+      - requirementId: FR-WEB-009
+        criterionId: AC-WEB-009-04
+        testRequirementIds:
+        - TEST-WEB-009
+        - TEST-WEB-015
+        unitTestRefs:
+        - McpServerManager.UI.Core.Tests.Requirements.RequirementsHandlerSuccessTests.Layer_RoutesEachOperationWithExpectedScopeAndRefresh
+        separateValidationRefs: []
+      - requirementId: FR-WEB-010
+        criterionId: AC-WEB-010-02
+        testRequirementIds:
+        - TEST-WEB-010
+        - TEST-WEB-015
+        unitTestRefs:
+        - McpServerManager.UI.Core.Tests.Requirements.RequirementsHandlerSuccessTests.Recovery_RoutesEachOperationWithExpectedScopeAndRefresh
+        separateValidationRefs: []
+      - requirementId: FR-WEB-010
+        criterionId: AC-WEB-010-03
+        testRequirementIds:
+        - TEST-WEB-010
+        - TEST-WEB-015
+        unitTestRefs:
+        - McpServerManager.UI.Core.Tests.Requirements.RequirementsHandlerSuccessTests.Recovery_RejectsMissingReviewedHashBeforePort
+        - McpServerManager.UI.Core.Tests.Requirements.RequirementsHandlerSuccessTests.Recovery_RoutesEachOperationWithExpectedScopeAndRefresh
+        separateValidationRefs: []
+      - requirementId: FR-WEB-010
+        criterionId: AC-WEB-010-04
+        testRequirementIds:
+        - TEST-WEB-010
+        - TEST-WEB-015
+        unitTestRefs:
+        - McpServerManager.UI.Core.Tests.Requirements.RequirementsHandlerSuccessTests.Recovery_RoutesEachOperationWithExpectedScopeAndRefresh
+        - McpServerManager.UI.Core.Tests.Requirements.RequirementsHandlerSuccessTests.Recovery_SameKeyConflictHasNoRefresh
+        separateValidationRefs: []
+      - requirementId: FR-WEB-010
+        criterionId: AC-WEB-010-05
+        testRequirementIds:
+        - TEST-WEB-010
+        - TEST-WEB-015
+        unitTestRefs:
+        - McpServerManager.UI.Core.Tests.Requirements.RequirementsHandlerSuccessTests.Recovery_RoutesEachOperationWithExpectedScopeAndRefresh
+        separateValidationRefs: []
+      - requirementId: FR-WEB-011
+        criterionId: AC-WEB-011-01
+        testRequirementIds:
+        - TEST-WEB-011
+        - TEST-WEB-015
+        unitTestRefs:
+        - McpServerManager.UI.Core.Tests.Requirements.RequirementsHandlerSuccessTests.Document_RejectsUnconfirmedIngestBeforePort
+        - McpServerManager.UI.Core.Tests.Requirements.RequirementsHandlerSuccessTests.Document_RoutesEachOperationWithExpectedScopeAndRefresh
+        separateValidationRefs: []
+      - requirementId: FR-WEB-011
+        criterionId: AC-WEB-011-02
+        testRequirementIds:
+        - TEST-WEB-011
+        - TEST-WEB-015
+        unitTestRefs:
+        - McpServerManager.UI.Core.Tests.Requirements.RequirementsHandlerSuccessTests.Document_IgnoredOnlyIngestDoesNotRequestRefresh
+        - McpServerManager.UI.Core.Tests.Requirements.RequirementsHandlerSuccessTests.Document_IngestPreservesAuthorityErrors
+        - McpServerManager.UI.Core.Tests.Requirements.RequirementsHandlerSuccessTests.Document_RoutesEachOperationWithExpectedScopeAndRefresh
+        separateValidationRefs: []
+      - requirementId: FR-WEB-011
+        criterionId: AC-WEB-011-03
+        testRequirementIds:
+        - TEST-WEB-011
+        - TEST-WEB-015
+        unitTestRefs:
+        - McpServerManager.UI.Core.Tests.Requirements.RequirementsHandlerSuccessTests.Document_RoutesEachOperationWithExpectedScopeAndRefresh
+        separateValidationRefs: []
+      - requirementId: FR-WEB-011
+        criterionId: AC-WEB-011-04
+        testRequirementIds:
+        - TEST-WEB-011
+        - TEST-WEB-015
+        unitTestRefs:
+        - McpServerManager.UI.Core.Tests.Requirements.RequirementsHandlerSuccessTests.Document_RoutesEachOperationWithExpectedScopeAndRefresh
+        separateValidationRefs: []
+      - requirementId: FR-WEB-012
+        criterionId: AC-WEB-012-01
+        testRequirementIds:
+        - TEST-WEB-012
+        - TEST-WEB-015
+        unitTestRefs:
+        - McpServerManager.UI.Core.Tests.Requirements.RequirementsHandlerSuccessTests.UseCase_RoutesEachOperationWithExpectedScopeAndRefresh
+        separateValidationRefs: []
+      - requirementId: FR-WEB-012
+        criterionId: AC-WEB-012-02
+        testRequirementIds:
+        - TEST-WEB-012
+        - TEST-WEB-015
+        unitTestRefs:
+        - McpServerManager.UI.Core.Tests.Requirements.RequirementContractRoundTripTests.AuthorityPayload_UseCasePreservesNativeSpecialRequirementsAndExtensionPoints
+        separateValidationRefs: []
+      - requirementId: FR-WEB-012
+        criterionId: AC-WEB-012-03
+        testRequirementIds:
+        - TEST-WEB-012
+        - TEST-WEB-015
+        unitTestRefs:
+        - McpServerManager.UI.Core.Tests.Requirements.RequirementsHandlerSuccessTests.UseCase_RoutesEachOperationWithExpectedScopeAndRefresh
+        separateValidationRefs: []
+      - requirementId: FR-WEB-012
+        criterionId: AC-WEB-012-04
+        testRequirementIds:
+        - TEST-WEB-012
+        - TEST-WEB-015
+        unitTestRefs:
+        - McpServerManager.UI.Core.Tests.Requirements.RequirementsHandlerSuccessTests.UseCase_RoutesEachOperationWithExpectedScopeAndRefresh
+        separateValidationRefs: []
+      - requirementId: FR-WEB-013
+        criterionId: AC-WEB-013-01
+        testRequirementIds:
+        - TEST-WEB-013
+        - TEST-WEB-015
+        unitTestRefs:
+        - McpServerManager.UI.Core.Tests.Requirements.RequirementContractRoundTripTests.CapabilityResult_PreservesNativeVariant
+        separateValidationRefs: []
+      - requirementId: FR-WEB-013
+        criterionId: AC-WEB-013-03
+        testRequirementIds:
+        - TEST-WEB-013
+        - TEST-WEB-015
+        unitTestRefs:
+        - McpServerManager.UI.Core.Tests.Requirements.RequirementsHandlerSuccessTests.UseCase_RoutesEachOperationWithExpectedScopeAndRefresh
+        separateValidationRefs: []
+      - requirementId: FR-WEB-013
+        criterionId: AC-WEB-013-04
+        testRequirementIds:
+        - TEST-WEB-013
+        - TEST-WEB-015
+        unitTestRefs:
+        - McpServerManager.UI.Core.Tests.Requirements.RequirementsHandlerSuccessTests.UseCase_GraphAndDiagramFailuresPreserveTypedStateWithoutRefresh
+        - McpServerManager.UI.Core.Tests.Requirements.RequirementsHandlerSuccessTests.UseCase_RoutesEachOperationWithExpectedScopeAndRefresh
+        separateValidationRefs: []
+      - requirementId: FR-WEB-014
+        criterionId: AC-WEB-014-01
+        testRequirementIds:
+        - TEST-WEB-014
+        - TEST-WEB-015
+        unitTestRefs:
+        - McpServerManager.UI.Core.Tests.Requirements.RequirementsHandlerSuccessTests.Audit_RoutesEachOperationWithExpectedScopeAndRefresh
+        separateValidationRefs: []
+      - requirementId: FR-WEB-014
+        criterionId: AC-WEB-014-02
+        testRequirementIds:
+        - TEST-WEB-014
+        - TEST-WEB-015
+        unitTestRefs:
+        - McpServerManager.UI.Core.Tests.Requirements.RequirementsHandlerSuccessTests.Audit_RoutesEachOperationWithExpectedScopeAndRefresh
+        separateValidationRefs: []
+      - requirementId: FR-WEB-014
+        criterionId: AC-WEB-014-04
+        testRequirementIds:
+        - TEST-WEB-014
+        - TEST-WEB-015
+        unitTestRefs:
+        - McpServerManager.Web.Tests.RequirementsFoundationHostTests.SharedHostGraph_DisconnectedCatalogReturnsTypedDisconnected
+        separateValidationRefs: []
+      - requirementId: FR-WEB-015
+        criterionId: AC-WEB-015-01
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs:
+        - McpServerManager.UI.Core.Tests.Requirements.RequirementContractRoundTripTests.FailureContract_PreservesKindAndDiagnosticsWithoutRefresh
+        - McpServerManager.Web.Tests.RequirementsFoundationHostTests.SharedHostGraph_DisconnectedCatalogReturnsTypedDisconnected
+        separateValidationRefs: []
+      - requirementId: FR-WEB-015
+        criterionId: AC-WEB-015-02
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs:
+        - McpServerManager.Web.Tests.RequirementsFoundationHostTests.SharedHostGraph_EnforcesWorkspaceAndRole
+        - McpServerManager.Web.Tests.RequirementsFoundationHostTests.SharedHostGraph_TwoScopesKeepIndependentSelectionAndAuthorization
+        separateValidationRefs: []
+      - requirementId: FR-WEB-015
+        criterionId: AC-WEB-015-03
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs:
+        - McpServerManager.UI.Core.Tests.Requirements.RequirementsViewModelDispatchTests.CatalogState_PreservesOnlyMatchingScopeOnCancelledRetry
+        - McpServerManager.Web.Tests.RequirementsFoundationHostTests.SharedHostGraph_DisconnectedCatalogReturnsTypedDisconnected
+        separateValidationRefs: []
+      gateIds:
+      - slice-entry
+      - mocks-validated
+      - execution-entry
+      - implementation-exit
+      sliceRef:
+        kind: todo
+        todoId: SLICE-WEBREQS-001
+    exitGateIds:
+    - phase-01-exit
+  - phaseId: PHASE-WEBREQS-002
+    title: Requirements shell, overview, workspace scope, and operational states
+    objective: Give users a trustworthy entry point that always shows which workspace and authority they are viewing.
+    riskRetired: See the source charter objective, gate, rollback and phase risk disposition in the migration ledger.
+    defaultSlice:
+      ownerRef:
+      behaviorBoundary: Phase 2 - Implement Requirements shell, overview, workspace invalidation, and operational states
+      requirementRefs:
+        functional:
+        - FR-WEB-004
+        - FR-WEB-015
+        technical:
+        - TR-WEB-SHELL-004
+        - TR-WEB-OPS-015
+        testing:
+        - TEST-WEB-004
+        - TEST-WEB-015
+        useCases:
+        - "10236"
+      architectureRefs:
+      - docs/architecture/mcp-web/README.md
+      - docs/architecture/mcp-web/IMPLEMENTATION-PLAN-BDPV4.md:292-329
+      c4ElementRefs:
+      - SystemContext
+      - Containers
+      - QBrainContainers
+      - WebRuntimeComponents
+      - UiCoreComponents
+      uiTraceRefs:
+      - docs/wireframes/web-ui/requirements/00-subsystem-map.svg
+      - docs/wireframes/web-ui/requirements/01-overview.svg
+      - docs/wireframes/web-ui/requirements/11-system-states.svg
+      - docs/plans/PLAN-WEBREQS-001.migration-ledger.md#ui-design-trace
+      acceptanceTrace:
+      - requirementId: TEST-WEB-004
+        criterionId: AC-TEST-WEB-004-01
+        testRequirementIds:
+        - TEST-WEB-004
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: TEST-WEB-004
+        criterionId: AC-TEST-WEB-004-02
+        testRequirementIds:
+        - TEST-WEB-004
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: TEST-WEB-015
+        criterionId: AC-TEST-WEB-015-01
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: TEST-WEB-015
+        criterionId: AC-TEST-WEB-015-02
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: TEST-WEB-015
+        criterionId: AC-TEST-WEB-015-03
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-004
+        criterionId: AC-WEB-004-01
+        testRequirementIds:
+        - TEST-WEB-004
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-004
+        criterionId: AC-WEB-004-02
+        testRequirementIds:
+        - TEST-WEB-004
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-004
+        criterionId: AC-WEB-004-03
+        testRequirementIds:
+        - TEST-WEB-004
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-004
+        criterionId: AC-WEB-004-04
+        testRequirementIds:
+        - TEST-WEB-004
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-015
+        criterionId: AC-WEB-015-01
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-015
+        criterionId: AC-WEB-015-02
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-015
+        criterionId: AC-WEB-015-03
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-015
+        criterionId: AC-WEB-015-04
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      gateIds:
+      - slice-entry
+      - mocks-validated
+      - execution-entry
+      - implementation-exit
+      sliceRef:
+        kind: todo
+        todoId: SLICE-WEBREQS-002
+    exitGateIds:
+    - phase-02-exit
+  - phaseId: PHASE-WEBREQS-003
+    title: Catalog, editor, Markdown, acceptance criteria, CRUD, batch, delete, and blank ID
+    objective: Let authorized users safely maintain native requirement records without losing drafts, fields, criteria, or workspace authority.
+    riskRetired: See the source charter objective, gate, rollback and phase risk disposition in the migration ledger.
+    defaultSlice:
+      ownerRef:
+      behaviorBoundary: Phase 3 - Implement catalog, editor, raw and rendered Markdown, acceptance criteria, CRUD batch delete, and QuadBrain blank-ID flow
+      requirementRefs:
+        functional:
+        - FR-WEB-005
+        - FR-WEB-006
+        - FR-WEB-007
+        - FR-WEB-015
+        technical:
+        - TR-WEB-CATALOG-005
+        - TR-WEB-ID-006
+        - TR-WEB-CRITERIA-007
+        testing:
+        - TEST-WEB-005
+        - TEST-WEB-006
+        - TEST-WEB-007
+        - TEST-WEB-015
+        useCases:
+        - "10230"
+      architectureRefs:
+      - docs/architecture/mcp-web/README.md
+      - docs/architecture/mcp-web/IMPLEMENTATION-PLAN-BDPV4.md:330-370
+      c4ElementRefs:
+      - SystemContext
+      - Containers
+      - QBrainContainers
+      - WebRuntimeComponents
+      - UiCoreComponents
+      uiTraceRefs:
+      - docs/wireframes/web-ui/requirements/02-catalog.svg
+      - docs/wireframes/web-ui/requirements/03-requirement-editor.svg
+      - docs/plans/PLAN-WEBREQS-001.migration-ledger.md#ui-design-trace
+      acceptanceTrace:
+      - requirementId: TEST-WEB-015
+        criterionId: AC-TEST-WEB-015-01
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: TEST-WEB-015
+        criterionId: AC-TEST-WEB-015-02
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: TEST-WEB-015
+        criterionId: AC-TEST-WEB-015-03
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-005
+        criterionId: AC-WEB-005-01
+        testRequirementIds:
+        - TEST-WEB-005
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-005
+        criterionId: AC-WEB-005-02
+        testRequirementIds:
+        - TEST-WEB-005
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-005
+        criterionId: AC-WEB-005-03
+        testRequirementIds:
+        - TEST-WEB-005
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-005
+        criterionId: AC-WEB-005-04
+        testRequirementIds:
+        - TEST-WEB-005
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-006
+        criterionId: AC-WEB-006-01
+        testRequirementIds:
+        - TEST-WEB-006
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-006
+        criterionId: AC-WEB-006-02
+        testRequirementIds:
+        - TEST-WEB-006
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-006
+        criterionId: AC-WEB-006-03
+        testRequirementIds:
+        - TEST-WEB-006
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-006
+        criterionId: AC-WEB-006-04
+        testRequirementIds:
+        - TEST-WEB-006
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-006
+        criterionId: AC-WEB-006-05
+        testRequirementIds:
+        - TEST-WEB-006
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-007
+        criterionId: AC-WEB-007-01
+        testRequirementIds:
+        - TEST-WEB-007
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-007
+        criterionId: AC-WEB-007-02
+        testRequirementIds:
+        - TEST-WEB-007
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-007
+        criterionId: AC-WEB-007-03
+        testRequirementIds:
+        - TEST-WEB-007
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-007
+        criterionId: AC-WEB-007-04
+        testRequirementIds:
+        - TEST-WEB-007
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-015
+        criterionId: AC-WEB-015-01
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-015
+        criterionId: AC-WEB-015-02
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-015
+        criterionId: AC-WEB-015-03
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-015
+        criterionId: AC-WEB-015-04
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      gateIds:
+      - slice-entry
+      - mocks-validated
+      - execution-entry
+      - implementation-exit
+      sliceRef:
+        kind: todo
+        todoId: SLICE-WEBREQS-003
+    exitGateIds:
+    - phase-03-exit
+  - phaseId: PHASE-WEBREQS-004
+    title: Traceability, coverage, and supported gap repair
+    objective: Make missing coverage actionable while distinguishing supported repair from unsupported server behavior.
+    riskRetired: See the source charter objective, gate, rollback and phase risk disposition in the migration ledger.
+    defaultSlice:
+      ownerRef:
+      behaviorBoundary: Phase 4 - Implement traceability, coverage, and supported gap repair
+      requirementRefs:
+        functional:
+        - FR-WEB-008
+        - FR-WEB-015
+        technical:
+        - TR-WEB-TRACE-008
+        - TR-WEB-OPS-015
+        testing:
+        - TEST-WEB-008
+        - TEST-WEB-015
+        useCases:
+        - "10231"
+      architectureRefs:
+      - docs/architecture/mcp-web/README.md
+      - docs/architecture/mcp-web/IMPLEMENTATION-PLAN-BDPV4.md:371-406
+      c4ElementRefs:
+      - SystemContext
+      - Containers
+      - QBrainContainers
+      - WebRuntimeComponents
+      - UiCoreComponents
+      uiTraceRefs:
+      - docs/wireframes/web-ui/requirements/04-traceability-matrix.svg
+      - docs/plans/PLAN-WEBREQS-001.migration-ledger.md#ui-design-trace
+      acceptanceTrace:
+      - requirementId: TEST-WEB-015
+        criterionId: AC-TEST-WEB-015-01
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: TEST-WEB-015
+        criterionId: AC-TEST-WEB-015-02
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: TEST-WEB-015
+        criterionId: AC-TEST-WEB-015-03
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-008
+        criterionId: AC-WEB-008-01
+        testRequirementIds:
+        - TEST-WEB-008
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-008
+        criterionId: AC-WEB-008-02
+        testRequirementIds:
+        - TEST-WEB-008
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-008
+        criterionId: AC-WEB-008-03
+        testRequirementIds:
+        - TEST-WEB-008
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-008
+        criterionId: AC-WEB-008-04
+        testRequirementIds:
+        - TEST-WEB-008
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-015
+        criterionId: AC-WEB-015-01
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-015
+        criterionId: AC-WEB-015-02
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-015
+        criterionId: AC-WEB-015-03
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-015
+        criterionId: AC-WEB-015-04
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      gateIds:
+      - slice-entry
+      - mocks-validated
+      - execution-entry
+      - implementation-exit
+      sliceRef:
+        kind: todo
+        todoId: SLICE-WEBREQS-004
+    exitGateIds:
+    - phase-04-exit
+  - phaseId: PHASE-WEBREQS-005
+    title: Layers, current-layer selection, and effective requirements
+    objective: Let users understand which requirements apply without confusing layer catalog ownership with workspace selection.
+    riskRetired: See the source charter objective, gate, rollback and phase risk disposition in the migration ledger.
+    defaultSlice:
+      ownerRef:
+      behaviorBoundary: Phase 5 - Implement requirement layers, current-layer selection, and effective-set inspection
+      requirementRefs:
+        functional:
+        - FR-WEB-009
+        - FR-WEB-015
+        technical:
+        - TR-WEB-LAYER-009
+        - TR-WEB-OPS-015
+        testing:
+        - TEST-WEB-009
+        - TEST-WEB-015
+        useCases:
+        - "10232"
+      architectureRefs:
+      - docs/architecture/mcp-web/README.md
+      - docs/architecture/mcp-web/IMPLEMENTATION-PLAN-BDPV4.md:407-442
+      c4ElementRefs:
+      - SystemContext
+      - Containers
+      - QBrainContainers
+      - WebRuntimeComponents
+      - UiCoreComponents
+      uiTraceRefs:
+      - docs/wireframes/web-ui/requirements/05-layers-effective.svg
+      - docs/wireframes/web-ui/requirements/06-layer-editor.svg
+      - docs/plans/PLAN-WEBREQS-001.migration-ledger.md#ui-design-trace
+      acceptanceTrace:
+      - requirementId: TEST-WEB-015
+        criterionId: AC-TEST-WEB-015-01
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: TEST-WEB-015
+        criterionId: AC-TEST-WEB-015-02
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: TEST-WEB-015
+        criterionId: AC-TEST-WEB-015-03
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-009
+        criterionId: AC-WEB-009-01
+        testRequirementIds:
+        - TEST-WEB-009
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-009
+        criterionId: AC-WEB-009-02
+        testRequirementIds:
+        - TEST-WEB-009
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-009
+        criterionId: AC-WEB-009-03
+        testRequirementIds:
+        - TEST-WEB-009
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-009
+        criterionId: AC-WEB-009-04
+        testRequirementIds:
+        - TEST-WEB-009
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-015
+        criterionId: AC-WEB-015-01
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-015
+        criterionId: AC-WEB-015-02
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-015
+        criterionId: AC-WEB-015-03
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-015
+        criterionId: AC-WEB-015-04
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      gateIds:
+      - slice-entry
+      - mocks-validated
+      - execution-entry
+      - implementation-exit
+      sliceRef:
+        kind: todo
+        todoId: SLICE-WEBREQS-005
+    exitGateIds:
+    - phase-05-exit
+  - phaseId: PHASE-WEBREQS-006
+    title: Exceptional recovery
+    objective: Permit bounded repair after store failures without turning recovery into a second editor or weakening idempotency.
+    riskRetired: See the source charter objective, gate, rollback and phase risk disposition in the migration ledger.
+    defaultSlice:
+      ownerRef:
+      behaviorBoundary: Phase 6 - Implement exceptional recovery plan, apply, replay, conflict, and lookup
+      requirementRefs:
+        functional:
+        - FR-WEB-010
+        - FR-WEB-015
+        technical:
+        - TR-WEB-RECOVERY-010
+        - TR-WEB-OPS-015
+        testing:
+        - TEST-WEB-010
+        - TEST-WEB-015
+        useCases:
+        - "10233"
+      architectureRefs:
+      - docs/architecture/mcp-web/README.md
+      - docs/architecture/mcp-web/IMPLEMENTATION-PLAN-BDPV4.md:443-479
+      c4ElementRefs:
+      - SystemContext
+      - Containers
+      - QBrainContainers
+      - WebRuntimeComponents
+      - UiCoreComponents
+      uiTraceRefs:
+      - docs/wireframes/web-ui/requirements/07-recovery-plan.svg
+      - docs/wireframes/web-ui/requirements/08-recovery-applied.svg
+      - docs/plans/PLAN-WEBREQS-001.migration-ledger.md#ui-design-trace
+      acceptanceTrace:
+      - requirementId: TEST-WEB-015
+        criterionId: AC-TEST-WEB-015-01
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: TEST-WEB-015
+        criterionId: AC-TEST-WEB-015-02
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: TEST-WEB-015
+        criterionId: AC-TEST-WEB-015-03
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-010
+        criterionId: AC-WEB-010-01
+        testRequirementIds:
+        - TEST-WEB-010
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-010
+        criterionId: AC-WEB-010-02
+        testRequirementIds:
+        - TEST-WEB-010
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-010
+        criterionId: AC-WEB-010-03
+        testRequirementIds:
+        - TEST-WEB-010
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-010
+        criterionId: AC-WEB-010-04
+        testRequirementIds:
+        - TEST-WEB-010
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-010
+        criterionId: AC-WEB-010-05
+        testRequirementIds:
+        - TEST-WEB-010
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-015
+        criterionId: AC-WEB-015-01
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-015
+        criterionId: AC-WEB-015-02
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-015
+        criterionId: AC-WEB-015-03
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-015
+        criterionId: AC-WEB-015-04
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      gateIds:
+      - slice-entry
+      - mocks-validated
+      - execution-entry
+      - implementation-exit
+      sliceRef:
+        kind: todo
+        todoId: SLICE-WEBREQS-006
+    exitGateIds:
+    - phase-06-exit
+  - phaseId: PHASE-WEBREQS-007
+    title: Requirements document ingest and generation
+    objective: Move requirements documents into and out of QBrain without hiding direct-apply semantics or crossing workspace boundaries.
+    riskRetired: See the source charter objective, gate, rollback and phase risk disposition in the migration ledger.
+    defaultSlice:
+      ownerRef:
+      behaviorBoundary: Phase 7 - Implement document ingest, generation, and approved transfer behavior
+      requirementRefs:
+        functional:
+        - FR-WEB-011
+        - FR-WEB-015
+        technical:
+        - TR-WEB-DOCS-011
+        - TR-WEB-OPS-015
+        testing:
+        - TEST-WEB-011
+        - TEST-WEB-015
+        useCases:
+        - "10234"
+      architectureRefs:
+      - docs/architecture/mcp-web/README.md
+      - docs/architecture/mcp-web/IMPLEMENTATION-PLAN-BDPV4.md:480-516
+      c4ElementRefs:
+      - SystemContext
+      - Containers
+      - QBrainContainers
+      - WebRuntimeComponents
+      - UiCoreComponents
+      uiTraceRefs:
+      - docs/wireframes/web-ui/requirements/09-documents.svg
+      - docs/plans/PLAN-WEBREQS-001.migration-ledger.md#ui-design-trace
+      acceptanceTrace:
+      - requirementId: TEST-WEB-015
+        criterionId: AC-TEST-WEB-015-01
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: TEST-WEB-015
+        criterionId: AC-TEST-WEB-015-02
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: TEST-WEB-015
+        criterionId: AC-TEST-WEB-015-03
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-011
+        criterionId: AC-WEB-011-01
+        testRequirementIds:
+        - TEST-WEB-011
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-011
+        criterionId: AC-WEB-011-02
+        testRequirementIds:
+        - TEST-WEB-011
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-011
+        criterionId: AC-WEB-011-03
+        testRequirementIds:
+        - TEST-WEB-011
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-011
+        criterionId: AC-WEB-011-04
+        testRequirementIds:
+        - TEST-WEB-011
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-015
+        criterionId: AC-WEB-015-01
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-015
+        criterionId: AC-WEB-015-02
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-015
+        criterionId: AC-WEB-015-03
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-015
+        criterionId: AC-WEB-015-04
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      gateIds:
+      - slice-entry
+      - mocks-validated
+      - execution-entry
+      - implementation-exit
+      sliceRef:
+        kind: todo
+        todoId: SLICE-WEBREQS-007
+    exitGateIds:
+    - phase-07-exit
+  - phaseId: PHASE-WEBREQS-008
+    title: Use-case aggregates, lifecycle, products, Realizes, and coverage
+    objective: Manage behavioral requirements as first-class aggregates and connect them to functional requirements without duplicating workflow logic.
+    riskRetired: See the source charter objective, gate, rollback and phase risk disposition in the migration ledger.
+    defaultSlice:
+      ownerRef:
+      behaviorBoundary: Phase 8 - Implement use-case aggregates, lifecycle, products, Realizes links, and coverage
+      requirementRefs:
+        functional:
+        - FR-WEB-012
+        - FR-WEB-015
+        technical:
+        - TR-WEB-USECASE-012
+        - TR-WEB-OPS-015
+        testing:
+        - TEST-WEB-012
+        - TEST-WEB-015
+        useCases:
+        - "10235"
+      architectureRefs:
+      - docs/architecture/mcp-web/README.md
+      - docs/architecture/mcp-web/IMPLEMENTATION-PLAN-BDPV4.md:517-553
+      c4ElementRefs:
+      - SystemContext
+      - Containers
+      - QBrainContainers
+      - WebRuntimeComponents
+      - UiCoreComponents
+      uiTraceRefs:
+      - docs/wireframes/web-ui/requirements/12-use-case-catalog.svg
+      - docs/wireframes/web-ui/requirements/13-use-case-editor.svg
+      - docs/plans/PLAN-WEBREQS-001.migration-ledger.md#ui-design-trace
+      acceptanceTrace:
+      - requirementId: TEST-WEB-015
+        criterionId: AC-TEST-WEB-015-01
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: TEST-WEB-015
+        criterionId: AC-TEST-WEB-015-02
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: TEST-WEB-015
+        criterionId: AC-TEST-WEB-015-03
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-012
+        criterionId: AC-WEB-012-01
+        testRequirementIds:
+        - TEST-WEB-012
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-012
+        criterionId: AC-WEB-012-02
+        testRequirementIds:
+        - TEST-WEB-012
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-012
+        criterionId: AC-WEB-012-03
+        testRequirementIds:
+        - TEST-WEB-012
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-012
+        criterionId: AC-WEB-012-04
+        testRequirementIds:
+        - TEST-WEB-012
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-015
+        criterionId: AC-WEB-015-01
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-015
+        criterionId: AC-WEB-015-02
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-015
+        criterionId: AC-WEB-015-03
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-015
+        criterionId: AC-WEB-015-04
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      gateIds:
+      - slice-entry
+      - mocks-validated
+      - execution-entry
+      - implementation-exit
+      sliceRef:
+        kind: todo
+        todoId: SLICE-WEBREQS-008
+    exitGateIds:
+    - phase-08-exit
+  - phaseId: PHASE-WEBREQS-009
+    title: Persisted graph authoring and generated diagrams
+    objective: Keep diagram source authoritative and editable while preserving the last valid rendering when graph or aggregate state is invalid or stale.
+    riskRetired: See the source charter objective, gate, rollback and phase risk disposition in the migration ledger.
+    defaultSlice:
+      ownerRef:
+      behaviorBoundary: Phase 9 - Implement persisted use-case graph authoring and generated diagrams
+      requirementRefs:
+        functional:
+        - FR-WEB-013
+        - FR-WEB-015
+        technical:
+        - TR-WEB-DIAGRAM-013
+        - TR-WEB-OPS-015
+        testing:
+        - TEST-WEB-013
+        - TEST-WEB-015
+        useCases:
+        - "10235"
+      architectureRefs:
+      - docs/architecture/mcp-web/README.md
+      - docs/architecture/mcp-web/IMPLEMENTATION-PLAN-BDPV4.md:554-589
+      c4ElementRefs:
+      - SystemContext
+      - Containers
+      - QBrainContainers
+      - WebRuntimeComponents
+      - UiCoreComponents
+      uiTraceRefs:
+      - docs/wireframes/web-ui/requirements/14-use-case-diagram.svg
+      - docs/plans/PLAN-WEBREQS-001.migration-ledger.md#ui-design-trace
+      acceptanceTrace:
+      - requirementId: TEST-WEB-015
+        criterionId: AC-TEST-WEB-015-01
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: TEST-WEB-015
+        criterionId: AC-TEST-WEB-015-02
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: TEST-WEB-015
+        criterionId: AC-TEST-WEB-015-03
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-013
+        criterionId: AC-WEB-013-01
+        testRequirementIds:
+        - TEST-WEB-013
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-013
+        criterionId: AC-WEB-013-02
+        testRequirementIds:
+        - TEST-WEB-013
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-013
+        criterionId: AC-WEB-013-03
+        testRequirementIds:
+        - TEST-WEB-013
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-013
+        criterionId: AC-WEB-013-04
+        testRequirementIds:
+        - TEST-WEB-013
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-015
+        criterionId: AC-WEB-015-01
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-015
+        criterionId: AC-WEB-015-02
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-015
+        criterionId: AC-WEB-015-03
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-015
+        criterionId: AC-WEB-015-04
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      gateIds:
+      - slice-entry
+      - mocks-validated
+      - execution-entry
+      - implementation-exit
+      sliceRef:
+        kind: todo
+        todoId: SLICE-WEBREQS-009
+    exitGateIds:
+    - phase-09-exit
+  - phaseId: PHASE-WEBREQS-010
+    title: Audit dependency and authoritative unavailable behavior
+    objective: 'Be honest about accountability: show durable QBrain history when it exists and a clear unavailable state when it does not.'
+    riskRetired: See the source charter objective, gate, rollback and phase risk disposition in the migration ledger.
+    defaultSlice:
+      ownerRef:
+      behaviorBoundary: Phase 10 - Implement authoritative audit unavailable behavior and integrate the durable QBrain audit contract when available
+      requirementRefs:
+        functional:
+        - FR-WEB-014
+        - FR-WEB-015
+        technical:
+        - TR-WEB-AUDIT-014
+        - TR-WEB-OPS-015
+        testing:
+        - TEST-WEB-014
+        - TEST-WEB-015
+        useCases:
+        - "10236"
+      architectureRefs:
+      - docs/architecture/mcp-web/README.md
+      - docs/architecture/mcp-web/IMPLEMENTATION-PLAN-BDPV4.md:590-631
+      c4ElementRefs:
+      - SystemContext
+      - Containers
+      - QBrainContainers
+      - WebRuntimeComponents
+      - UiCoreComponents
+      uiTraceRefs:
+      - docs/wireframes/web-ui/requirements/10-audit-history.svg
+      - docs/plans/PLAN-WEBREQS-001.migration-ledger.md#ui-design-trace
+      acceptanceTrace:
+      - requirementId: TEST-WEB-015
+        criterionId: AC-TEST-WEB-015-01
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: TEST-WEB-015
+        criterionId: AC-TEST-WEB-015-02
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: TEST-WEB-015
+        criterionId: AC-TEST-WEB-015-03
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-014
+        criterionId: AC-WEB-014-01
+        testRequirementIds:
+        - TEST-WEB-014
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-014
+        criterionId: AC-WEB-014-02
+        testRequirementIds:
+        - TEST-WEB-014
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-014
+        criterionId: AC-WEB-014-03
+        testRequirementIds:
+        - TEST-WEB-014
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-014
+        criterionId: AC-WEB-014-04
+        testRequirementIds:
+        - TEST-WEB-014
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-015
+        criterionId: AC-WEB-015-01
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-015
+        criterionId: AC-WEB-015-02
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-015
+        criterionId: AC-WEB-015-03
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-015
+        criterionId: AC-WEB-015-04
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      gateIds:
+      - slice-entry
+      - mocks-validated
+      - execution-entry
+      - implementation-exit
+      sliceRef:
+        kind: todo
+        todoId: SLICE-WEBREQS-010
+    exitGateIds:
+    - phase-10-exit
+  - phaseId: PHASE-WEBREQS-011
+    title: Web and Hybrid integration, visual and accessibility validation, and smoke
+    objective: Prove the subsystem behaves consistently across shared Web and Hybrid surfaces.
+    riskRetired: See the source charter objective, gate, rollback and phase risk disposition in the migration ledger.
+    defaultSlice:
+      ownerRef:
+      behaviorBoundary: Phase 11 - Complete Web and Hybrid cross-host integration, aiUnit visual and accessibility validation, and Windows and Linux smoke tests
+      requirementRefs:
+        functional:
+        - FR-WEB-004
+        - FR-WEB-005
+        - FR-WEB-006
+        - FR-WEB-007
+        - FR-WEB-008
+        - FR-WEB-009
+        - FR-WEB-010
+        - FR-WEB-011
+        - FR-WEB-012
+        - FR-WEB-013
+        - FR-WEB-014
+        - FR-WEB-015
+        technical:
+        - TR-WEB-ARCH-004
+        - TR-WEB-AUDIT-014
+        - TR-WEB-CATALOG-005
+        - TR-WEB-CRITERIA-007
+        - TR-WEB-DIAGRAM-013
+        - TR-WEB-DOCS-011
+        - TR-WEB-ID-006
+        - TR-WEB-LAYER-009
+        - TR-WEB-OPS-015
+        - TR-WEB-QUALITY-016
+        - TR-WEB-RECOVERY-010
+        - TR-WEB-SHELL-004
+        - TR-WEB-TRACE-008
+        - TR-WEB-USECASE-012
+        testing:
+        - TEST-WEB-004
+        - TEST-WEB-005
+        - TEST-WEB-006
+        - TEST-WEB-007
+        - TEST-WEB-008
+        - TEST-WEB-009
+        - TEST-WEB-010
+        - TEST-WEB-011
+        - TEST-WEB-012
+        - TEST-WEB-013
+        - TEST-WEB-014
+        - TEST-WEB-015
+        useCases:
+        - "10230"
+        - "10231"
+        - "10232"
+        - "10233"
+        - "10234"
+        - "10235"
+        - "10236"
+      architectureRefs:
+      - docs/architecture/mcp-web/README.md
+      - docs/architecture/mcp-web/IMPLEMENTATION-PLAN-BDPV4.md:632-667
+      c4ElementRefs:
+      - SystemContext
+      - Containers
+      - QBrainContainers
+      - WebRuntimeComponents
+      - UiCoreComponents
+      uiTraceRefs:
+      - docs/wireframes/web-ui/requirements/00-subsystem-map.svg
+      - docs/wireframes/web-ui/requirements/01-overview.svg
+      - docs/wireframes/web-ui/requirements/02-catalog.svg
+      - docs/wireframes/web-ui/requirements/03-requirement-editor.svg
+      - docs/wireframes/web-ui/requirements/04-traceability-matrix.svg
+      - docs/wireframes/web-ui/requirements/05-layers-effective.svg
+      - docs/wireframes/web-ui/requirements/06-layer-editor.svg
+      - docs/wireframes/web-ui/requirements/07-recovery-plan.svg
+      - docs/wireframes/web-ui/requirements/08-recovery-applied.svg
+      - docs/wireframes/web-ui/requirements/09-documents.svg
+      - docs/wireframes/web-ui/requirements/10-audit-history.svg
+      - docs/wireframes/web-ui/requirements/11-system-states.svg
+      - docs/wireframes/web-ui/requirements/12-use-case-catalog.svg
+      - docs/wireframes/web-ui/requirements/13-use-case-editor.svg
+      - docs/wireframes/web-ui/requirements/14-use-case-diagram.svg
+      - docs/plans/PLAN-WEBREQS-001.migration-ledger.md#ui-design-trace
+      acceptanceTrace:
+      - requirementId: TEST-WEB-004
+        criterionId: AC-TEST-WEB-004-01
+        testRequirementIds:
+        - TEST-WEB-004
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: TEST-WEB-004
+        criterionId: AC-TEST-WEB-004-02
+        testRequirementIds:
+        - TEST-WEB-004
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: TEST-WEB-015
+        criterionId: AC-TEST-WEB-015-01
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: TEST-WEB-015
+        criterionId: AC-TEST-WEB-015-02
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: TEST-WEB-015
+        criterionId: AC-TEST-WEB-015-03
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: TR-WEB-ARCH-004
+        criterionId: AC-TR-WEB-ARCH-004-01
+        testRequirementIds:
+        - TEST-WEB-004
+        - TEST-WEB-005
+        - TEST-WEB-006
+        - TEST-WEB-007
+        - TEST-WEB-008
+        - TEST-WEB-009
+        - TEST-WEB-010
+        - TEST-WEB-011
+        - TEST-WEB-012
+        - TEST-WEB-013
+        - TEST-WEB-014
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: TR-WEB-ARCH-004
+        criterionId: AC-TR-WEB-ARCH-004-02
+        testRequirementIds:
+        - TEST-WEB-004
+        - TEST-WEB-005
+        - TEST-WEB-006
+        - TEST-WEB-007
+        - TEST-WEB-008
+        - TEST-WEB-009
+        - TEST-WEB-010
+        - TEST-WEB-011
+        - TEST-WEB-012
+        - TEST-WEB-013
+        - TEST-WEB-014
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: TR-WEB-ARCH-004
+        criterionId: AC-TR-WEB-ARCH-004-03
+        testRequirementIds:
+        - TEST-WEB-004
+        - TEST-WEB-005
+        - TEST-WEB-006
+        - TEST-WEB-007
+        - TEST-WEB-008
+        - TEST-WEB-009
+        - TEST-WEB-010
+        - TEST-WEB-011
+        - TEST-WEB-012
+        - TEST-WEB-013
+        - TEST-WEB-014
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: TR-WEB-QUALITY-016
+        criterionId: AC-TR-WEB-QUALITY-016-01
+        testRequirementIds:
+        - TEST-WEB-004
+        - TEST-WEB-005
+        - TEST-WEB-006
+        - TEST-WEB-007
+        - TEST-WEB-008
+        - TEST-WEB-009
+        - TEST-WEB-010
+        - TEST-WEB-011
+        - TEST-WEB-012
+        - TEST-WEB-013
+        - TEST-WEB-014
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: TR-WEB-QUALITY-016
+        criterionId: AC-TR-WEB-QUALITY-016-02
+        testRequirementIds:
+        - TEST-WEB-004
+        - TEST-WEB-005
+        - TEST-WEB-006
+        - TEST-WEB-007
+        - TEST-WEB-008
+        - TEST-WEB-009
+        - TEST-WEB-010
+        - TEST-WEB-011
+        - TEST-WEB-012
+        - TEST-WEB-013
+        - TEST-WEB-014
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: TR-WEB-QUALITY-016
+        criterionId: AC-TR-WEB-QUALITY-016-03
+        testRequirementIds:
+        - TEST-WEB-004
+        - TEST-WEB-005
+        - TEST-WEB-006
+        - TEST-WEB-007
+        - TEST-WEB-008
+        - TEST-WEB-009
+        - TEST-WEB-010
+        - TEST-WEB-011
+        - TEST-WEB-012
+        - TEST-WEB-013
+        - TEST-WEB-014
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: TR-WEB-QUALITY-016
+        criterionId: AC-TR-WEB-QUALITY-016-04
+        testRequirementIds:
+        - TEST-WEB-004
+        - TEST-WEB-005
+        - TEST-WEB-006
+        - TEST-WEB-007
+        - TEST-WEB-008
+        - TEST-WEB-009
+        - TEST-WEB-010
+        - TEST-WEB-011
+        - TEST-WEB-012
+        - TEST-WEB-013
+        - TEST-WEB-014
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-004
+        criterionId: AC-WEB-004-01
+        testRequirementIds:
+        - TEST-WEB-004
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-004
+        criterionId: AC-WEB-004-02
+        testRequirementIds:
+        - TEST-WEB-004
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-004
+        criterionId: AC-WEB-004-03
+        testRequirementIds:
+        - TEST-WEB-004
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-004
+        criterionId: AC-WEB-004-04
+        testRequirementIds:
+        - TEST-WEB-004
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-005
+        criterionId: AC-WEB-005-01
+        testRequirementIds:
+        - TEST-WEB-005
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-005
+        criterionId: AC-WEB-005-02
+        testRequirementIds:
+        - TEST-WEB-005
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-005
+        criterionId: AC-WEB-005-03
+        testRequirementIds:
+        - TEST-WEB-005
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-005
+        criterionId: AC-WEB-005-04
+        testRequirementIds:
+        - TEST-WEB-005
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-006
+        criterionId: AC-WEB-006-01
+        testRequirementIds:
+        - TEST-WEB-006
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-006
+        criterionId: AC-WEB-006-02
+        testRequirementIds:
+        - TEST-WEB-006
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-006
+        criterionId: AC-WEB-006-03
+        testRequirementIds:
+        - TEST-WEB-006
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-006
+        criterionId: AC-WEB-006-04
+        testRequirementIds:
+        - TEST-WEB-006
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-006
+        criterionId: AC-WEB-006-05
+        testRequirementIds:
+        - TEST-WEB-006
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-007
+        criterionId: AC-WEB-007-01
+        testRequirementIds:
+        - TEST-WEB-007
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-007
+        criterionId: AC-WEB-007-02
+        testRequirementIds:
+        - TEST-WEB-007
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-007
+        criterionId: AC-WEB-007-03
+        testRequirementIds:
+        - TEST-WEB-007
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-007
+        criterionId: AC-WEB-007-04
+        testRequirementIds:
+        - TEST-WEB-007
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-008
+        criterionId: AC-WEB-008-01
+        testRequirementIds:
+        - TEST-WEB-008
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-008
+        criterionId: AC-WEB-008-02
+        testRequirementIds:
+        - TEST-WEB-008
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-008
+        criterionId: AC-WEB-008-03
+        testRequirementIds:
+        - TEST-WEB-008
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-008
+        criterionId: AC-WEB-008-04
+        testRequirementIds:
+        - TEST-WEB-008
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-009
+        criterionId: AC-WEB-009-01
+        testRequirementIds:
+        - TEST-WEB-009
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-009
+        criterionId: AC-WEB-009-02
+        testRequirementIds:
+        - TEST-WEB-009
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-009
+        criterionId: AC-WEB-009-03
+        testRequirementIds:
+        - TEST-WEB-009
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-009
+        criterionId: AC-WEB-009-04
+        testRequirementIds:
+        - TEST-WEB-009
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-010
+        criterionId: AC-WEB-010-01
+        testRequirementIds:
+        - TEST-WEB-010
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-010
+        criterionId: AC-WEB-010-02
+        testRequirementIds:
+        - TEST-WEB-010
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-010
+        criterionId: AC-WEB-010-03
+        testRequirementIds:
+        - TEST-WEB-010
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-010
+        criterionId: AC-WEB-010-04
+        testRequirementIds:
+        - TEST-WEB-010
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-010
+        criterionId: AC-WEB-010-05
+        testRequirementIds:
+        - TEST-WEB-010
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-011
+        criterionId: AC-WEB-011-01
+        testRequirementIds:
+        - TEST-WEB-011
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-011
+        criterionId: AC-WEB-011-02
+        testRequirementIds:
+        - TEST-WEB-011
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-011
+        criterionId: AC-WEB-011-03
+        testRequirementIds:
+        - TEST-WEB-011
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-011
+        criterionId: AC-WEB-011-04
+        testRequirementIds:
+        - TEST-WEB-011
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-012
+        criterionId: AC-WEB-012-01
+        testRequirementIds:
+        - TEST-WEB-012
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-012
+        criterionId: AC-WEB-012-02
+        testRequirementIds:
+        - TEST-WEB-012
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-012
+        criterionId: AC-WEB-012-03
+        testRequirementIds:
+        - TEST-WEB-012
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-012
+        criterionId: AC-WEB-012-04
+        testRequirementIds:
+        - TEST-WEB-012
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-013
+        criterionId: AC-WEB-013-01
+        testRequirementIds:
+        - TEST-WEB-013
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-013
+        criterionId: AC-WEB-013-02
+        testRequirementIds:
+        - TEST-WEB-013
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-013
+        criterionId: AC-WEB-013-03
+        testRequirementIds:
+        - TEST-WEB-013
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-013
+        criterionId: AC-WEB-013-04
+        testRequirementIds:
+        - TEST-WEB-013
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-014
+        criterionId: AC-WEB-014-01
+        testRequirementIds:
+        - TEST-WEB-014
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-014
+        criterionId: AC-WEB-014-02
+        testRequirementIds:
+        - TEST-WEB-014
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-014
+        criterionId: AC-WEB-014-03
+        testRequirementIds:
+        - TEST-WEB-014
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-014
+        criterionId: AC-WEB-014-04
+        testRequirementIds:
+        - TEST-WEB-014
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-015
+        criterionId: AC-WEB-015-01
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-015
+        criterionId: AC-WEB-015-02
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-015
+        criterionId: AC-WEB-015-03
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-015
+        criterionId: AC-WEB-015-04
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      gateIds:
+      - slice-entry
+      - mocks-validated
+      - execution-entry
+      - implementation-exit
+      sliceRef:
+        kind: todo
+        todoId: SLICE-WEBREQS-011
+    exitGateIds:
+    - phase-11-exit
+  - phaseId: PHASE-WEBREQS-012
+    title: Closure, documentation, packaging handoff, and retrospective
+    objective: Finish with reproducible evidence, truthful architecture, and a releasable local package rather than an implementation that is merely believed complete.
+    riskRetired: See the source charter objective, gate, rollback and phase risk disposition in the migration ledger.
+    defaultSlice:
+      ownerRef:
+      behaviorBoundary: Phase 12 - Complete traceability, C4 current-state promotion, hostile validation, unchanged repository-package target validation, release handoff, and retrospective
+      requirementRefs:
+        functional:
+        - FR-WEB-004
+        - FR-WEB-005
+        - FR-WEB-006
+        - FR-WEB-007
+        - FR-WEB-008
+        - FR-WEB-009
+        - FR-WEB-010
+        - FR-WEB-011
+        - FR-WEB-012
+        - FR-WEB-013
+        - FR-WEB-014
+        - FR-WEB-015
+        technical:
+        - TR-WEB-ARCH-004
+        - TR-WEB-AUDIT-014
+        - TR-WEB-CATALOG-005
+        - TR-WEB-CRITERIA-007
+        - TR-WEB-DIAGRAM-013
+        - TR-WEB-DOCS-011
+        - TR-WEB-ID-006
+        - TR-WEB-LAYER-009
+        - TR-WEB-OPS-015
+        - TR-WEB-QUALITY-016
+        - TR-WEB-RECOVERY-010
+        - TR-WEB-SHELL-004
+        - TR-WEB-TRACE-008
+        - TR-WEB-USECASE-012
+        testing:
+        - TEST-WEB-004
+        - TEST-WEB-005
+        - TEST-WEB-006
+        - TEST-WEB-007
+        - TEST-WEB-008
+        - TEST-WEB-009
+        - TEST-WEB-010
+        - TEST-WEB-011
+        - TEST-WEB-012
+        - TEST-WEB-013
+        - TEST-WEB-014
+        - TEST-WEB-015
+        useCases:
+        - "10230"
+        - "10231"
+        - "10232"
+        - "10233"
+        - "10234"
+        - "10235"
+        - "10236"
+      architectureRefs:
+      - docs/architecture/mcp-web/README.md
+      - docs/architecture/mcp-web/IMPLEMENTATION-PLAN-BDPV4.md:668-704
+      c4ElementRefs:
+      - SystemContext
+      - Containers
+      - QBrainContainers
+      - WebRuntimeComponents
+      - UiCoreComponents
+      uiTraceRefs:
+      - docs/wireframes/web-ui/requirements/00-subsystem-map.svg
+      - docs/wireframes/web-ui/requirements/01-overview.svg
+      - docs/wireframes/web-ui/requirements/02-catalog.svg
+      - docs/wireframes/web-ui/requirements/03-requirement-editor.svg
+      - docs/wireframes/web-ui/requirements/04-traceability-matrix.svg
+      - docs/wireframes/web-ui/requirements/05-layers-effective.svg
+      - docs/wireframes/web-ui/requirements/06-layer-editor.svg
+      - docs/wireframes/web-ui/requirements/07-recovery-plan.svg
+      - docs/wireframes/web-ui/requirements/08-recovery-applied.svg
+      - docs/wireframes/web-ui/requirements/09-documents.svg
+      - docs/wireframes/web-ui/requirements/10-audit-history.svg
+      - docs/wireframes/web-ui/requirements/11-system-states.svg
+      - docs/wireframes/web-ui/requirements/12-use-case-catalog.svg
+      - docs/wireframes/web-ui/requirements/13-use-case-editor.svg
+      - docs/wireframes/web-ui/requirements/14-use-case-diagram.svg
+      - docs/plans/PLAN-WEBREQS-001.migration-ledger.md#ui-design-trace
+      acceptanceTrace:
+      - requirementId: TEST-WEB-004
+        criterionId: AC-TEST-WEB-004-01
+        testRequirementIds:
+        - TEST-WEB-004
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: TEST-WEB-004
+        criterionId: AC-TEST-WEB-004-02
+        testRequirementIds:
+        - TEST-WEB-004
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: TEST-WEB-015
+        criterionId: AC-TEST-WEB-015-01
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: TEST-WEB-015
+        criterionId: AC-TEST-WEB-015-02
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: TEST-WEB-015
+        criterionId: AC-TEST-WEB-015-03
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: TR-WEB-ARCH-004
+        criterionId: AC-TR-WEB-ARCH-004-01
+        testRequirementIds:
+        - TEST-WEB-004
+        - TEST-WEB-005
+        - TEST-WEB-006
+        - TEST-WEB-007
+        - TEST-WEB-008
+        - TEST-WEB-009
+        - TEST-WEB-010
+        - TEST-WEB-011
+        - TEST-WEB-012
+        - TEST-WEB-013
+        - TEST-WEB-014
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: TR-WEB-ARCH-004
+        criterionId: AC-TR-WEB-ARCH-004-02
+        testRequirementIds:
+        - TEST-WEB-004
+        - TEST-WEB-005
+        - TEST-WEB-006
+        - TEST-WEB-007
+        - TEST-WEB-008
+        - TEST-WEB-009
+        - TEST-WEB-010
+        - TEST-WEB-011
+        - TEST-WEB-012
+        - TEST-WEB-013
+        - TEST-WEB-014
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: TR-WEB-ARCH-004
+        criterionId: AC-TR-WEB-ARCH-004-03
+        testRequirementIds:
+        - TEST-WEB-004
+        - TEST-WEB-005
+        - TEST-WEB-006
+        - TEST-WEB-007
+        - TEST-WEB-008
+        - TEST-WEB-009
+        - TEST-WEB-010
+        - TEST-WEB-011
+        - TEST-WEB-012
+        - TEST-WEB-013
+        - TEST-WEB-014
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: TR-WEB-QUALITY-016
+        criterionId: AC-TR-WEB-QUALITY-016-01
+        testRequirementIds:
+        - TEST-WEB-004
+        - TEST-WEB-005
+        - TEST-WEB-006
+        - TEST-WEB-007
+        - TEST-WEB-008
+        - TEST-WEB-009
+        - TEST-WEB-010
+        - TEST-WEB-011
+        - TEST-WEB-012
+        - TEST-WEB-013
+        - TEST-WEB-014
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: TR-WEB-QUALITY-016
+        criterionId: AC-TR-WEB-QUALITY-016-02
+        testRequirementIds:
+        - TEST-WEB-004
+        - TEST-WEB-005
+        - TEST-WEB-006
+        - TEST-WEB-007
+        - TEST-WEB-008
+        - TEST-WEB-009
+        - TEST-WEB-010
+        - TEST-WEB-011
+        - TEST-WEB-012
+        - TEST-WEB-013
+        - TEST-WEB-014
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: TR-WEB-QUALITY-016
+        criterionId: AC-TR-WEB-QUALITY-016-03
+        testRequirementIds:
+        - TEST-WEB-004
+        - TEST-WEB-005
+        - TEST-WEB-006
+        - TEST-WEB-007
+        - TEST-WEB-008
+        - TEST-WEB-009
+        - TEST-WEB-010
+        - TEST-WEB-011
+        - TEST-WEB-012
+        - TEST-WEB-013
+        - TEST-WEB-014
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: TR-WEB-QUALITY-016
+        criterionId: AC-TR-WEB-QUALITY-016-04
+        testRequirementIds:
+        - TEST-WEB-004
+        - TEST-WEB-005
+        - TEST-WEB-006
+        - TEST-WEB-007
+        - TEST-WEB-008
+        - TEST-WEB-009
+        - TEST-WEB-010
+        - TEST-WEB-011
+        - TEST-WEB-012
+        - TEST-WEB-013
+        - TEST-WEB-014
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-004
+        criterionId: AC-WEB-004-01
+        testRequirementIds:
+        - TEST-WEB-004
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-004
+        criterionId: AC-WEB-004-02
+        testRequirementIds:
+        - TEST-WEB-004
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-004
+        criterionId: AC-WEB-004-03
+        testRequirementIds:
+        - TEST-WEB-004
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-004
+        criterionId: AC-WEB-004-04
+        testRequirementIds:
+        - TEST-WEB-004
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-005
+        criterionId: AC-WEB-005-01
+        testRequirementIds:
+        - TEST-WEB-005
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-005
+        criterionId: AC-WEB-005-02
+        testRequirementIds:
+        - TEST-WEB-005
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-005
+        criterionId: AC-WEB-005-03
+        testRequirementIds:
+        - TEST-WEB-005
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-005
+        criterionId: AC-WEB-005-04
+        testRequirementIds:
+        - TEST-WEB-005
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-006
+        criterionId: AC-WEB-006-01
+        testRequirementIds:
+        - TEST-WEB-006
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-006
+        criterionId: AC-WEB-006-02
+        testRequirementIds:
+        - TEST-WEB-006
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-006
+        criterionId: AC-WEB-006-03
+        testRequirementIds:
+        - TEST-WEB-006
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-006
+        criterionId: AC-WEB-006-04
+        testRequirementIds:
+        - TEST-WEB-006
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-006
+        criterionId: AC-WEB-006-05
+        testRequirementIds:
+        - TEST-WEB-006
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-007
+        criterionId: AC-WEB-007-01
+        testRequirementIds:
+        - TEST-WEB-007
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-007
+        criterionId: AC-WEB-007-02
+        testRequirementIds:
+        - TEST-WEB-007
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-007
+        criterionId: AC-WEB-007-03
+        testRequirementIds:
+        - TEST-WEB-007
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-007
+        criterionId: AC-WEB-007-04
+        testRequirementIds:
+        - TEST-WEB-007
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-008
+        criterionId: AC-WEB-008-01
+        testRequirementIds:
+        - TEST-WEB-008
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-008
+        criterionId: AC-WEB-008-02
+        testRequirementIds:
+        - TEST-WEB-008
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-008
+        criterionId: AC-WEB-008-03
+        testRequirementIds:
+        - TEST-WEB-008
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-008
+        criterionId: AC-WEB-008-04
+        testRequirementIds:
+        - TEST-WEB-008
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-009
+        criterionId: AC-WEB-009-01
+        testRequirementIds:
+        - TEST-WEB-009
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-009
+        criterionId: AC-WEB-009-02
+        testRequirementIds:
+        - TEST-WEB-009
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-009
+        criterionId: AC-WEB-009-03
+        testRequirementIds:
+        - TEST-WEB-009
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-009
+        criterionId: AC-WEB-009-04
+        testRequirementIds:
+        - TEST-WEB-009
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-010
+        criterionId: AC-WEB-010-01
+        testRequirementIds:
+        - TEST-WEB-010
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-010
+        criterionId: AC-WEB-010-02
+        testRequirementIds:
+        - TEST-WEB-010
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-010
+        criterionId: AC-WEB-010-03
+        testRequirementIds:
+        - TEST-WEB-010
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-010
+        criterionId: AC-WEB-010-04
+        testRequirementIds:
+        - TEST-WEB-010
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-010
+        criterionId: AC-WEB-010-05
+        testRequirementIds:
+        - TEST-WEB-010
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-011
+        criterionId: AC-WEB-011-01
+        testRequirementIds:
+        - TEST-WEB-011
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-011
+        criterionId: AC-WEB-011-02
+        testRequirementIds:
+        - TEST-WEB-011
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-011
+        criterionId: AC-WEB-011-03
+        testRequirementIds:
+        - TEST-WEB-011
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-011
+        criterionId: AC-WEB-011-04
+        testRequirementIds:
+        - TEST-WEB-011
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-012
+        criterionId: AC-WEB-012-01
+        testRequirementIds:
+        - TEST-WEB-012
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-012
+        criterionId: AC-WEB-012-02
+        testRequirementIds:
+        - TEST-WEB-012
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-012
+        criterionId: AC-WEB-012-03
+        testRequirementIds:
+        - TEST-WEB-012
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-012
+        criterionId: AC-WEB-012-04
+        testRequirementIds:
+        - TEST-WEB-012
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-013
+        criterionId: AC-WEB-013-01
+        testRequirementIds:
+        - TEST-WEB-013
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-013
+        criterionId: AC-WEB-013-02
+        testRequirementIds:
+        - TEST-WEB-013
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-013
+        criterionId: AC-WEB-013-03
+        testRequirementIds:
+        - TEST-WEB-013
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-013
+        criterionId: AC-WEB-013-04
+        testRequirementIds:
+        - TEST-WEB-013
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-014
+        criterionId: AC-WEB-014-01
+        testRequirementIds:
+        - TEST-WEB-014
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-014
+        criterionId: AC-WEB-014-02
+        testRequirementIds:
+        - TEST-WEB-014
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-014
+        criterionId: AC-WEB-014-03
+        testRequirementIds:
+        - TEST-WEB-014
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-014
+        criterionId: AC-WEB-014-04
+        testRequirementIds:
+        - TEST-WEB-014
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-015
+        criterionId: AC-WEB-015-01
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-015
+        criterionId: AC-WEB-015-02
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-015
+        criterionId: AC-WEB-015-03
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      - requirementId: FR-WEB-015
+        criterionId: AC-WEB-015-04
+        testRequirementIds:
+        - TEST-WEB-015
+        unitTestRefs: []
+        separateValidationRefs: []
+      gateIds:
+      - slice-entry
+      sliceRef:
+        kind: todo
+        todoId: SLICE-WEBREQS-012
+    exitGateIds:
+    - phase-12-exit
+artifactDependencies:
+  artifacts:
+  - artifactId: ART-WEBREQS-CATALOG-001
+    kind: requirements
+    ownerRef:
+  - artifactId: ART-WEBREQS-ARCHITECTURE-001
+    kind: architecture
+    ownerRef: QBrain TODO SLICE-WEBREQS-012
+  - artifactId: ART-WEBREQS-C4-001
+    kind: c4-model
+    ownerRef: QBrain TODO SLICE-WEBREQS-012
+  - artifactId: ART-WEBREQS-WIREFRAMES-001
+    kind: wireframe
+    ownerRef:
+  - artifactId: ART-WEBREQS-STORYBOARD-001
+    kind: storyboard
+    ownerRef:
+  - artifactId: ART-WEBREQS-GROUPS-001
+    kind: test
+    ownerRef:
+  - artifactId: ART-WEBREQS-PACKAGE-CONFIG-001
+    kind: other
+    ownerRef:
+  - artifactId: ART-WEBREQS-LEGACY-PLAN-001
+    kind: other
+    ownerRef:
+  - artifactId: ART-WEBREQS-P00-GATES-001
+    kind: test
+    ownerRef: QBrain TODO SLICE-WEBREQS-000
+  - artifactId: ART-WEBREQS-P01-FOUNDATION-001
+    kind: code
+    ownerRef: QBrain TODO SLICE-WEBREQS-001
+  - artifactId: ART-WEBREQS-P02-SHELL-001
+    kind: code
+    ownerRef: QBrain TODO SLICE-WEBREQS-002
+  - artifactId: ART-WEBREQS-P03-CATALOG-001
+    kind: code
+    ownerRef: QBrain TODO SLICE-WEBREQS-003
+  - artifactId: ART-WEBREQS-P04-TRACE-001
+    kind: code
+    ownerRef: QBrain TODO SLICE-WEBREQS-004
+  - artifactId: ART-WEBREQS-P05-LAYERS-001
+    kind: code
+    ownerRef: QBrain TODO SLICE-WEBREQS-005
+  - artifactId: ART-WEBREQS-P06-RECOVERY-001
+    kind: code
+    ownerRef: QBrain TODO SLICE-WEBREQS-006
+  - artifactId: ART-WEBREQS-P07-DOCUMENTS-001
+    kind: code
+    ownerRef: QBrain TODO SLICE-WEBREQS-007
+  - artifactId: ART-WEBREQS-P08-USECASES-001
+    kind: code
+    ownerRef: QBrain TODO SLICE-WEBREQS-008
+  - artifactId: ART-WEBREQS-P09-DIAGRAMS-001
+    kind: code
+    ownerRef: QBrain TODO SLICE-WEBREQS-009
+  - artifactId: ART-WEBREQS-P10-AUDIT-UNAVAILABLE-001
+    kind: code
+    ownerRef: QBrain TODO SLICE-WEBREQS-010
+  - artifactId: ART-WEBREQS-P11-CROSSHOST-001
+    kind: evidence
+    ownerRef: QBrain TODO SLICE-WEBREQS-011
+  - artifactId: ART-WEBREQS-P12-HANDOFF-001
+    kind: evidence
+    ownerRef: QBrain TODO SLICE-WEBREQS-012
+  versions:
+  - artifactVersionId: WEBREQS-CATALOG-BASELINE-001
+    artifactId: ART-WEBREQS-CATALOG-001
+    sourceRef: docs/requirements/requirements-wiki-documents.zip
+    sourceKind: baseline
+    baselineRevisionOrDigest: sha256:3ec3c5281497d7b06ac669b33cb56a956af8c7370f536f34beebde533d795d8e
+    supersedesVersionId:
+  - artifactVersionId: WEBREQS-ARCHITECTURE-BASELINE-001
+    artifactId: ART-WEBREQS-ARCHITECTURE-001
+    sourceRef: docs/architecture/mcp-web/README.md
+    sourceKind: baseline
+    baselineRevisionOrDigest: sha256:7502bb1fe3a518d7def6d64d036623a795cf845b8878601fa34d2b307f501355
+    supersedesVersionId:
+  - artifactVersionId: WEBREQS-C4-BASELINE-001
+    artifactId: ART-WEBREQS-C4-001
+    sourceRef: docs/architecture/mcp-web/structurizr/workspace.dsl
+    sourceKind: baseline
+    baselineRevisionOrDigest: sha256:fe2c9d3dc6f3e0c87287d4ffd223e6ec93faa468caff66ae2435d4c33045a01a
+    supersedesVersionId:
+  - artifactVersionId: WEBREQS-WIREFRAMES-BASELINE-001
+    artifactId: ART-WEBREQS-WIREFRAMES-001
+    sourceRef: docs/wireframes/web-ui/requirements
+    sourceKind: baseline
+    baselineRevisionOrDigest: git-tree:b19315bd5fa6b2112eecb6c099950dd6628731e4
+    supersedesVersionId:
+  - artifactVersionId: WEBREQS-STORYBOARD-BASELINE-001
+    artifactId: ART-WEBREQS-STORYBOARD-001
+    sourceRef: docs/wireframes/web-ui/requirements/_manifest.md
+    sourceKind: baseline
+    baselineRevisionOrDigest: sha256:f8b7e3000db3b6054c21f9ab85c20430eb8ee545dfc04dc2f6f99264de4c4fb6
+    supersedesVersionId:
+  - artifactVersionId: WEBREQS-GROUPS-BASELINE-001
+    artifactId: ART-WEBREQS-GROUPS-001
+    sourceRef: build-requirements/requirements-phases.json
+    sourceKind: baseline
+    baselineRevisionOrDigest: sha256:72e032f450b94dafed65560062633b735d113d213a77005f4359d1085c49511e
+    supersedesVersionId:
+  - artifactVersionId: WEBREQS-PACKAGE-CONFIG-BASELINE-001
+    artifactId: ART-WEBREQS-PACKAGE-CONFIG-001
+    sourceRef: build/Build.csproj
+    sourceKind: baseline
+    baselineRevisionOrDigest: sha256:1d77c3ba319cff7baeedca24bb1ec41b718e07af1d631ae6b4a505b228a953f9
+    supersedesVersionId:
+  - artifactVersionId: WEBREQS-LEGACY-PLAN-BASELINE-001
+    artifactId: ART-WEBREQS-LEGACY-PLAN-001
+    sourceRef: docs/architecture/mcp-web/IMPLEMENTATION-PLAN-BDPV4.md
+    sourceKind: baseline
+    baselineRevisionOrDigest: sha256:c37d086e97d00fdf02d4dc8e0cc09d50c7ff55d4053927a3de1bcc259051549f
+    supersedesVersionId:
+  - artifactVersionId: WEBREQS-P00-GATES-001
+    artifactId: ART-WEBREQS-P00-GATES-001
+    sourceRef: build-requirements/Requirements.Build.csproj
+    sourceKind: slice-output
+    baselineRevisionOrDigest:
+    supersedesVersionId:
+  - artifactVersionId: WEBREQS-P01-FOUNDATION-001
+    artifactId: ART-WEBREQS-P01-FOUNDATION-001
+    sourceRef: src/McpServerManager.UI.Core/Requirements/
+    sourceKind: slice-output
+    baselineRevisionOrDigest:
+    supersedesVersionId:
+  - artifactVersionId: WEBREQS-P02-SHELL-001
+    artifactId: ART-WEBREQS-P02-SHELL-001
+    sourceRef: PHASE-WEBREQS-002 charter output (exact revision and receipt due at implementation-exit)
+    sourceKind: slice-output
+    baselineRevisionOrDigest:
+    supersedesVersionId:
+  - artifactVersionId: WEBREQS-P03-CATALOG-001
+    artifactId: ART-WEBREQS-P03-CATALOG-001
+    sourceRef: PHASE-WEBREQS-003 charter output (exact revision and receipt due at implementation-exit)
+    sourceKind: slice-output
+    baselineRevisionOrDigest:
+    supersedesVersionId:
+  - artifactVersionId: WEBREQS-P04-TRACE-001
+    artifactId: ART-WEBREQS-P04-TRACE-001
+    sourceRef: PHASE-WEBREQS-004 charter output (exact revision and receipt due at implementation-exit)
+    sourceKind: slice-output
+    baselineRevisionOrDigest:
+    supersedesVersionId:
+  - artifactVersionId: WEBREQS-P05-LAYERS-001
+    artifactId: ART-WEBREQS-P05-LAYERS-001
+    sourceRef: PHASE-WEBREQS-005 charter output (exact revision and receipt due at implementation-exit)
+    sourceKind: slice-output
+    baselineRevisionOrDigest:
+    supersedesVersionId:
+  - artifactVersionId: WEBREQS-P06-RECOVERY-001
+    artifactId: ART-WEBREQS-P06-RECOVERY-001
+    sourceRef: PHASE-WEBREQS-006 charter output (exact revision and receipt due at implementation-exit)
+    sourceKind: slice-output
+    baselineRevisionOrDigest:
+    supersedesVersionId:
+  - artifactVersionId: WEBREQS-P07-DOCUMENTS-001
+    artifactId: ART-WEBREQS-P07-DOCUMENTS-001
+    sourceRef: PHASE-WEBREQS-007 charter output (exact revision and receipt due at implementation-exit)
+    sourceKind: slice-output
+    baselineRevisionOrDigest:
+    supersedesVersionId:
+  - artifactVersionId: WEBREQS-P08-USECASES-001
+    artifactId: ART-WEBREQS-P08-USECASES-001
+    sourceRef: PHASE-WEBREQS-008 charter output (exact revision and receipt due at implementation-exit)
+    sourceKind: slice-output
+    baselineRevisionOrDigest:
+    supersedesVersionId:
+  - artifactVersionId: WEBREQS-P09-DIAGRAMS-001
+    artifactId: ART-WEBREQS-P09-DIAGRAMS-001
+    sourceRef: PHASE-WEBREQS-009 charter output (exact revision and receipt due at implementation-exit)
+    sourceKind: slice-output
+    baselineRevisionOrDigest:
+    supersedesVersionId:
+  - artifactVersionId: WEBREQS-P10-AUDIT-UNAVAILABLE-001
+    artifactId: ART-WEBREQS-P10-AUDIT-UNAVAILABLE-001
+    sourceRef: PHASE-WEBREQS-010 charter output (exact revision and receipt due at implementation-exit)
+    sourceKind: slice-output
+    baselineRevisionOrDigest:
+    supersedesVersionId:
+  - artifactVersionId: WEBREQS-P11-CROSSHOST-001
+    artifactId: ART-WEBREQS-P11-CROSSHOST-001
+    sourceRef: PHASE-WEBREQS-011 charter output (exact revision and receipt due at phase-11-exit)
+    sourceKind: slice-output
+    baselineRevisionOrDigest:
+    supersedesVersionId:
+  - artifactVersionId: WEBREQS-P12-HANDOFF-001
+    artifactId: ART-WEBREQS-P12-HANDOFF-001
+    sourceRef: PHASE-WEBREQS-012 charter output (exact revision and receipt due at phase-12-exit)
+    sourceKind: slice-output
+    baselineRevisionOrDigest:
+    supersedesVersionId:
+  - artifactVersionId: WEBREQS-C4-CLOSEOUT-001
+    artifactId: ART-WEBREQS-C4-001
+    sourceRef: docs/architecture/mcp-web/structurizr/workspace.dsl
+    sourceKind: slice-output
+    baselineRevisionOrDigest:
+    supersedesVersionId: WEBREQS-C4-BASELINE-001
+  - artifactVersionId: WEBREQS-ARCHITECTURE-CLOSEOUT-001
+    artifactId: ART-WEBREQS-ARCHITECTURE-001
+    sourceRef: docs/architecture/mcp-web/README.md
+    sourceKind: slice-output
+    baselineRevisionOrDigest:
+    supersedesVersionId: WEBREQS-ARCHITECTURE-BASELINE-001
+  edges:
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-000
+    artifactVersionId: WEBREQS-LEGACY-PLAN-BASELINE-001
+    relationship: consumes
+    gateId: slice-entry
+    purpose: Resolve the pinned charter, phase scope, and D01 through D12.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-000
+    artifactVersionId: WEBREQS-CATALOG-BASELINE-001
+    relationship: consumes
+    gateId: slice-entry
+    purpose: Reconcile scoped traceability against live canonical QBrain records and the pinned projection.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-000
+    artifactVersionId: WEBREQS-ARCHITECTURE-BASELINE-001
+    relationship: consumes
+    gateId: slice-entry
+    purpose: Use the exact architecture baseline.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-000
+    artifactVersionId: WEBREQS-C4-BASELINE-001
+    relationship: consumes
+    gateId: slice-entry
+    purpose: Use the exact C4 model and required views.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-000
+    artifactVersionId: WEBREQS-PACKAGE-CONFIG-BASELINE-001
+    relationship: consumes
+    gateId: slice-entry
+    purpose: Use the unchanged repository packaging authority.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-000
+    artifactVersionId: WEBREQS-P00-GATES-001
+    relationship: produces
+    gateId: phase-00-exit
+    purpose: Isolated Requirements NUKE project and launchers, deterministic groups, C4 tooling pin, and governance/baseline receipts. Preserve existing repository NUKE sources. The Phase 0 legacy completion and original receipts remain historical.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-001
+    artifactVersionId: WEBREQS-LEGACY-PLAN-BASELINE-001
+    relationship: consumes
+    gateId: slice-entry
+    purpose: Resolve the pinned charter, phase scope, and D01 through D12.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-001
+    artifactVersionId: WEBREQS-CATALOG-BASELINE-001
+    relationship: consumes
+    gateId: slice-entry
+    purpose: Reconcile scoped traceability against live canonical QBrain records and the pinned projection.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-001
+    artifactVersionId: WEBREQS-ARCHITECTURE-BASELINE-001
+    relationship: consumes
+    gateId: slice-entry
+    purpose: Use the exact architecture baseline.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-001
+    artifactVersionId: WEBREQS-C4-BASELINE-001
+    relationship: consumes
+    gateId: slice-entry
+    purpose: Use the exact C4 model and required views.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-001
+    artifactVersionId: WEBREQS-GROUPS-BASELINE-001
+    relationship: consumes
+    gateId: slice-entry
+    purpose: Resolve scoped and cumulative test inventory.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-001
+    artifactVersionId: WEBREQS-P00-GATES-001
+    relationship: consumes
+    gateId: mocks-validated
+    purpose: Run scoped mock validation through the isolated Requirements gates.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-001
+    artifactVersionId: WEBREQS-P01-FOUNDATION-001
+    relationship: produces
+    gateId: implementation-exit
+    purpose: Host-neutral contracts, segregated ports, CQRS and ViewModels, scoped Web and Hybrid registration and one compatibility bridge. Director is excluded. The Phase 1 legacy completion and original receipts remain historical.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-002
+    artifactVersionId: WEBREQS-LEGACY-PLAN-BASELINE-001
+    relationship: consumes
+    gateId: slice-entry
+    purpose: Resolve the pinned charter, phase scope, and D01 through D12.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-002
+    artifactVersionId: WEBREQS-CATALOG-BASELINE-001
+    relationship: consumes
+    gateId: slice-entry
+    purpose: Reconcile scoped traceability against live canonical QBrain records and the pinned projection.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-002
+    artifactVersionId: WEBREQS-ARCHITECTURE-BASELINE-001
+    relationship: consumes
+    gateId: slice-entry
+    purpose: Use the exact architecture baseline.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-002
+    artifactVersionId: WEBREQS-C4-BASELINE-001
+    relationship: consumes
+    gateId: slice-entry
+    purpose: Use the exact C4 model and required views.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-002
+    artifactVersionId: WEBREQS-GROUPS-BASELINE-001
+    relationship: consumes
+    gateId: slice-entry
+    purpose: Resolve scoped and cumulative test inventory.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-002
+    artifactVersionId: WEBREQS-P00-GATES-001
+    relationship: consumes
+    gateId: mocks-validated
+    purpose: Run scoped mock validation through the isolated Requirements gates.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-002
+    artifactVersionId: WEBREQS-WIREFRAMES-BASELINE-001
+    relationship: consumes
+    gateId: slice-entry
+    purpose: Use approved applicable SVG states and verify their trace.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-002
+    artifactVersionId: WEBREQS-STORYBOARD-BASELINE-001
+    relationship: consumes
+    gateId: slice-entry
+    purpose: Resolve the baseline storyboard scope and require frame and branch evidence at applicable readiness checks.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-002
+    artifactVersionId: WEBREQS-P01-FOUNDATION-001
+    relationship: consumes
+    gateId: execution-entry
+    purpose: Use shared contracts and scoped registrations.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-002
+    artifactVersionId: WEBREQS-P02-SHELL-001
+    relationship: produces
+    gateId: implementation-exit
+    purpose: Shared Requirements navigation and shell, workspace invalidation, QBrain-sourced overview and permission-aware operational states. Use case 10236 operational-health portion only.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-003
+    artifactVersionId: WEBREQS-LEGACY-PLAN-BASELINE-001
+    relationship: consumes
+    gateId: slice-entry
+    purpose: Resolve the pinned charter, phase scope, and D01 through D12.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-003
+    artifactVersionId: WEBREQS-CATALOG-BASELINE-001
+    relationship: consumes
+    gateId: slice-entry
+    purpose: Reconcile scoped traceability against live canonical QBrain records and the pinned projection.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-003
+    artifactVersionId: WEBREQS-GROUPS-BASELINE-001
+    relationship: consumes
+    gateId: slice-entry
+    purpose: Resolve scoped and cumulative test inventory.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-003
+    artifactVersionId: WEBREQS-P00-GATES-001
+    relationship: consumes
+    gateId: mocks-validated
+    purpose: Run scoped mock validation through the isolated Requirements gates.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-003
+    artifactVersionId: WEBREQS-WIREFRAMES-BASELINE-001
+    relationship: consumes
+    gateId: slice-entry
+    purpose: Use approved applicable SVG states and verify their trace.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-003
+    artifactVersionId: WEBREQS-STORYBOARD-BASELINE-001
+    relationship: consumes
+    gateId: slice-entry
+    purpose: Resolve the baseline storyboard scope and require frame and branch evidence at applicable readiness checks.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-003
+    artifactVersionId: WEBREQS-P01-FOUNDATION-001
+    relationship: consumes
+    gateId: execution-entry
+    purpose: Use shared contracts and scoped registrations.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-003
+    artifactVersionId: WEBREQS-P02-SHELL-001
+    relationship: consumes
+    gateId: execution-entry
+    purpose: Phase 2 supplies workspace and route context, invalidation and shared UI states.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-003
+    artifactVersionId: WEBREQS-P03-CATALOG-001
+    relationship: produces
+    gateId: implementation-exit
+    purpose: Catalog, criterion and safe Markdown editing, native CRUD/batch/delete, and QuadBrain blank-ID candidate flow with D08 collision check and operator confirmation.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-004
+    artifactVersionId: WEBREQS-LEGACY-PLAN-BASELINE-001
+    relationship: consumes
+    gateId: slice-entry
+    purpose: Resolve the pinned charter, phase scope, and D01 through D12.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-004
+    artifactVersionId: WEBREQS-CATALOG-BASELINE-001
+    relationship: consumes
+    gateId: slice-entry
+    purpose: Reconcile scoped traceability against live canonical QBrain records and the pinned projection.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-004
+    artifactVersionId: WEBREQS-GROUPS-BASELINE-001
+    relationship: consumes
+    gateId: slice-entry
+    purpose: Resolve scoped and cumulative test inventory.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-004
+    artifactVersionId: WEBREQS-P00-GATES-001
+    relationship: consumes
+    gateId: mocks-validated
+    purpose: Run scoped mock validation through the isolated Requirements gates.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-004
+    artifactVersionId: WEBREQS-WIREFRAMES-BASELINE-001
+    relationship: consumes
+    gateId: slice-entry
+    purpose: Use approved applicable SVG states and verify their trace.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-004
+    artifactVersionId: WEBREQS-STORYBOARD-BASELINE-001
+    relationship: consumes
+    gateId: slice-entry
+    purpose: Resolve the baseline storyboard scope and require frame and branch evidence at applicable readiness checks.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-004
+    artifactVersionId: WEBREQS-P01-FOUNDATION-001
+    relationship: consumes
+    gateId: execution-entry
+    purpose: Use shared contracts and scoped registrations.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-004
+    artifactVersionId: WEBREQS-P03-CATALOG-001
+    relationship: consumes
+    gateId: execution-entry
+    purpose: Phase 3 supplies catalog/detail navigation and criteria evidence paths used by the matrix. Existing QBrain Realizes and diagram data provide coverage inputs independently of the Phase 8 and 9 UI.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-004
+    artifactVersionId: WEBREQS-P04-TRACE-001
+    relationship: produces
+    gateId: implementation-exit
+    purpose: Traceability and coverage matrix, stable navigation/filter context, and supported QBrain mapping and Realizes gap repair with authoritative refresh.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-005
+    artifactVersionId: WEBREQS-LEGACY-PLAN-BASELINE-001
+    relationship: consumes
+    gateId: slice-entry
+    purpose: Resolve the pinned charter, phase scope, and D01 through D12.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-005
+    artifactVersionId: WEBREQS-CATALOG-BASELINE-001
+    relationship: consumes
+    gateId: slice-entry
+    purpose: Reconcile scoped traceability against live canonical QBrain records and the pinned projection.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-005
+    artifactVersionId: WEBREQS-GROUPS-BASELINE-001
+    relationship: consumes
+    gateId: slice-entry
+    purpose: Resolve scoped and cumulative test inventory.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-005
+    artifactVersionId: WEBREQS-P00-GATES-001
+    relationship: consumes
+    gateId: mocks-validated
+    purpose: Run scoped mock validation through the isolated Requirements gates.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-005
+    artifactVersionId: WEBREQS-WIREFRAMES-BASELINE-001
+    relationship: consumes
+    gateId: slice-entry
+    purpose: Use approved applicable SVG states and verify their trace.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-005
+    artifactVersionId: WEBREQS-STORYBOARD-BASELINE-001
+    relationship: consumes
+    gateId: slice-entry
+    purpose: Resolve the baseline storyboard scope and require frame and branch evidence at applicable readiness checks.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-005
+    artifactVersionId: WEBREQS-P01-FOUNDATION-001
+    relationship: consumes
+    gateId: execution-entry
+    purpose: Use shared contracts and scoped registrations.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-005
+    artifactVersionId: WEBREQS-P03-CATALOG-001
+    relationship: consumes
+    gateId: execution-entry
+    purpose: Phase 3 supplies the requirement editor that must share Phase 5 layer selectors and validate scope keys under AC-WEB-009-03.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-005
+    artifactVersionId: WEBREQS-P05-LAYERS-001
+    relationship: produces
+    gateId: implementation-exit
+    purpose: Layer list/create/update, immutable keys and order, workspace current-layer selection, requirement-editor scope validation and effective-set inspection.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-006
+    artifactVersionId: WEBREQS-LEGACY-PLAN-BASELINE-001
+    relationship: consumes
+    gateId: slice-entry
+    purpose: Resolve the pinned charter, phase scope, and D01 through D12.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-006
+    artifactVersionId: WEBREQS-CATALOG-BASELINE-001
+    relationship: consumes
+    gateId: slice-entry
+    purpose: Reconcile scoped traceability against live canonical QBrain records and the pinned projection.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-006
+    artifactVersionId: WEBREQS-GROUPS-BASELINE-001
+    relationship: consumes
+    gateId: slice-entry
+    purpose: Resolve scoped and cumulative test inventory.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-006
+    artifactVersionId: WEBREQS-P00-GATES-001
+    relationship: consumes
+    gateId: mocks-validated
+    purpose: Run scoped mock validation through the isolated Requirements gates.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-006
+    artifactVersionId: WEBREQS-WIREFRAMES-BASELINE-001
+    relationship: consumes
+    gateId: slice-entry
+    purpose: Use approved applicable SVG states and verify their trace.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-006
+    artifactVersionId: WEBREQS-STORYBOARD-BASELINE-001
+    relationship: consumes
+    gateId: slice-entry
+    purpose: Resolve the baseline storyboard scope and require frame and branch evidence at applicable readiness checks.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-006
+    artifactVersionId: WEBREQS-P01-FOUNDATION-001
+    relationship: consumes
+    gateId: execution-entry
+    purpose: Use shared contracts and scoped registrations.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-006
+    artifactVersionId: WEBREQS-P03-CATALOG-001
+    relationship: consumes
+    gateId: execution-entry
+    purpose: Phase 3 supplies the routine catalog editor linked by the recovery UI under AC-WEB-010-01. Phase 5 UI is outside this dependency because recovery excludes scope fields under AC-WEB-010-05.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-006
+    artifactVersionId: WEBREQS-P06-RECOVERY-001
+    relationship: produces
+    gateId: implementation-exit
+    purpose: Exceptional recovery payload editing for supported fields, exact hash and idempotency key, reviewed dry run, atomic apply, replay, conflict and run lookup.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-007
+    artifactVersionId: WEBREQS-LEGACY-PLAN-BASELINE-001
+    relationship: consumes
+    gateId: slice-entry
+    purpose: Resolve the pinned charter, phase scope, and D01 through D12.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-007
+    artifactVersionId: WEBREQS-CATALOG-BASELINE-001
+    relationship: consumes
+    gateId: slice-entry
+    purpose: Reconcile scoped traceability against live canonical QBrain records and the pinned projection.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-007
+    artifactVersionId: WEBREQS-GROUPS-BASELINE-001
+    relationship: consumes
+    gateId: slice-entry
+    purpose: Resolve scoped and cumulative test inventory.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-007
+    artifactVersionId: WEBREQS-P00-GATES-001
+    relationship: consumes
+    gateId: mocks-validated
+    purpose: Run scoped mock validation through the isolated Requirements gates.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-007
+    artifactVersionId: WEBREQS-WIREFRAMES-BASELINE-001
+    relationship: consumes
+    gateId: slice-entry
+    purpose: Use approved applicable SVG states and verify their trace.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-007
+    artifactVersionId: WEBREQS-STORYBOARD-BASELINE-001
+    relationship: consumes
+    gateId: slice-entry
+    purpose: Resolve the baseline storyboard scope and require frame and branch evidence at applicable readiness checks.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-007
+    artifactVersionId: WEBREQS-P01-FOUNDATION-001
+    relationship: consumes
+    gateId: execution-entry
+    purpose: Use shared contracts and scoped registrations.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-007
+    artifactVersionId: WEBREQS-P02-SHELL-001
+    relationship: consumes
+    gateId: execution-entry
+    purpose: Phase 2 supplies workspace context and routing. The common direct-mutation boundary comes from Phase 1. Documents do not need Phase 6 recovery UI.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-007
+    artifactVersionId: WEBREQS-P07-DOCUMENTS-001
+    relationship: produces
+    gateId: implementation-exit
+    purpose: Requirements Markdown/wiki ingest with direct-apply confirmation and typed results, plus response-native content or export metadata generation under D04.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-008
+    artifactVersionId: WEBREQS-LEGACY-PLAN-BASELINE-001
+    relationship: consumes
+    gateId: slice-entry
+    purpose: Resolve the pinned charter, phase scope, and D01 through D12.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-008
+    artifactVersionId: WEBREQS-CATALOG-BASELINE-001
+    relationship: consumes
+    gateId: slice-entry
+    purpose: Reconcile scoped traceability against live canonical QBrain records and the pinned projection.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-008
+    artifactVersionId: WEBREQS-GROUPS-BASELINE-001
+    relationship: consumes
+    gateId: slice-entry
+    purpose: Resolve scoped and cumulative test inventory.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-008
+    artifactVersionId: WEBREQS-P00-GATES-001
+    relationship: consumes
+    gateId: mocks-validated
+    purpose: Run scoped mock validation through the isolated Requirements gates.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-008
+    artifactVersionId: WEBREQS-WIREFRAMES-BASELINE-001
+    relationship: consumes
+    gateId: slice-entry
+    purpose: Use approved applicable SVG states and verify their trace.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-008
+    artifactVersionId: WEBREQS-STORYBOARD-BASELINE-001
+    relationship: consumes
+    gateId: slice-entry
+    purpose: Resolve the baseline storyboard scope and require frame and branch evidence at applicable readiness checks.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-008
+    artifactVersionId: WEBREQS-P01-FOUNDATION-001
+    relationship: consumes
+    gateId: execution-entry
+    purpose: Use shared contracts and scoped registrations.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-008
+    artifactVersionId: WEBREQS-P02-SHELL-001
+    relationship: consumes
+    gateId: execution-entry
+    purpose: Phase 2 supplies workspace context and routes. Use Phase 1 use-case contracts and native QBrain Realizes and coverage APIs independently of the Phase 4 matrix UI.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-008
+    artifactVersionId: WEBREQS-P08-USECASES-001
+    relationship: produces
+    gateId: implementation-exit
+    purpose: Use-case aggregates, actors, flows, steps, lifecycle, products, Realizes links and QBrain coverage.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-009
+    artifactVersionId: WEBREQS-LEGACY-PLAN-BASELINE-001
+    relationship: consumes
+    gateId: slice-entry
+    purpose: Resolve the pinned charter, phase scope, and D01 through D12.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-009
+    artifactVersionId: WEBREQS-CATALOG-BASELINE-001
+    relationship: consumes
+    gateId: slice-entry
+    purpose: Reconcile scoped traceability against live canonical QBrain records and the pinned projection.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-009
+    artifactVersionId: WEBREQS-GROUPS-BASELINE-001
+    relationship: consumes
+    gateId: slice-entry
+    purpose: Resolve scoped and cumulative test inventory.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-009
+    artifactVersionId: WEBREQS-P00-GATES-001
+    relationship: consumes
+    gateId: mocks-validated
+    purpose: Run scoped mock validation through the isolated Requirements gates.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-009
+    artifactVersionId: WEBREQS-WIREFRAMES-BASELINE-001
+    relationship: consumes
+    gateId: slice-entry
+    purpose: Use approved applicable SVG states and verify their trace.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-009
+    artifactVersionId: WEBREQS-STORYBOARD-BASELINE-001
+    relationship: consumes
+    gateId: slice-entry
+    purpose: Resolve the baseline storyboard scope and require frame and branch evidence at applicable readiness checks.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-009
+    artifactVersionId: WEBREQS-P01-FOUNDATION-001
+    relationship: consumes
+    gateId: execution-entry
+    purpose: Use shared contracts and scoped registrations.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-009
+    artifactVersionId: WEBREQS-P08-USECASES-001
+    relationship: consumes
+    gateId: execution-entry
+    purpose: Phase 8 supplies persisted use-case identity, aggregate scope, ordered flows and steps.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-009
+    artifactVersionId: WEBREQS-P09-DIAGRAMS-001
+    relationship: produces
+    gateId: implementation-exit
+    purpose: Persisted schema-v1 graph editing and Mermaid, PlantUML and sequence rendering. Preserve QBrain-owned graph staleness and unsaved protection.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-010
+    artifactVersionId: WEBREQS-LEGACY-PLAN-BASELINE-001
+    relationship: consumes
+    gateId: slice-entry
+    purpose: Resolve the pinned charter, phase scope, and D01 through D12.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-010
+    artifactVersionId: WEBREQS-CATALOG-BASELINE-001
+    relationship: consumes
+    gateId: slice-entry
+    purpose: Reconcile scoped traceability against live canonical QBrain records and the pinned projection.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-010
+    artifactVersionId: WEBREQS-GROUPS-BASELINE-001
+    relationship: consumes
+    gateId: slice-entry
+    purpose: Resolve scoped and cumulative test inventory.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-010
+    artifactVersionId: WEBREQS-P00-GATES-001
+    relationship: consumes
+    gateId: mocks-validated
+    purpose: Run scoped mock validation through the isolated Requirements gates.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-010
+    artifactVersionId: WEBREQS-WIREFRAMES-BASELINE-001
+    relationship: consumes
+    gateId: slice-entry
+    purpose: Use approved applicable SVG states and verify their trace.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-010
+    artifactVersionId: WEBREQS-STORYBOARD-BASELINE-001
+    relationship: consumes
+    gateId: slice-entry
+    purpose: Resolve the baseline storyboard scope and require frame and branch evidence at applicable readiness checks.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-010
+    artifactVersionId: WEBREQS-P01-FOUNDATION-001
+    relationship: consumes
+    gateId: execution-entry
+    purpose: Use shared contracts and scoped registrations.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-010
+    artifactVersionId: WEBREQS-P02-SHELL-001
+    relationship: consumes
+    gateId: execution-entry
+    purpose: Phase 2 supplies the shared workspace shell and unavailable state. D03 independently blocks live audit and its correlation work.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-010
+    artifactVersionId: WEBREQS-P10-AUDIT-UNAVAILABLE-001
+    relationship: produces
+    gateId: implementation-exit
+    purpose: Explicit authoritative-unavailable audit behavior under D03. Live query, paging, retention, authorization, redaction and correlation stay blocked until the approved QBrain contract exists.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-011
+    artifactVersionId: WEBREQS-LEGACY-PLAN-BASELINE-001
+    relationship: consumes
+    gateId: slice-entry
+    purpose: Resolve the pinned charter, phase scope, and D01 through D12.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-011
+    artifactVersionId: WEBREQS-CATALOG-BASELINE-001
+    relationship: consumes
+    gateId: slice-entry
+    purpose: Reconcile scoped traceability against live canonical QBrain records and the pinned projection.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-011
+    artifactVersionId: WEBREQS-ARCHITECTURE-BASELINE-001
+    relationship: consumes
+    gateId: slice-entry
+    purpose: Use the exact architecture baseline.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-011
+    artifactVersionId: WEBREQS-C4-BASELINE-001
+    relationship: consumes
+    gateId: slice-entry
+    purpose: Use the exact C4 model and required views.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-011
+    artifactVersionId: WEBREQS-PACKAGE-CONFIG-BASELINE-001
+    relationship: consumes
+    gateId: slice-entry
+    purpose: Use the unchanged repository packaging authority.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-011
+    artifactVersionId: WEBREQS-GROUPS-BASELINE-001
+    relationship: consumes
+    gateId: slice-entry
+    purpose: Resolve scoped and cumulative test inventory.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-011
+    artifactVersionId: WEBREQS-P00-GATES-001
+    relationship: consumes
+    gateId: mocks-validated
+    purpose: Run scoped mock validation through the isolated Requirements gates.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-011
+    artifactVersionId: WEBREQS-WIREFRAMES-BASELINE-001
+    relationship: consumes
+    gateId: slice-entry
+    purpose: Use approved applicable SVG states and verify their trace.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-011
+    artifactVersionId: WEBREQS-STORYBOARD-BASELINE-001
+    relationship: consumes
+    gateId: slice-entry
+    purpose: Resolve the baseline storyboard scope and require frame and branch evidence at applicable readiness checks.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-011
+    artifactVersionId: WEBREQS-P01-FOUNDATION-001
+    relationship: consumes
+    gateId: execution-entry
+    purpose: Use shared contracts and scoped registrations.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-011
+    artifactVersionId: WEBREQS-P02-SHELL-001
+    relationship: consumes
+    gateId: execution-entry
+    purpose: Consume production-bound feature behavior for both host lanes.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-011
+    artifactVersionId: WEBREQS-P03-CATALOG-001
+    relationship: consumes
+    gateId: execution-entry
+    purpose: Consume production-bound feature behavior for both host lanes.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-011
+    artifactVersionId: WEBREQS-P04-TRACE-001
+    relationship: consumes
+    gateId: execution-entry
+    purpose: Consume production-bound feature behavior for both host lanes.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-011
+    artifactVersionId: WEBREQS-P05-LAYERS-001
+    relationship: consumes
+    gateId: execution-entry
+    purpose: Consume production-bound feature behavior for both host lanes.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-011
+    artifactVersionId: WEBREQS-P06-RECOVERY-001
+    relationship: consumes
+    gateId: execution-entry
+    purpose: Consume production-bound feature behavior for both host lanes.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-011
+    artifactVersionId: WEBREQS-P07-DOCUMENTS-001
+    relationship: consumes
+    gateId: execution-entry
+    purpose: Consume production-bound feature behavior for both host lanes.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-011
+    artifactVersionId: WEBREQS-P08-USECASES-001
+    relationship: consumes
+    gateId: execution-entry
+    purpose: Consume production-bound feature behavior for both host lanes.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-011
+    artifactVersionId: WEBREQS-P09-DIAGRAMS-001
+    relationship: consumes
+    gateId: execution-entry
+    purpose: Consume production-bound feature behavior for both host lanes.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-011
+    artifactVersionId: WEBREQS-P10-AUDIT-UNAVAILABLE-001
+    relationship: consumes
+    gateId: execution-entry
+    purpose: Consume production-bound feature behavior for both host lanes.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-011
+    artifactVersionId: WEBREQS-P11-CROSSHOST-001
+    relationship: produces
+    gateId: phase-11-exit
+    purpose: Web and Hybrid scoped registration and journeys, aiUnit and accessibility, Windows Hybrid and Linux Web packaged smoke. Host-specific wiring only as allowed by the charter. Retain D03 scope.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-012
+    artifactVersionId: WEBREQS-LEGACY-PLAN-BASELINE-001
+    relationship: consumes
+    gateId: slice-entry
+    purpose: Resolve the pinned charter, phase scope, and D01 through D12.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-012
+    artifactVersionId: WEBREQS-CATALOG-BASELINE-001
+    relationship: consumes
+    gateId: phase-12-exit
+    purpose: Reconcile scoped traceability against live canonical QBrain records and the pinned projection.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-012
+    artifactVersionId: WEBREQS-ARCHITECTURE-BASELINE-001
+    relationship: consumes
+    gateId: phase-12-exit
+    purpose: Use the exact architecture baseline.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-012
+    artifactVersionId: WEBREQS-C4-BASELINE-001
+    relationship: consumes
+    gateId: phase-12-exit
+    purpose: Use the exact C4 model and required views.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-012
+    artifactVersionId: WEBREQS-PACKAGE-CONFIG-BASELINE-001
+    relationship: consumes
+    gateId: phase-12-exit
+    purpose: Use the unchanged repository packaging authority.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-012
+    artifactVersionId: WEBREQS-WIREFRAMES-BASELINE-001
+    relationship: consumes
+    gateId: phase-12-exit
+    purpose: Use approved applicable SVG states and verify their trace.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-012
+    artifactVersionId: WEBREQS-STORYBOARD-BASELINE-001
+    relationship: consumes
+    gateId: phase-12-exit
+    purpose: Resolve the baseline storyboard scope and require frame and branch evidence at applicable readiness checks.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-012
+    artifactVersionId: WEBREQS-P11-CROSSHOST-001
+    relationship: consumes
+    gateId: phase-12-exit
+    purpose: Phase 11 supplies cross-host and packaged-smoke evidence for the exact candidate. Prior receipts remain required. The existing repository targets retain local packaging authority.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-012
+    artifactVersionId: WEBREQS-P12-HANDOFF-001
+    relationship: produces
+    gateId: phase-12-exit
+    purpose: Verification and closeout only. Reconcile trace and current-state C4, docs, existing local package verification, rollback and operator handoff. Return behavioral defects to the owning slice. Release requires separate authorization.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-012
+    artifactVersionId: WEBREQS-C4-CLOSEOUT-001
+    relationship: produces
+    gateId: phase-12-exit
+    purpose: Verification and closeout only. Reconcile trace and current-state C4, docs, existing local package verification, rollback and operator handoff. Return behavioral defects to the owning slice. Release requires separate authorization.
+  - sliceRef:
+      kind: todo
+      todoId: SLICE-WEBREQS-012
+    artifactVersionId: WEBREQS-ARCHITECTURE-CLOSEOUT-001
+    relationship: produces
+    gateId: phase-12-exit
+    purpose: Verification and closeout only. Reconcile trace and current-state C4, docs, existing local package verification, rollback and operator handoff. Return behavioral defects to the owning slice. Release requires separate authorization.
+  rules:
+  - Give every plan artifact one canonical artifactId. Register relevant requirements snapshots, architecture, design, code, tests, packages and evidence when they are plan artifacts; do not register unrelated repository files.
+  - Map every material slice input and output, including reused artifacts. Every version resolves to its one canonical artifact, and supersession can only connect versions of that same artifact.
+  - Resolve IDs and gate applicability. Every slice-output version has exactly one producer; any number of slices can consume that version. Baseline versions have no slice producer.
+  - To update an artifact, consume the prior version and produce a distinct version with supersedesVersionId. A reference to an old version never silently moves to a replacement.
+  - Treat producer gate to consumer gate as the precedence edge. Verify availability before use; reject missing sources, cycles, impossible ordering, or consumption before the producer gate passes. If a gate produces a candidate consumed within that same gate for validation, it is that gate’s local work, not an input marked available beforehand.
+  - Map each input to the earliest gate that actually uses it. Verify design/mock inputs at slice-entry or before use during mocks; do not move a required pre-code input to execution-entry to evade the check.
+  - For required slice outputs, derive the producer from the registered version and its unique produces edge. When that producer is a native group and its consumer a legacy TODO, enforce both artifact evidence and native group completion at execution-entry, even if the artifact was available earlier for design.
+  - Check correspondence with QBrain TODO or Task Group prerequisites for cross-slice ordering. Legacy TODO dependency lists cannot represent a group UUID. Apply the derived cross-kind gate and verify its receipts; do not create mirror TODOs or a separate task graph.
+  - On change, follow reverse consumers and affected outputs transitively. Record impacted slices, gates and receipts; revalidate affected work and preserve unrelated valid evidence.
+gates:
+- id: c4-model-exit
+  level: plan
+  kind: stage-exit
+  requires: []
+  checkRefs:
+  - docs/architecture/mcp-web/structurizr/workspace.dsl
+  - docs/architecture/mcp-web/README.md
+  evidenceRef: docs/receipts/migration/PLAN-WEBREQS-001/structurizr-view-review.md
+  pass:
+  - Create or update the versioned Structurizr DSL model before plan approval. Reference the authoritative model; do not redraw it in the plan.
+  - Provide explicitly keyed System Context and Container views for systems in scope, and Component views for affected containers whose internals change.
+  - Record why a deeper view is not applicable where relevant. Add dynamic, deployment, or code views when needed; this gate never requires a deployed artifact.
+  - Trace impacted FR/TR and slices to stable model element identifiers or view keys. Review boundaries, responsibilities, dependencies and consistency with approved requirements and design decisions.
+  - Run Structurizr validate on the exact workspace DSL using the recorded tool version (validate -workspace <workspace.dsl>). Attach its output and review the rendered required views from that revision.
+- id: ui-artifacts-exit
+  level: plan
+  kind: stage-exit
+  appliesWhen: intent.uiImpact == changes-ui
+  requires: []
+  checkRefs:
+  - docs/wireframes/web-ui/requirements/_manifest.md
+  - docs/plans/PLAN-WEBREQS-001.migration-ledger.md#ui-design-trace
+  evidenceRef: docs/receipts/migration/PLAN-WEBREQS-001/assetreview-storyboard-validation.json
+  pass:
+  - Resolve versioned use-case IDs for the new or changed flows. Cover actors, goals, preconditions, main path, applicable alternatives and failures, and outcomes. Link owning FR and AC IDs.
+  - Provide renderable SVG wireframes for each affected screen and relevant state. Reuse the same SVG paths across flows where layout and state match.
+  - 'Author explicit AssetReview sequences in _manifest.md using Sequence: or Storyboard: headings, with stable storyboard IDs, stable frame IDs for traceable steps, and manifest-relative SVG paths. Use listed order for simple sequences; use Next, labeled Branch, and labeled Loop where the workflow calls for them.'
+  - Verify each referenced SVG exists and renders. Open the manifest in AssetReview; walk each required path, branch, and loop exit in review or simulation. No missing frames, invalid targets, or unreachable frames; AssetReview silently skips missing paths in simple sequences, so check existence separately.
+  - Trace use-case steps and branch outcomes to stable storyboard/frame IDs, their wireframes, and the affected slice. Every in-scope UI flow and relevant state is accounted for. Record the reviewed revisions and path-walk results.
+- id: plan-ready
+  level: plan
+  kind: stage-exit
+  requires:
+  - c4-model-exit
+  requiresWhen:
+  - gateId: ui-artifacts-exit
+    when: intent.uiImpact == changes-ui
+  checkRefs: []
+  evidenceRef:
+  pass:
+  - Confirm the human problem, scope, ownership, risks, and viability/value.
+  - Resolve UI applicability explicitly. No UI work is exempt by omission; for no UI impact, record the reason.
+  - Resolve contradictory requirements and architecture in their owning artifacts.
+  - Resolve all scope, contract, slice, acceptance trace and gate references.
+  - Verify canonical identity and uniqueness for artifacts, phases and slices. Resolve every phase to its inline default or explicit slices, never both. Match each effective slice to one phase and one exact QBrain TODO or native Task Group. Resolve each group in the plan workspace under its umbrella TODO; reject duplicate definitions, cross-plan or cross-workspace groups, orphan references, aliases, placeholders, and unresolved references.
+  - 'Validate the artifact-to-slice mapping: outputs have an owner, required inputs become available before use, and no dependency contradicts the QBrain work order.'
+  - Verify every slice that implements behavior or consumes an input at execution-entry lists the implementation gate chain in its own gateIds. Do not omit implementation-exit to bypass the check; confirm any verification-only scope.
+  - Confirm applicable QBrain TODO, Task Group and Task prerequisites are resolvable and acyclic.
+  - Complete self-review and review the assembled plan against the modeled architecture before requesting human approval.
+- id: authorized-to-start
+  level: plan
+  kind: approval
+  requires:
+  - plan-ready
+  checkRefs: []
+  evidenceRef:
+  pass:
+  - The accountable human approved this immutable plan revision and scope.
+  - No implementation under this plan begins without that approval.
+- id: slice-entry
+  level: slice
+  kind: entry
+  requires:
+  - authorized-to-start
+  checkRefs: []
+  evidenceRef:
+  pass:
+  - Verify workspace identity, applicable revisions, design and mock inputs due at this gate, intended behavior, unit test scope and ownership.
+  - Allow Planning, design and mock work when its required inputs are available, even if execution-only TODO, Task or Group prerequisites are unfinished.
+  - If a design or mock input itself is missing or its required producer gate is not evidenced for the exact version, block only the affected work until that input is valid.
+- id: mocks-validated
+  level: slice
+  kind: stage-exit
+  requires:
+  - slice-entry
+  checkRefs:
+  - docs/architecture/mcp-web/IMPLEMENTATION-PLAN-BDPV4.md:90-114
+  evidenceRef:
+  pass:
+  - Map every in-scope implementation AC to unit-test evidence.
+  - 'Before production code, run the AC-mapped contract unit suite against an independent, test-owned fake: zero failures and zero skips.'
+  - Supply deliberately incorrect responses or interactions. The same assertions must reject the wrong fake for the intended reason, not a setup error. Capture that negative control without making the passing mock suite fail.
+  - Preserve separately identifiable mock-run and negative-control receipts, including suite, command, scope, counts and rejection, bound to the current contract, inputs, harness and relevant baseline.
+  - Never mock away the behavior under assertion or substitute deployed checks for unit evidence.
+- id: execution-entry
+  level: slice
+  kind: entry
+  requires:
+  - mocks-validated
+  checkRefs: []
+  evidenceRef:
+  pass:
+  - Before implementation, verify current pre-code evidence, the exact inputs due for execution and applicable completed execution prerequisites. For native Tasks, recheck the group design/mock barrier and native prerequisites at Ready -> Started.
+  - For a TODO-backed consumer, resolve each required native producer through the consumed version and its produces edge. Verify both the exact artifact version and revision/digest in its producer receipt and the same group's Completed state with its current final independent HV AGREE at the applicable 98/98-or-higher floor. Neither artifact publication nor member or slice Success alone is sufficient.
+  - If group HV is only pending, allow early TODO-backed execution only under a current, explicit, human-approved exception for the exact producer group, consumer TODO, artifact revision and permitted limited actions. Otherwise block on pending, failed, stale, missing or unverified group evidence.
+  - Before any early handoff, record the exception and verify its approval, owner, allowed actions, evidence and expiry. Stop affected work and invalidate dependent evidence on failed HV, scope or input change, or expiry. No exception overrides native QBrain prerequisites or waives phase completion.
+- id: implementation-exit
+  level: slice
+  kind: stage-exit
+  requires:
+  - execution-entry
+  checkRefs:
+  - build-requirements/RequirementsGatePlanner.cs
+  - build-requirements/requirements-phases.json
+  - docs/architecture/mcp-web/IMPLEMENTATION-PLAN-BDPV4.md:90-137
+  evidenceRef:
+  pass:
+  - Bind the same cases, inputs and assertions to the real implementation; run the required current and prior unit suites on the final candidate.
+  - Required targeted and cumulative unit groups have zero failures and zero skips. The full repository unit scope has zero failures and exactly the six identities, each skipped once with the exact approved reason under D11. Every other skip, missing approved skip, re-enabled test or duplicate fails the gate.
+  - A missing execution or a weakened test cannot satisfy the gate.
+  - Apply criterion-specific evidence. Services or CQRS handlers may establish acceptance when the complete criterion is proven. UI evidence is required wherever the criterion assigns behavior to the UI.
+  - Enforce the project coverage and isolation rules linked in checkRefs.
+- id: phase-exit
+  level: phase
+  kind: stage-exit
+  requires:
+  - implementation-exit
+  checkRefs:
+  - docs/architecture/mcp-web/IMPLEMENTATION-PLAN-BDPV4.md:71-137
+  evidenceRef:
+  pass:
+  - All effective slices in this phase have passed their exits, including the inline default when used.
+  - Every native group in the phase is verified Completed with a current passing receipt from its final independent group HV Task. Early handoff cannot satisfy or waive this check.
+  - Check the combined deliverables against the phase objective, risk and scope; complete the independent phase review separately.
+- id: validation-exit
+  level: phase
+  kind: stage-exit
+  requires:
+  - phase-exit
+  checkRefs: []
+  evidenceRef:
+  pass:
+  - All applicable slice gates have passed; run planned integration and human checks separately from unit coverage.
+  - Verify validation results against the exact applicable requirements, acceptance criteria, and candidate revision.
+- id: release-exit
+  level: release
+  kind: stage-exit
+  appliesWhen: The ship boundary is release.
+  requires:
+  - validation-exit
+  checkRefs: []
+  evidenceRef:
+  pass:
+  - Verify the package, environment, rollout, rollback, go/no-go and handoff evidence.
+  - Record release separately from implementation and validation; never backfill unit evidence with deployment results.
+- id: phase-00-exit
+  level: phase
+  kind: stage-exit
+  requires:
+  - implementation-exit
+  checkRefs:
+  - docs/architecture/mcp-web/IMPLEMENTATION-PLAN-BDPV4.md:158-224
+  - build-requirements/requirements-phases.json#Requirements.P0.Gates
+  evidenceRef:
+  pass:
+  - Verify current and prior selected groups and full-unit regression under D11.
+  - Verify phase-specific tests, coverage, configuration, traceability, architecture, integration and deliverables. Obtain the separate independent phase HV and native group completion when applicable.
+  - Verify secondary NUKE isolation, launchers, agreed decisions and repository baseline. Preserve the historical receipts with their dated denominators.
+- id: phase-01-exit
+  level: phase
+  kind: stage-exit
+  requires:
+  - implementation-exit
+  checkRefs:
+  - docs/architecture/mcp-web/IMPLEMENTATION-PLAN-BDPV4.md:225-291
+  - build-requirements/requirements-phases.json#Requirements.P1.Foundation
+  evidenceRef:
+  pass:
+  - Verify current and prior selected groups and full-unit regression under D11.
+  - Verify phase-specific tests, coverage, configuration, traceability, architecture, integration and deliverables. Obtain the separate independent phase HV and native group completion when applicable.
+- id: phase-02-exit
+  level: phase
+  kind: stage-exit
+  requires:
+  - implementation-exit
+  checkRefs:
+  - docs/architecture/mcp-web/IMPLEMENTATION-PLAN-BDPV4.md:292-329
+  - build-requirements/requirements-phases.json#Requirements.P2.Shell
+  evidenceRef:
+  pass:
+  - Verify current and prior selected groups and full-unit regression under D11.
+  - Verify phase-specific tests, coverage, configuration, traceability, architecture, integration and deliverables. Obtain the separate independent phase HV and native group completion when applicable.
+- id: phase-03-exit
+  level: phase
+  kind: stage-exit
+  requires:
+  - implementation-exit
+  checkRefs:
+  - docs/architecture/mcp-web/IMPLEMENTATION-PLAN-BDPV4.md:330-370
+  - build-requirements/requirements-phases.json#Requirements.P3.Catalog
+  evidenceRef:
+  pass:
+  - Verify current and prior selected groups and full-unit regression under D11.
+  - Verify phase-specific tests, coverage, configuration, traceability, architecture, integration and deliverables. Obtain the separate independent phase HV and native group completion when applicable.
+- id: phase-04-exit
+  level: phase
+  kind: stage-exit
+  requires:
+  - implementation-exit
+  checkRefs:
+  - docs/architecture/mcp-web/IMPLEMENTATION-PLAN-BDPV4.md:371-406
+  - build-requirements/requirements-phases.json#Requirements.P4.Traceability
+  evidenceRef:
+  pass:
+  - Verify current and prior selected groups and full-unit regression under D11.
+  - Verify phase-specific tests, coverage, configuration, traceability, architecture, integration and deliverables. Obtain the separate independent phase HV and native group completion when applicable.
+- id: phase-05-exit
+  level: phase
+  kind: stage-exit
+  requires:
+  - implementation-exit
+  checkRefs:
+  - docs/architecture/mcp-web/IMPLEMENTATION-PLAN-BDPV4.md:407-442
+  - build-requirements/requirements-phases.json#Requirements.P5.Layers
+  evidenceRef:
+  pass:
+  - Verify current and prior selected groups and full-unit regression under D11.
+  - Verify phase-specific tests, coverage, configuration, traceability, architecture, integration and deliverables. Obtain the separate independent phase HV and native group completion when applicable.
+- id: phase-06-exit
+  level: phase
+  kind: stage-exit
+  requires:
+  - implementation-exit
+  checkRefs:
+  - docs/architecture/mcp-web/IMPLEMENTATION-PLAN-BDPV4.md:443-479
+  - build-requirements/requirements-phases.json#Requirements.P6.Recovery
+  evidenceRef:
+  pass:
+  - Verify current and prior selected groups and full-unit regression under D11.
+  - Verify phase-specific tests, coverage, configuration, traceability, architecture, integration and deliverables. Obtain the separate independent phase HV and native group completion when applicable.
+- id: phase-07-exit
+  level: phase
+  kind: stage-exit
+  requires:
+  - implementation-exit
+  checkRefs:
+  - docs/architecture/mcp-web/IMPLEMENTATION-PLAN-BDPV4.md:480-516
+  - build-requirements/requirements-phases.json#Requirements.P7.Documents
+  evidenceRef:
+  pass:
+  - Verify current and prior selected groups and full-unit regression under D11.
+  - Verify phase-specific tests, coverage, configuration, traceability, architecture, integration and deliverables. Obtain the separate independent phase HV and native group completion when applicable.
+- id: phase-08-exit
+  level: phase
+  kind: stage-exit
+  requires:
+  - implementation-exit
+  checkRefs:
+  - docs/architecture/mcp-web/IMPLEMENTATION-PLAN-BDPV4.md:517-553
+  - build-requirements/requirements-phases.json#Requirements.P8.UseCases
+  evidenceRef:
+  pass:
+  - Verify current and prior selected groups and full-unit regression under D11.
+  - Verify phase-specific tests, coverage, configuration, traceability, architecture, integration and deliverables. Obtain the separate independent phase HV and native group completion when applicable.
+- id: phase-09-exit
+  level: phase
+  kind: stage-exit
+  requires:
+  - implementation-exit
+  checkRefs:
+  - docs/architecture/mcp-web/IMPLEMENTATION-PLAN-BDPV4.md:554-589
+  - build-requirements/requirements-phases.json#Requirements.P9.Diagrams
+  evidenceRef:
+  pass:
+  - Verify current and prior selected groups and full-unit regression under D11.
+  - Verify phase-specific tests, coverage, configuration, traceability, architecture, integration and deliverables. Obtain the separate independent phase HV and native group completion when applicable.
+- id: phase-10-exit
+  level: phase
+  kind: stage-exit
+  requires:
+  - implementation-exit
+  checkRefs:
+  - docs/architecture/mcp-web/IMPLEMENTATION-PLAN-BDPV4.md:590-631
+  - build-requirements/requirements-phases.json#Requirements.P10.Audit
+  evidenceRef:
+  pass:
+  - Verify current and prior selected groups and full-unit regression under D11.
+  - Verify phase-specific tests, coverage, configuration, traceability, architecture, integration and deliverables. Obtain the separate independent phase HV and native group completion when applicable.
+- id: phase-11-exit
+  level: phase
+  kind: stage-exit
+  requires:
+  - implementation-exit
+  checkRefs:
+  - docs/architecture/mcp-web/IMPLEMENTATION-PLAN-BDPV4.md:632-667
+  - build-requirements/requirements-phases.json#Requirements.P11.CrossHost
+  evidenceRef:
+  pass:
+  - Verify current and prior selected groups and full-unit regression under D11.
+  - Verify phase-specific tests, coverage, configuration, traceability, architecture, integration and deliverables. Obtain the separate independent phase HV and native group completion when applicable.
+  - Validate QBrain and QuadBrain against the configured package, shared scoped registration, end-to-end bUnit, aiUnit and accessibility for all approved assets, Windows Hybrid and Linux Web packaged smoke.
+- id: phase-12-exit
+  level: phase
+  kind: stage-exit
+  requires:
+  - phase-11-exit
+  - slice-entry
+  checkRefs:
+  - docs/architecture/mcp-web/IMPLEMENTATION-PLAN-BDPV4.md:668-704
+  - build-requirements/requirements-phases.json#Requirements.P12.Closure
+  evidenceRef:
+  pass:
+  - Validate combined traceability, current-state C4, XML documentation, configuration, full unit under D11, applicable integration, approved UI evidence and existing repository package target without modifying it.
+  - Obtain independent closeout HV. Verify all applicable prior phase receipts and native group completion. Preserve the previous package, the audit block and the local handoff. Return product gaps to the owning phase and leave any release for separately authorized operator action.
+reviewPolicy:
+  requiredAt: every-applicable-stage-exit
+  reviewerMustBeIndependentOfImplementer: true
+  additionalPolicyRefs:
+  - MCP Global MEMORY-HV-100
+  - docs/architecture/mcp-web/IMPLEMENTATION-PLAN-BDPV4.md:138-155#D09
+  reviewerConfigurationRef: D09 cross-machine routing. Future Codex launches use GPT-6.2-SOL at High per live Global MEMORY-HV-100. Resolve any conflict with native final-HV agent/model-family independence before assigning that Task.
+  receiptFormat: jsonl
+  exitGate:
+    verdict: AGREE
+    scoreScaleMaximum: 100
+    accuracyMinimum: 98
+    completenessMinimum: 98
+    failCountMaximum: 0
+    unknownCountMaximum: 0
+    missingRequiredClaimsMaximum: 0
+  reviewAgainst: Exact applicable request, policy, requirements, ACs, stage output and evidence; not a summary alone.
+  applicationRules:
+  - Every declared stage and phase exit, including Phase 0 or other added stages, uses this rule. A phase-wide exit needs review of that phase as a whole, not just a set of slice receipts.
+  - Run independent HV after the stage's underlying checks pass and before advancing. Human approval and entry checks are separate decisions, not substitutes for stage HV.
+  - Store a stage-scoped receipt tied to the exact candidate and evidence. Do not reuse another stage's receipt as proof.
+  - If the verdict, either score, claim coverage, or evidence fails the gate, record findings, correct the work, and rerun HV. No progression without a current passing receipt.
+  - The pre-code mock stage must earn its own HV pass without requiring final or deployed artifacts. A release stage not in scope is not an exit to validate.
+  - Supply final-candidate unit TRX for all repository unit projects plus applicable integration TRX. The reviewer consumes supplied evidence and performs no build or test invocation. Record overall and applicable task verdicts, regression findings and the requirements matrix. Retain paired request/response JSONL and the complete verdict in the MCP review turn.
+evidence:
+  requiredReceiptFields:
+  - workspaceId
+  - planId
+  - planRevision
+  - todoId
+  - turnRef
+  - gateId
+  - policyAndRequirementRevisions
+  - relevantSourceCommitsOrArtifactDigests
+  - checkOrCommand
+  - executedScope
+  - resultAndCounts
+  - timestampUtc
+  - outputRef
+  whenApplicableReceiptFields:
+  - canonicalPhaseId
+  - sliceRef
+  - nativeTaskIdAndDefinitionVersion
+  - taskGroupAssignmentOrAttemptRef
+  - artifactIdAndVersionIdPairs
+  - reviewerIdentityModelAndEffort
+  - exactReviewRequestRef
+  - claimOutcomes
+  - reviewScoresAndVerdict
+  freshnessRules:
+  - Evaluate each gate against its relevant inputs, not merely the newest commit.
+  - Preserve both pre-code receipts across expected production changes. Rerun the affected suite and negative control if its requirements, contract, task definition or harness changes.
+  - Final regression and review evidence must cover the actual final candidate.
+  - Missing, stale, mismatched or inconclusive evidence blocks the affected gate; preserve unaffected slices.
+  confidentiality: Keep secrets out of plan, evidence and published projections.
+qbrain:
+  bootstrap: Use the trusted workspace bootstrap and supported helpers or REPL.
+  trustFailure: Use BDPv4 local fallback for safe context work. Do not claim durable state or advance a QBrain-controlled gate.
+  firstTurnBinding:
+    planFile: Resolve from metadata.planFile.
+    todoId: Bind the actual slice TODO for TODO-backed work, or the umbrella TODO for plan-level and native group work. Attribute native work to the actual Task/turn through supported tools.
+  persistence: Append evidence, decisions and blockers to the active turn when they occur. Verify durable acknowledgement or read back the exact record.
+  resume:
+  - Load exact approved plan, policy, requirements and architecture revisions.
+  - Resolve the active TODO or Task Group/Task, predecessors, turn and last valid gate receipt.
+  - Continue from the next unfinished step, not the last chat summary.
+  enforcement: JSON Schema checks shape; verify IDs, membership, prerequisites, current evidence and actual tool support separately against trusted workspace records. The toolkit adds no QBrain endpoint.
+  taskWorkflow:
+    architectureRef: https://github.com/sharpninja/McpServer/blob/ea337d4994040ad14f6c7428164fdc685cdfec51/docs/architecture/Task-Workflow-Architecture.md#3511-groupimplementationbarrierpolicy
+    implementationBarrier:
+    - Design and mock-test work may proceed in parallel while members are Planning, including in later groups once the required design/mock inputs are available. Execution prerequisites do not gate that work. This work is not a Started attempt.
+    - Start no implementation until every member has current, reviewed design evidence and all applicable contract mock suites and negative controls are verified. Verification-only tasks need reviewed pass criteria and evidence inputs, not a mock run.
+    - Recheck explicit Task and Group execution prerequisites at Ready -> Started, after the design/mock barrier. Record current definition versions and evidence references in QBrain.
+    groupCompletionHv:
+    - Require exactly one final HV Task, last by group ordinal, with explicit dependencies on every other member. Those members may independently satisfy their acceptance gates and reach Success before the final HV Task starts. Do not make them wait for that verdict.
+    - Use a reviewer from a different agent and model family than every member-attempt author, per the governing contract. Review the exact member evidence; require independent AGREE with both accuracy/correctness and completeness at least 98 (or the configured higher floor). Preserve the independent request, response and verdict receipts.
+    - A group is Completed only after its final HV Task reaches Success. A failed verdict blocks dependent work; use audited correction Tasks for frozen successful work. Apply execution-entry to TODO-backed consumers of native output and require verified native group completion at phase-exit; retain separate slice, stage and phase reviews.
+    parallelDispatch:
+    - Dispatch only independently runnable Task Groups with satisfied prerequisites. Keep at most one Started Task per Group and one active assignment per Group. A plan setting cannot change that sequencing contract.
+    - Before dispatch, assign one integration owner for each shared project file, package pin or generated build file. Separate concurrent worktrees, output paths and disposable fixtures; check combined disk needs. Run at most one Nuke invocation per worktree.
+    - Log collisions and reruns in the group record. Lead each Task update with the last verified checkpoint, revision, host, receipt and next unmet acceptance criterion. Use those records to decide whether parallel dispatch continues in the next group.
+risks:
+- The D03 external audit dependency leaves live paging, retention, authorization, correlation and redaction blocked.
+- The migration ledger records exact-revision C4 validation, operator UI approval and headless graph path coverage. AssetReview opened the manifest and the pinned upstream graph code simulated the required paths.
+- All 13 provisioned slice TODOs are open. Historical Phase 0 and Phase 1 completion evidence is retained at its recorded revision and awaits reconciliation for the new TODO execution graph.
+openDecisions:
+- Record verified owner references and an immutable candidate before plan-ready HV.
+- Reconcile the historical Phase 0/1 receipts to scope and obtain exact current-revision evidence only at authorized gates.
+- Keep later phase authorization with the operator. Resolve the D03 audit contract before any live-audit feature authorization.
+exceptions:
+- id: D11
+  summary: Permanent six-test Copilot skip exception in every phase full-unit gate.
+  ownerRef: Payton Byrd
+  affectedScopeRefs:
+  - implementation-exit
+  - full repository unit suite
+  approvalRef: MCP req-20261126T194945Z-copilot-permanent
+  limits: Keep the six Copilot tests skipped and otherwise untouched. Exactly one skipped result per named identity, reason Copilot tests are disabled. Zero failures or other skips. Targeted and cumulative groups require zero skips.
+  expiresAt: Permanent
+  evidenceRef: build-requirements/RequirementsGatePlanner.cs#PermanentlySkippedCopilotTests
+transition:
+  artifactRef:
+  environmentReadinessRefs: []
+  migrationRef:
+  rollbackRef: docs/architecture/mcp-web/IMPLEMENTATION-PLAN-BDPV4.md:705-713
+  goNoGoRef:
+  postDeployVerificationRefs: []
+  operationalHandoffRef: docs/architecture/mcp-web/IMPLEMENTATION-PLAN-BDPV4.md:668-704 (local package verification and operator handoff; release requires separate authorization)
+changeControl:
+- Change requirements and architecture in their authoritative records.
+- Update the Structurizr model when architecture changes; regenerate affected views and rerun the affected gates and HV.
+- When UI scope, flow or layout changes, update affected use-case, wireframe and storyboard sources and rerun the UI artifacts gate and affected downstream gates.
+- Use artifactDependencies to identify direct and transitive impacts before changing an approved reference; invalidate only evidence tied to affected inputs.
+- Get renewed approval for material baseline or scope changes.
+- Preserve superseded receipts for audit, never as current proof.
+completionTracking:
+  authority: qbrain
+  recordQueryRef: QBrain umbrella TODO PLAN-WEBREQS-001 and the 13 verified slice TODO IDs in delivery.phases. Read live completion at the exact IDs.
+  snapshot:
+  rules:
+  - Derive progress from QBrain TODOs or native Task Groups and verified gate outcomes. Include snapshot time and exact plan revision; never write back from a projection.
+  - A verified completion needs current matching receipt IDs. A blocked or failed record identifies the blocker, and a not-applicable result gives its rationale.
+  - Do not infer phase or plan completion from a checklist. Verify constituent slices, applicable gates and required independent HV; track release separately.
+  - Mark affected claims stale when relevant inputs change. Preserve historic receipts; do not carry a verified result to a new baseline by default.
+receiptTracking:
+  authority: qbrain-and-versioned-evidence
+  indexRef:
+  records: []
+  rules:
+  - Reuse the authoritative receipt ID, or allocate a stable workspace-qualified reference if the source has no ID. Never fabricate a missing receipt.
+  - Resolve each referenced receipt to its original QBrain turn or immutable evidence record. Verify scope, relevant revisions, artifacts, outcome and freshness.
+  - Keep failed, stale, and superseded receipts for audit, but only current matching passes support verified completion. Check independent AGREE and both scores at every applicable stage exit.
+  - Do not store report bodies or secrets in the plan. Verify the receipt payload against evidence.requiredReceiptFields and any applicable review fields.
+completion:
+- All required slices and applicable gates passed on their valid baselines.
+- Only exclude unresolved scope with recorded approval.
+- Do not mark the umbrella TODO done while required slices or gates are open.
+- Report implementation verified, validation verified and released separately.
+- Only the phase or phases explicitly named by the operator may start. Keep D03-dependent work blocked until authorized scope is settled.
+architectureTailoring:
+  qbrainCqrs:
+    appliesWhen: The approved architecture uses QBrain CQRS.
+    rule: One application unit of work maps to one command/query and handler. A delivery slice may group multiple units.
+    detail: Link to versioned request, response, error and endpoint contracts, and required activity/sequence diagrams. Define shared rules once.
+references:
+  qbrainWorkspacePolicy: https://github.com/sharpninja/McpServer/blob/main/AGENTS.md
+  qbrainTodoSchema: https://github.com/sharpninja/McpServer/blob/main/docs/context/todo-schema.md
+  qbrainSessionLogSchema: https://github.com/sharpninja/McpServer/blob/main/docs/context/session-log-schema.md
+  qbrainArchitecturePrecedent: https://github.com/sharpninja/McpServer/blob/main/docs/architecture/SessionTurn-Review-AgentContext-Architecture.md
+  qbrainPlanPrecedent: https://github.com/sharpninja/McpServer/blob/main/docs/plans/PLAN-SESSIONTURN-SESSIONREVIEW-001.md
+  assetReviewStoryboardFormat:
+    uri: https://github.com/sharpninja/AssetReview/blob/main/README.md#storyboard-sequences
+    readmeBlobSha: 75ef6a606f2ca9ad162dab96fd858842933a1f22
+  c4Model: https://c4model.com/diagrams
+  structurizrDsl: https://docs.structurizr.com/dsl/language
+  structurizrValidate: https://docs.structurizr.com/validate
+  rupPlanning: https://public.dhe.ibm.com/software/rational/web/whitepapers/2003/tp151.pdf
+  projectManagementPlan16326: https://standards.ieee.org/ieee/16326/6769/
+  lifeCycleDocuments15289: https://www.iso.org/standard/74909.html
+  lifeCycleProcesses12207: https://www.iso.org/standard/90219.html

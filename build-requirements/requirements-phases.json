@@ -1,0 +1,260 @@
+{
+  "schemaVersion": 2,
+  "canonicalProjection": "build-requirements/canonical-requirements.json",
+  "groups": [
+    {
+      "phase": 0,
+      "name": "Requirements.P0.Gates",
+      "includes": ["Requirements.P0.Gates"],
+      "requirements": ["TR-WEB-ARCH-004", "TR-WEB-QUALITY-016", "TEST-WEB-015"],
+      "useCases": [],
+      "coveragePolicy": {
+        "status": "not-applicable",
+        "reason": "Phase 0 changes gate infrastructure and serialization safety only; it touches no Requirements handler, adapter, or ViewModel. Executable gate behavior and all failure branches are required instead."
+      },
+      "testProjects": [
+        "tests/McpServerManager.UI.Core.Tests/McpServerManager.UI.Core.Tests.csproj",
+        "tests/McpServerManager.Web.Tests/McpServerManager.Web.Tests.csproj"
+      ]
+    },
+    {
+      "phase": 1,
+      "name": "Requirements.P1.Foundation",
+      "includes": ["Requirements.P0.Gates", "Requirements.P1.Foundation"],
+      "requirements": ["FR-WEB-004", "FR-WEB-005", "FR-WEB-006", "FR-WEB-007", "FR-WEB-008", "FR-WEB-009", "FR-WEB-010", "FR-WEB-011", "FR-WEB-012", "FR-WEB-013", "FR-WEB-014", "FR-WEB-015", "TR-WEB-ARCH-004", "TR-WEB-QUALITY-016", "TEST-WEB-004", "TEST-WEB-005", "TEST-WEB-006", "TEST-WEB-007", "TEST-WEB-008", "TEST-WEB-009", "TEST-WEB-010", "TEST-WEB-011", "TEST-WEB-012", "TEST-WEB-013", "TEST-WEB-014", "TEST-WEB-015"],
+      "useCases": ["10230", "10231", "10232", "10233", "10234", "10235", "10236"],
+      "foundationCriteria": [
+        "AC-TEST-WEB-004-02", "AC-TEST-WEB-015-02", "AC-TR-WEB-ARCH-004-01", "AC-TR-WEB-ARCH-004-02", "AC-TR-WEB-ARCH-004-03",
+        "AC-TR-WEB-QUALITY-016-02", "AC-TR-WEB-QUALITY-016-03", "AC-WEB-004-02", "AC-WEB-004-04", "AC-WEB-005-01",
+        "AC-WEB-005-02", "AC-WEB-005-03", "AC-WEB-006-02", "AC-WEB-006-03", "AC-WEB-006-05",
+        "AC-WEB-007-01", "AC-WEB-007-03", "AC-WEB-007-04", "AC-WEB-008-01", "AC-WEB-008-02",
+        "AC-WEB-008-03", "AC-WEB-009-01", "AC-WEB-009-02", "AC-WEB-009-04", "AC-WEB-010-02",
+        "AC-WEB-010-03", "AC-WEB-010-04", "AC-WEB-010-05", "AC-WEB-011-01", "AC-WEB-011-02",
+        "AC-WEB-011-03", "AC-WEB-011-04", "AC-WEB-012-01", "AC-WEB-012-02", "AC-WEB-012-03",
+        "AC-WEB-012-04", "AC-WEB-013-01", "AC-WEB-013-03", "AC-WEB-013-04", "AC-WEB-014-01",
+        "AC-WEB-014-02", "AC-WEB-014-04", "AC-WEB-015-01", "AC-WEB-015-02", "AC-WEB-015-03"
+      ],
+      "evidence": [
+        { "test": "McpServerManager.UI.Core.Tests.Requirements.RequirementContractRoundTripTests.Detail_RoundTripsNativeFields", "covers": ["FR-WEB-005", "FR-WEB-007", "TEST-WEB-005", "TEST-WEB-007", "AC-WEB-005-02", "AC-WEB-007-01", "AC-WEB-007-04", "10230"] },
+        { "test": "McpServerManager.UI.Core.Tests.Requirements.RequirementContractRoundTripTests.CapabilityResult_PreservesNativeVariant", "covers": ["AC-WEB-013-01"] },
+        { "test": "McpServerManager.UI.Core.Tests.Requirements.RequirementContractRoundTripTests.AuthorityPayload_UseCasePreservesNativeSpecialRequirementsAndExtensionPoints", "covers": ["FR-WEB-012", "AC-WEB-012-02", "10235"] },
+        { "test": "McpServerManager.UI.Core.Tests.Requirements.RequirementContractRoundTripTests.FailureContract_PreservesKindAndDiagnosticsWithoutRefresh", "covers": ["FR-WEB-015", "AC-WEB-015-01"] },
+        { "test": "McpServerManager.UI.Core.Tests.Requirements.RequirementsMessageShapeTests.CapabilityMessages_AreTypedAndContainWorkspaceScope", "covers": ["TR-WEB-ARCH-004", "AC-TR-WEB-ARCH-004-01"] },
+        { "test": "McpServerManager.UI.Core.Tests.Requirements.RequirementsHandlerSuccessTests.Catalog_RoutesEachOperationWithExpectedScopeAndRefresh", "covers": ["FR-WEB-005", "FR-WEB-007", "AC-WEB-005-01", "AC-WEB-005-03", "AC-WEB-007-03"] },
+        { "test": "McpServerManager.UI.Core.Tests.Requirements.RequirementsHandlerSuccessTests.IdentifierCandidate_ValidatesBeforeCheckingCollision", "covers": ["FR-WEB-006", "TEST-WEB-006", "AC-WEB-006-02"] },
+        { "test": "McpServerManager.UI.Core.Tests.Requirements.RequirementsHandlerSuccessTests.IdentifierCandidate_UsesCanonicalKindGrammar", "covers": ["AC-WEB-006-03"] },
+        { "test": "McpServerManager.UI.Core.Tests.Requirements.RequirementsHandlerSuccessTests.IdentifierCandidate_CancelledAfterGenerationDoesNotLookupOrReturnCandidate", "covers": ["AC-WEB-006-05"] },
+        { "test": "McpServerManager.UI.Core.Tests.Requirements.RequirementsHandlerSuccessTests.Traceability_RoutesEachOperationWithExpectedScopeAndRefresh", "covers": ["FR-WEB-004", "FR-WEB-008", "TEST-WEB-008", "AC-WEB-004-02", "AC-WEB-008-01", "AC-WEB-008-03", "10231"] },
+        { "test": "McpServerManager.UI.Core.Tests.Requirements.RequirementsHandlerSuccessTests.Traceability_MappingAndRealizesPreserveFailure", "covers": ["AC-WEB-008-03"] },
+        { "test": "McpServerManager.UI.Core.Tests.Requirements.RequirementsHandlerSuccessTests.Layer_RoutesEachOperationWithExpectedScopeAndRefresh", "covers": ["FR-WEB-009", "TEST-WEB-009", "AC-WEB-009-01", "AC-WEB-009-02", "AC-WEB-009-04", "10232"] },
+        { "test": "McpServerManager.UI.Core.Tests.Requirements.RequirementsHandlerSuccessTests.Recovery_RoutesEachOperationWithExpectedScopeAndRefresh", "covers": ["FR-WEB-010", "TEST-WEB-010", "AC-WEB-010-02", "AC-WEB-010-03", "AC-WEB-010-04", "AC-WEB-010-05", "10233"] },
+        { "test": "McpServerManager.UI.Core.Tests.Requirements.RequirementsHandlerSuccessTests.Recovery_RejectsMissingReviewedHashBeforePort", "covers": ["AC-WEB-010-03"] },
+        { "test": "McpServerManager.UI.Core.Tests.Requirements.RequirementsHandlerSuccessTests.Recovery_SameKeyConflictHasNoRefresh", "covers": ["AC-WEB-010-04"] },
+        { "test": "McpServerManager.UI.Core.Tests.Requirements.RequirementsHandlerSuccessTests.Document_RoutesEachOperationWithExpectedScopeAndRefresh", "covers": ["FR-WEB-011", "TEST-WEB-011", "AC-WEB-011-01", "AC-WEB-011-02", "AC-WEB-011-03", "AC-WEB-011-04", "10234"] },
+        { "test": "McpServerManager.UI.Core.Tests.Requirements.RequirementsHandlerSuccessTests.Document_RejectsUnconfirmedIngestBeforePort", "covers": ["AC-WEB-011-01"] },
+        { "test": "McpServerManager.UI.Core.Tests.Requirements.RequirementsHandlerSuccessTests.Document_IngestPreservesAuthorityErrors", "covers": ["AC-WEB-011-02"] },
+        { "test": "McpServerManager.UI.Core.Tests.Requirements.RequirementsHandlerSuccessTests.Document_IgnoredOnlyIngestDoesNotRequestRefresh", "covers": ["AC-WEB-011-02"] },
+        { "test": "McpServerManager.UI.Core.Tests.Requirements.RequirementsHandlerSuccessTests.UseCase_RoutesEachOperationWithExpectedScopeAndRefresh", "covers": ["FR-WEB-013", "TEST-WEB-012", "TEST-WEB-013", "AC-WEB-008-03", "AC-WEB-012-01", "AC-WEB-012-03", "AC-WEB-012-04", "AC-WEB-013-03", "AC-WEB-013-04"] },
+        { "test": "McpServerManager.UI.Core.Tests.Requirements.RequirementsHandlerSuccessTests.UseCase_GraphAndDiagramFailuresPreserveTypedStateWithoutRefresh", "covers": ["AC-WEB-013-04"] },
+        { "test": "McpServerManager.UI.Core.Tests.Requirements.RequirementsHandlerSuccessTests.Audit_RoutesEachOperationWithExpectedScopeAndRefresh", "covers": ["FR-WEB-014", "TEST-WEB-014", "AC-WEB-014-01", "AC-WEB-014-02", "10236"] },
+        { "test": "McpServerManager.UI.Core.Tests.Requirements.RequirementsViewModelDispatchTests.WorkspaceReselection_IgnoresOldCompletionAndRetainsSafeFilter", "covers": ["TEST-WEB-004", "AC-WEB-008-02"] },
+        { "test": "McpServerManager.UI.Core.Tests.Requirements.RequirementsViewModelDispatchTests.WorkspaceChange_CaseOnly_ClearsDraftCursorAndRejectsOldCompletion", "covers": ["AC-WEB-004-04", "AC-TEST-WEB-004-02", "AC-TR-WEB-ARCH-004-02"] },
+        { "test": "McpServerManager.UI.Core.Tests.Requirements.RequirementsViewModelDispatchTests.CatalogState_PreservesOnlyMatchingScopeOnCancelledRetry", "covers": ["AC-WEB-004-04", "AC-WEB-015-03"] },
+        { "test": "McpServerManager.Web.Tests.RequirementsFoundationHostTests.SharedHostGraph_DisconnectedCatalogReturnsTypedDisconnected", "covers": ["TEST-WEB-015", "AC-WEB-015-01", "AC-WEB-015-03", "AC-WEB-014-04"] },
+        { "test": "McpServerManager.Web.Tests.RequirementsFoundationHostTests.SharedHostGraph_EnforcesWorkspaceAndRole", "covers": ["TR-WEB-ARCH-004", "AC-TR-WEB-ARCH-004-03", "AC-WEB-015-02"] },
+        { "test": "McpServerManager.Web.Tests.RequirementsFoundationHostTests.SharedHostGraph_TwoScopesKeepIndependentSelectionAndAuthorization", "covers": ["AC-TR-WEB-ARCH-004-03", "AC-WEB-015-02"] },
+        { "test": "McpServerManager.UI.Core.Tests.Architecture.RequirementsBoundaryTests.RequirementsGraph_UnboundCapabilitiesNeverReportSuccess", "covers": ["TR-WEB-ARCH-004", "AC-TR-WEB-ARCH-004-03"] },
+        { "test": "McpServerManager.Web.Tests.BuildGates.RequirementsBuildGateTests.FullTestGate_RequiresExactPermanentCopilotSkips", "covers": ["TR-WEB-QUALITY-016", "AC-TR-WEB-QUALITY-016-03"] }
+      ],
+      "artifactEvidence": {
+        "AC-TEST-WEB-015-02": "CumulativeCoverage",
+        "AC-TR-WEB-QUALITY-016-02": "BdpChronology"
+      },
+      "coverageTypes": [
+        { "name": "McpServerManager.UI.Core.Requirements.RequirementCatalogHandlers", "path": "src/McpServerManager.UI.Core/Requirements/RequirementHandlers.cs" },
+        { "name": "McpServerManager.UI.Core.Requirements.RequirementTraceabilityHandlers", "path": "src/McpServerManager.UI.Core/Requirements/RequirementHandlers.cs" },
+        { "name": "McpServerManager.UI.Core.Requirements.RequirementLayerHandlers", "path": "src/McpServerManager.UI.Core/Requirements/RequirementHandlers.cs" },
+        { "name": "McpServerManager.UI.Core.Requirements.RequirementRecoveryHandlers", "path": "src/McpServerManager.UI.Core/Requirements/RequirementHandlers.cs" },
+        { "name": "McpServerManager.UI.Core.Requirements.RequirementDocumentHandlers", "path": "src/McpServerManager.UI.Core/Requirements/RequirementHandlers.cs" },
+        { "name": "McpServerManager.UI.Core.Requirements.RequirementUseCaseHandlers", "path": "src/McpServerManager.UI.Core/Requirements/RequirementHandlers.cs" },
+        { "name": "McpServerManager.UI.Core.Requirements.RequirementAuditHandlers", "path": "src/McpServerManager.UI.Core/Requirements/RequirementHandlers.cs" },
+        { "name": "McpServerManager.UI.Core.Requirements.RequirementIdentifierHandler", "path": "src/McpServerManager.UI.Core/Requirements/RequirementIdentifierHandler.cs" },
+        { "name": "McpServerManager.UI.Core.Requirements.RequirementOperations", "path": "src/McpServerManager.UI.Core/Requirements/RequirementOperations.cs" },
+        { "name": "McpServerManager.UI.Core.Requirements.UnboundRequirementCapabilities", "path": "src/McpServerManager.UI.Core/Requirements/UnboundRequirementCapabilities.cs" },
+        { "name": "McpServerManager.UI.Core.ViewModels.RequirementsWorkspaceViewModel", "path": "src/McpServerManager.UI.Core/ViewModels/RequirementsWorkspaceViewModel.cs" },
+        { "name": "McpServerManager.UI.Core.ViewModels.WorkspaceContextViewModel", "path": "src/McpServerManager.UI.Core/ViewModels/WorkspaceContextViewModel.cs" },
+        { "name": "McpServerManager.Web.Authorization.WebRequirementAuthorization", "path": "src/McpServerManager.Web/Authorization/WebRequirementAuthorization.cs" }
+      ],
+      "testProjects": [
+        "tests/McpServerManager.UI.Core.Tests/McpServerManager.UI.Core.Tests.csproj",
+        "tests/McpServerManager.Web.Tests/McpServerManager.Web.Tests.csproj"
+      ]
+    },
+    {
+      "phase": 2,
+      "name": "Requirements.P2.Shell",
+      "includes": ["Requirements.P0.Gates", "Requirements.P1.Foundation", "Requirements.P2.Shell"],
+      "requirements": ["FR-WEB-004", "FR-WEB-015", "TR-WEB-SHELL-004", "TR-WEB-OPS-015", "TEST-WEB-004", "TEST-WEB-015"],
+      "useCases": ["10236"],
+      "testProjects": [
+        "tests/McpServerManager.UI.Core.Tests/McpServerManager.UI.Core.Tests.csproj",
+        "tests/McpServerManager.Web.Tests/McpServerManager.Web.Tests.csproj"
+      ]
+    },
+    {
+      "phase": 3,
+      "name": "Requirements.P3.Catalog",
+      "includes": ["Requirements.P0.Gates", "Requirements.P1.Foundation", "Requirements.P2.Shell", "Requirements.P3.Catalog"],
+      "requirements": ["FR-WEB-005", "FR-WEB-006", "FR-WEB-007", "FR-WEB-015", "TR-WEB-CATALOG-005", "TR-WEB-ID-006", "TR-WEB-CRITERIA-007", "TEST-WEB-005", "TEST-WEB-006", "TEST-WEB-007", "TEST-WEB-015"],
+      "useCases": ["10230"],
+      "testProjects": [
+        "tests/McpServerManager.UI.Core.Tests/McpServerManager.UI.Core.Tests.csproj",
+        "tests/McpServerManager.Web.Tests/McpServerManager.Web.Tests.csproj"
+      ]
+    },
+    {
+      "phase": 4,
+      "name": "Requirements.P4.Traceability",
+      "includes": ["Requirements.P0.Gates", "Requirements.P1.Foundation", "Requirements.P2.Shell", "Requirements.P3.Catalog", "Requirements.P4.Traceability"],
+      "requirements": ["FR-WEB-008", "FR-WEB-015", "TR-WEB-TRACE-008", "TR-WEB-OPS-015", "TEST-WEB-008", "TEST-WEB-015"],
+      "useCases": ["10231"],
+      "testProjects": [
+        "tests/McpServerManager.UI.Core.Tests/McpServerManager.UI.Core.Tests.csproj",
+        "tests/McpServerManager.Web.Tests/McpServerManager.Web.Tests.csproj"
+      ]
+    },
+    {
+      "phase": 5,
+      "name": "Requirements.P5.Layers",
+      "includes": ["Requirements.P0.Gates", "Requirements.P1.Foundation", "Requirements.P2.Shell", "Requirements.P3.Catalog", "Requirements.P4.Traceability", "Requirements.P5.Layers"],
+      "requirements": ["FR-WEB-009", "FR-WEB-015", "TR-WEB-LAYER-009", "TR-WEB-OPS-015", "TEST-WEB-009", "TEST-WEB-015"],
+      "useCases": ["10232"],
+      "testProjects": [
+        "tests/McpServerManager.UI.Core.Tests/McpServerManager.UI.Core.Tests.csproj",
+        "tests/McpServerManager.Web.Tests/McpServerManager.Web.Tests.csproj"
+      ]
+    },
+    {
+      "phase": 6,
+      "name": "Requirements.P6.Recovery",
+      "includes": ["Requirements.P0.Gates", "Requirements.P1.Foundation", "Requirements.P2.Shell", "Requirements.P3.Catalog", "Requirements.P4.Traceability", "Requirements.P5.Layers", "Requirements.P6.Recovery"],
+      "requirements": ["FR-WEB-010", "FR-WEB-015", "TR-WEB-RECOVERY-010", "TR-WEB-OPS-015", "TEST-WEB-010", "TEST-WEB-015"],
+      "useCases": ["10233"],
+      "testProjects": [
+        "tests/McpServerManager.UI.Core.Tests/McpServerManager.UI.Core.Tests.csproj",
+        "tests/McpServerManager.Web.Tests/McpServerManager.Web.Tests.csproj"
+      ]
+    },
+    {
+      "phase": 7,
+      "name": "Requirements.P7.Documents",
+      "includes": ["Requirements.P0.Gates", "Requirements.P1.Foundation", "Requirements.P2.Shell", "Requirements.P3.Catalog", "Requirements.P4.Traceability", "Requirements.P5.Layers", "Requirements.P6.Recovery", "Requirements.P7.Documents"],
+      "requirements": ["FR-WEB-011", "FR-WEB-015", "TR-WEB-DOCS-011", "TR-WEB-OPS-015", "TEST-WEB-011", "TEST-WEB-015"],
+      "useCases": ["10234"],
+      "testProjects": [
+        "tests/McpServerManager.UI.Core.Tests/McpServerManager.UI.Core.Tests.csproj",
+        "tests/McpServerManager.Web.Tests/McpServerManager.Web.Tests.csproj"
+      ]
+    },
+    {
+      "phase": 8,
+      "name": "Requirements.P8.UseCases",
+      "includes": ["Requirements.P0.Gates", "Requirements.P1.Foundation", "Requirements.P2.Shell", "Requirements.P3.Catalog", "Requirements.P4.Traceability", "Requirements.P5.Layers", "Requirements.P6.Recovery", "Requirements.P7.Documents", "Requirements.P8.UseCases"],
+      "requirements": ["FR-WEB-012", "FR-WEB-015", "TR-WEB-USECASE-012", "TR-WEB-OPS-015", "TEST-WEB-012", "TEST-WEB-015"],
+      "useCases": ["10235"],
+      "testProjects": [
+        "tests/McpServerManager.UI.Core.Tests/McpServerManager.UI.Core.Tests.csproj",
+        "tests/McpServerManager.Web.Tests/McpServerManager.Web.Tests.csproj"
+      ]
+    },
+    {
+      "phase": 9,
+      "name": "Requirements.P9.Diagrams",
+      "includes": ["Requirements.P0.Gates", "Requirements.P1.Foundation", "Requirements.P2.Shell", "Requirements.P3.Catalog", "Requirements.P4.Traceability", "Requirements.P5.Layers", "Requirements.P6.Recovery", "Requirements.P7.Documents", "Requirements.P8.UseCases", "Requirements.P9.Diagrams"],
+      "requirements": ["FR-WEB-013", "FR-WEB-015", "TR-WEB-DIAGRAM-013", "TR-WEB-OPS-015", "TEST-WEB-013", "TEST-WEB-015"],
+      "useCases": ["10235"],
+      "testProjects": [
+        "tests/McpServerManager.UI.Core.Tests/McpServerManager.UI.Core.Tests.csproj",
+        "tests/McpServerManager.Web.Tests/McpServerManager.Web.Tests.csproj"
+      ]
+    },
+    {
+      "phase": 10,
+      "name": "Requirements.P10.Audit",
+      "includes": ["Requirements.P0.Gates", "Requirements.P1.Foundation", "Requirements.P2.Shell", "Requirements.P3.Catalog", "Requirements.P4.Traceability", "Requirements.P5.Layers", "Requirements.P6.Recovery", "Requirements.P7.Documents", "Requirements.P8.UseCases", "Requirements.P9.Diagrams", "Requirements.P10.Audit"],
+      "requirements": ["FR-WEB-014", "FR-WEB-015", "TR-WEB-AUDIT-014", "TR-WEB-OPS-015", "TEST-WEB-014", "TEST-WEB-015"],
+      "useCases": ["10236"],
+      "testProjects": [
+        "tests/McpServerManager.UI.Core.Tests/McpServerManager.UI.Core.Tests.csproj",
+        "tests/McpServerManager.Web.Tests/McpServerManager.Web.Tests.csproj"
+      ]
+    },
+    {
+      "phase": 11,
+      "name": "Requirements.P11.CrossHost",
+      "includes": ["Requirements.P0.Gates", "Requirements.P1.Foundation", "Requirements.P2.Shell", "Requirements.P3.Catalog", "Requirements.P4.Traceability", "Requirements.P5.Layers", "Requirements.P6.Recovery", "Requirements.P7.Documents", "Requirements.P8.UseCases", "Requirements.P9.Diagrams", "Requirements.P10.Audit", "Requirements.P11.CrossHost"],
+      "requirements": ["FR-WEB-004", "FR-WEB-005", "FR-WEB-006", "FR-WEB-007", "FR-WEB-008", "FR-WEB-009", "FR-WEB-010", "FR-WEB-011", "FR-WEB-012", "FR-WEB-013", "FR-WEB-014", "FR-WEB-015", "TR-WEB-ARCH-004", "TR-WEB-AUDIT-014", "TR-WEB-CATALOG-005", "TR-WEB-CRITERIA-007", "TR-WEB-DIAGRAM-013", "TR-WEB-DOCS-011", "TR-WEB-ID-006", "TR-WEB-LAYER-009", "TR-WEB-OPS-015", "TR-WEB-QUALITY-016", "TR-WEB-RECOVERY-010", "TR-WEB-SHELL-004", "TR-WEB-TRACE-008", "TR-WEB-USECASE-012", "TEST-WEB-004", "TEST-WEB-005", "TEST-WEB-006", "TEST-WEB-007", "TEST-WEB-008", "TEST-WEB-009", "TEST-WEB-010", "TEST-WEB-011", "TEST-WEB-012", "TEST-WEB-013", "TEST-WEB-014", "TEST-WEB-015"],
+      "useCases": ["10230", "10231", "10232", "10233", "10234", "10235", "10236"],
+      "testProjects": [
+        "tests/McpServerManager.UI.Core.Tests/McpServerManager.UI.Core.Tests.csproj",
+        "tests/McpServerManager.Web.Tests/McpServerManager.Web.Tests.csproj"
+      ]
+    },
+    {
+      "phase": 12,
+      "name": "Requirements.P12.Closure",
+      "includes": ["Requirements.P0.Gates", "Requirements.P1.Foundation", "Requirements.P2.Shell", "Requirements.P3.Catalog", "Requirements.P4.Traceability", "Requirements.P5.Layers", "Requirements.P6.Recovery", "Requirements.P7.Documents", "Requirements.P8.UseCases", "Requirements.P9.Diagrams", "Requirements.P10.Audit", "Requirements.P11.CrossHost", "Requirements.P12.Closure"],
+      "requirements": ["FR-WEB-004", "FR-WEB-005", "FR-WEB-006", "FR-WEB-007", "FR-WEB-008", "FR-WEB-009", "FR-WEB-010", "FR-WEB-011", "FR-WEB-012", "FR-WEB-013", "FR-WEB-014", "FR-WEB-015", "TR-WEB-ARCH-004", "TR-WEB-AUDIT-014", "TR-WEB-CATALOG-005", "TR-WEB-CRITERIA-007", "TR-WEB-DIAGRAM-013", "TR-WEB-DOCS-011", "TR-WEB-ID-006", "TR-WEB-LAYER-009", "TR-WEB-OPS-015", "TR-WEB-QUALITY-016", "TR-WEB-RECOVERY-010", "TR-WEB-SHELL-004", "TR-WEB-TRACE-008", "TR-WEB-USECASE-012", "TEST-WEB-004", "TEST-WEB-005", "TEST-WEB-006", "TEST-WEB-007", "TEST-WEB-008", "TEST-WEB-009", "TEST-WEB-010", "TEST-WEB-011", "TEST-WEB-012", "TEST-WEB-013", "TEST-WEB-014", "TEST-WEB-015"],
+      "useCases": ["10230", "10231", "10232", "10233", "10234", "10235", "10236"],
+      "testProjects": [
+        "tests/McpServerManager.Core.Tests/McpServerManager.Core.Tests.csproj",
+        "tests/McpServerManager.Desktop.Tests/McpServerManager.Desktop.Tests.csproj",
+        "tests/McpServerManager.Director.Tests/McpServerManager.Director.Tests.csproj",
+        "tests/McpServerManager.UI.Core.Tests/McpServerManager.UI.Core.Tests.csproj",
+        "tests/McpServerManager.Web.Tests/McpServerManager.Web.Tests.csproj"
+      ]
+    }
+  ],
+  "phaseZeroEvidence": [
+    {
+      "test": "RequirementsGateBehaviorTests.TraceabilityValidator_AcceptsCanonicalPhaseZeroInventory",
+      "covers": ["TR-WEB-QUALITY-016", "AC-TR-WEB-QUALITY-016-01", "AC-TR-WEB-QUALITY-016-02", "AC-TR-WEB-QUALITY-016-03", "AC-TR-WEB-QUALITY-016-04"]
+    },
+    {
+      "test": "RequirementsGateBehaviorTests.ArchitectureValidator_RejectsEachRequirementsBoundaryViolation",
+      "covers": ["TR-WEB-ARCH-004", "AC-TR-WEB-ARCH-004-01", "AC-TR-WEB-ARCH-004-02", "AC-TR-WEB-ARCH-004-03"]
+    },
+    {
+      "test": "RequirementsGateBehaviorTests.CoverageValidator_RequiresEveryTouchedType",
+      "covers": ["TEST-WEB-015", "AC-TEST-WEB-015-01", "AC-TEST-WEB-015-02"]
+    },
+    {
+      "test": "RequirementsGateBehaviorTests.TraceabilityValidator_RejectsMissingExecutableEvidenceTest",
+      "covers": ["TR-WEB-QUALITY-016", "AC-TR-WEB-QUALITY-016-02", "TEST-WEB-015", "AC-TEST-WEB-015-01"]
+    },
+    {
+      "test": "RequirementsGateBehaviorTests.ArchitectureValidator_RejectsUiCoreHostProjectReference",
+      "covers": ["TR-WEB-ARCH-004", "AC-TR-WEB-ARCH-004-01"]
+    },
+    {
+      "test": "RequirementsGateBehaviorTests.ArchitectureValidator_RejectsDuplicateWorkflowAcrossDifferentFileNames",
+      "covers": ["TR-WEB-ARCH-004", "AC-TR-WEB-ARCH-004-02"]
+    },
+    {
+      "test": "RequirementsGateBehaviorTests.ArchitectureValidator_RejectsBoundaryViolationOutsideRequirementsPath",
+      "covers": ["TR-WEB-ARCH-004", "AC-TR-WEB-ARCH-004-02", "AC-TR-WEB-ARCH-004-03"]
+    },
+    {
+      "test": "RequirementsGateBehaviorTests.EvidenceFingerprint_UsesOneDocumentedAlgorithm",
+      "covers": ["TR-WEB-QUALITY-016", "AC-TR-WEB-QUALITY-016-03", "TEST-WEB-015", "AC-TEST-WEB-015-02"]
+    },
+    {
+      "test": "RequirementsGateBehaviorTests.TraceabilityValidator_RequiresDatedRequirementAndAcChangeLog",
+      "covers": ["TR-WEB-QUALITY-016", "AC-TR-WEB-QUALITY-016-02"]
+    },
+    {
+      "blockedByPhase": "Requirements.P11.CrossHost",
+      "covers": ["AC-TEST-WEB-015-03"]
+    }
+  ]
+}

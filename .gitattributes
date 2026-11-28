@@ -1,1 +1,10 @@
 *.sh text eol=lf
+
+# Preserve the verified source bytes for PLAN-WEBREQS-001 migration receipts.
+docs/plans/PLAN-WEBREQS-001.migration-draft.yaml -text !eol whitespace=cr-at-eol
+docs/plans/PLAN-WEBREQS-001.migration-ledger.md -text !eol whitespace=cr-at-eol
+docs/receipts/migration/PLAN-WEBREQS-001/assetreview-storyboard-validation.json -text !eol whitespace=cr-at-eol
+docs/receipts/migration/PLAN-WEBREQS-001/migration-verification.json -text !eol whitespace=cr-at-eol
+docs/receipts/migration/PLAN-WEBREQS-001/structurizr-validation.txt -text !eol whitespace=cr-at-eol
+docs/receipts/migration/PLAN-WEBREQS-001/structurizr-view-review.md -text !eol whitespace=cr-at-eol
+docs/wireframes/web-ui/requirements/_manifest.md -text !eol whitespace=cr-at-eol

@@ -1,0 +1,103 @@
+@startuml
+title <size:24>Deployment View: McpServerManager Management Clients - Linux x64</size>
+
+set separator none
+left to right direction
+skinparam ranksep 20
+skinparam nodesep 5
+hide stereotype
+
+<style>
+  root {
+    BackgroundColor: #ffffff;
+    FontColor: #444444;
+  }
+  // Element
+  .Element-RWxlbWVudA== {
+    BackgroundColor: #ffffff;
+    LineColor: #444444;
+    LineStyle: 0;
+    LineThickness: 2;
+    FontColor: #444444;
+    FontSize: 24;
+    HorizontalAlignment: center;
+    Shadowing: 0;
+    MaximumWidth: 450;
+  }
+  // Element,Container,Executable
+  .Element-RWxlbWVudCxDb250YWluZXIsRXhlY3V0YWJsZQ== {
+    BackgroundColor: #438dd5;
+    LineColor: #2e6295;
+    LineStyle: 0;
+    LineThickness: 2;
+    RoundCorner: 20;
+    FontColor: #ffffff;
+    FontSize: 24;
+    HorizontalAlignment: center;
+    Shadowing: 0;
+    MaximumWidth: 450;
+  }
+  // Element,Container,SharedLibrary
+  .Element-RWxlbWVudCxDb250YWluZXIsU2hhcmVkTGlicmFyeQ== {
+    BackgroundColor: #438dd5;
+    LineColor: #2e6295;
+    LineStyle: 0;
+    LineThickness: 2;
+    FontColor: #ffffff;
+    FontSize: 24;
+    HorizontalAlignment: center;
+    Shadowing: 0;
+    MaximumWidth: 450;
+  }
+  // Relationship
+  .Relationship-UmVsYXRpb25zaGlw {
+    LineThickness: 2;
+    LineStyle: 10-10;
+    LineColor: #4b5563;
+    FontColor: #4b5563;
+    FontSize: 24;
+    MaximumWidth: 200;
+  }
+  // Relationship,Proposed
+  .Relationship-UmVsYXRpb25zaGlwLFByb3Bvc2Vk {
+    LineThickness: 2;
+    LineStyle: 10-10;
+    LineColor: #b7791f;
+    FontColor: #b7791f;
+    FontSize: 24;
+    MaximumWidth: 200;
+  }
+  // Element
+  .DeploymentNode-RWxlbWVudA== {
+    BackgroundColor: #ffffff;
+    LineColor: #444444;
+    LineStyle: 0;
+    LineThickness: 2;
+    FontColor: #444444;
+    FontSize: 24;
+    HorizontalAlignment: center;
+    Shadowing: 0;
+  }
+</style>
+
+rectangle "Linux x64 Workstation\n<size:16>[Deployment Node: Linux x64]</size>" <<DeploymentNode-RWxlbWVudA==>> as Linuxx64.Linuxx64Workstation {
+  rectangle "User-local .NET Tool Store\n<size:16>[Deployment Node]</size>" <<DeploymentNode-RWxlbWVudA==>> as Linuxx64.Linuxx64Workstation.UserlocalNETToolStore {
+    rectangle "==mcp-web Generic Launcher\n<size:16>[Container: .NET 10 console application, McpServerManager.Web.Tool]</size>\n\nPortable .NET tool entry point that detects Windows x64 or Linux x64, selects the packaged executable, forwards arguments without shell parsing, and returns the child exit code." <<Element-RWxlbWVudCxDb250YWluZXIsRXhlY3V0YWJsZQ==>> as Linuxx64.Linuxx64Workstation.UserlocalNETToolStore.mcpwebGenericLauncher_1
+  }
+
+  rectangle "McpServerManager.Web Process\n<size:16>[Deployment Node]</size>" <<DeploymentNode-RWxlbWVudA==>> as Linuxx64.Linuxx64Workstation.McpServerManagerWebProcess {
+    rectangle "==Linux Web Host\n<size:16>[Container: .NET 10 ASP.NET Core, McpServerManager.Web]</size>\n\nASP.NET Core process that configures Razor Components, cookie/OIDC authentication, authorization, static assets, Web services, and the interactive server runtime." <<Element-RWxlbWVudCxDb250YWluZXIsRXhlY3V0YWJsZQ==>> as Linuxx64.Linuxx64Workstation.McpServerManagerWebProcess.LinuxWebHost_1
+    hexagon "==Shared Web Runtime\n<size:16>[Container: Razor components and .NET services, McpServerManager.Web]</size>\n\nShared Web assembly containing the Primer-style shell, Razor pages, authorization bridges, WebMcpContext, host adapters, and Web-specific services. It runs inside both Linux Web and Windows Hybrid processes." <<Element-RWxlbWVudCxDb250YWluZXIsU2hhcmVkTGlicmFyeQ==>> as Linuxx64.Linuxx64Workstation.McpServerManagerWebProcess.SharedWebRuntime_1
+    hexagon "==Shared UI Application Core\n<size:16>[Container: .NET 10 library and NuGet package, McpServerManager.UI.Core]</size>\n\nPlatform-agnostic CQRS contracts, handlers, service ports, operation state, and reusable ViewModels consumed by Web, Hybrid, Director, and other hosts." <<Element-RWxlbWVudCxDb250YWluZXIsU2hhcmVkTGlicmFyeQ==>> as Linuxx64.Linuxx64Workstation.McpServerManagerWebProcess.SharedUIApplicationCore_1
+    rectangle "==Kestrel\n<size:16>[Infrastructure Node: ASP.NET Core]</size>\n\nLoopback or configured HTTP listener." <<Element-RWxlbWVudA==>> as Linuxx64.Linuxx64Workstation.McpServerManagerWebProcess.Kestrel
+  }
+
+  rectangle "==Web Browser\n<size:16>[Infrastructure Node: Modern browser]</size>\n\nRenders the interactive server UI." <<Element-RWxlbWVudA==>> as Linuxx64.Linuxx64Workstation.WebBrowser
+}
+
+Linuxx64.Linuxx64Workstation.UserlocalNETToolStore.mcpwebGenericLauncher_1 --> Linuxx64.Linuxx64Workstation.McpServerManagerWebProcess.LinuxWebHost_1 <<Relationship-UmVsYXRpb25zaGlw>> : "Selects and starts on Linux x64\n<size:16>[Child process]</size>"
+Linuxx64.Linuxx64Workstation.McpServerManagerWebProcess.LinuxWebHost_1 --> Linuxx64.Linuxx64Workstation.McpServerManagerWebProcess.SharedWebRuntime_1 <<Relationship-UmVsYXRpb25zaGlw>> : "Loads and hosts\n<size:16>[.NET assembly]</size>"
+Linuxx64.Linuxx64Workstation.McpServerManagerWebProcess.SharedUIApplicationCore_1 --> Linuxx64.Linuxx64Workstation.McpServerManagerWebProcess.SharedWebRuntime_1 <<Relationship-UmVsYXRpb25zaGlwLFByb3Bvc2Vk>> : "Will resolve interface-segregated requirements ports to\n<size:16>[Dependency injection]</size>"
+Linuxx64.Linuxx64Workstation.McpServerManagerWebProcess.SharedWebRuntime_1 --> Linuxx64.Linuxx64Workstation.McpServerManagerWebProcess.SharedUIApplicationCore_1 <<Relationship-UmVsYXRpb25zaGlw>> : "Uses shared CQRS, ports, state, and ViewModels\n<size:16>[.NET project/package reference]</size>"
+
+@enduml

@@ -1,0 +1,147 @@
+@startuml
+title <size:24>Container View: McpServerManager Management Clients</size>
+
+set separator none
+left to right direction
+skinparam ranksep 20
+skinparam nodesep 5
+hide stereotype
+
+<style>
+  root {
+    BackgroundColor: #ffffff;
+    FontColor: #444444;
+  }
+  // Element,Container,Executable
+  .Element-RWxlbWVudCxDb250YWluZXIsRXhlY3V0YWJsZQ== {
+    BackgroundColor: #438dd5;
+    LineColor: #2e6295;
+    LineStyle: 0;
+    LineThickness: 2;
+    RoundCorner: 20;
+    FontColor: #ffffff;
+    FontSize: 24;
+    HorizontalAlignment: center;
+    Shadowing: 0;
+    MaximumWidth: 450;
+  }
+  // Element,Container,SharedLibrary
+  .Element-RWxlbWVudCxDb250YWluZXIsU2hhcmVkTGlicmFyeQ== {
+    BackgroundColor: #438dd5;
+    LineColor: #2e6295;
+    LineStyle: 0;
+    LineThickness: 2;
+    FontColor: #ffffff;
+    FontSize: 24;
+    HorizontalAlignment: center;
+    Shadowing: 0;
+    MaximumWidth: 450;
+  }
+  // Element,Person
+  .Element-RWxlbWVudCxQZXJzb24= {
+    BackgroundColor: #0b4884;
+    LineColor: #07325c;
+    LineStyle: 0;
+    LineThickness: 2;
+    FontColor: #ffffff;
+    FontSize: 24;
+    HorizontalAlignment: center;
+    Shadowing: 0;
+    MaximumWidth: 450;
+  }
+  // Element,Person,Proposed
+  .Element-RWxlbWVudCxQZXJzb24sUHJvcG9zZWQ= {
+    BackgroundColor: #fff3bf;
+    LineColor: #b2aa85;
+    LineStyle: 10-10;
+    LineThickness: 2;
+    FontColor: #3d2c00;
+    FontSize: 24;
+    HorizontalAlignment: center;
+    Shadowing: 0;
+    MaximumWidth: 450;
+  }
+  // Element,Software System,External
+  .Element-RWxlbWVudCxTb2Z0d2FyZSBTeXN0ZW0sRXh0ZXJuYWw= {
+    BackgroundColor: #6b7280;
+    LineColor: #4a4f59;
+    LineStyle: 0;
+    LineThickness: 2;
+    FontColor: #ffffff;
+    FontSize: 24;
+    HorizontalAlignment: center;
+    Shadowing: 0;
+    MaximumWidth: 450;
+  }
+  // Relationship
+  .Relationship-UmVsYXRpb25zaGlw {
+    LineThickness: 2;
+    LineStyle: 10-10;
+    LineColor: #4b5563;
+    FontColor: #4b5563;
+    FontSize: 24;
+    MaximumWidth: 200;
+  }
+  // Relationship,Proposed
+  .Relationship-UmVsYXRpb25zaGlwLFByb3Bvc2Vk {
+    LineThickness: 2;
+    LineStyle: 10-10;
+    LineColor: #b7791f;
+    FontColor: #b7791f;
+    FontSize: 24;
+    MaximumWidth: 200;
+  }
+  // McpServerManager Management Clients
+  .Boundary-TWNwU2VydmVyTWFuYWdlciBNYW5hZ2VtZW50IENsaWVudHM= {
+    BackgroundColor: #ffffff;
+    LineColor: #0b4884;
+    LineStyle: 0;
+    LineThickness: 2;
+    FontColor: #ffffff;
+    FontSize: 24;
+    HorizontalAlignment: center;
+    Shadowing: 0;
+  }
+</style>
+
+person "==McpServerManager Operator\n<size:16>[Person]</size>\n\nUses the management UI for workspace, TODO, memory, session, template, search, health, and requirements workflows." <<Element-RWxlbWVudCxQZXJzb24=>> as McpServerManagerOperator
+person "==Requirements Author\n<size:16>[Person]</size>\n\nCreates and maintains FR, TR, TEST, acceptance criteria, documents, use cases, and diagrams." <<Element-RWxlbWVudCxQZXJzb24sUHJvcG9zZWQ=>> as RequirementsAuthor
+person "==Requirements Analyst\n<size:16>[Person]</size>\n\nInspects quality and traceability and repairs supported coverage gaps." <<Element-RWxlbWVudCxQZXJzb24sUHJvcG9zZWQ=>> as RequirementsAnalyst
+person "==Requirements Administrator\n<size:16>[Person]</size>\n\nManages requirement layers and effective requirement scope." <<Element-RWxlbWVudCxQZXJzb24sUHJvcG9zZWQ=>> as RequirementsAdministrator
+person "==Recovery Operator\n<size:16>[Person]</size>\n\nPerforms exceptional, reviewed, idempotent requirement recovery." <<Element-RWxlbWVudCxQZXJzb24sUHJvcG9zZWQ=>> as RecoveryOperator
+person "==Requirements Reviewer\n<size:16>[Person]</size>\n\nReviews authoritative audit history and operational health." <<Element-RWxlbWVudCxQZXJzb24sUHJvcG9zZWQ=>> as RequirementsReviewer
+rectangle "==QBrain.AI MCP Server\n<size:16>[Software System]</size>\n\nWorkspace-scoped source of truth for requirements, mappings, layers, recovery, documents, use cases, diagrams, authorization, and other management data." <<Element-RWxlbWVudCxTb2Z0d2FyZSBTeXN0ZW0sRXh0ZXJuYWw=>> as QBrainAIMCPServer
+rectangle "==QuadBrain Service\n<size:16>[Software System]</size>\n\nWorkspace-authenticated OpenAI-compatible generation service used only to propose a requirement identifier when the author leaves the ID blank." <<Element-RWxlbWVudCxTb2Z0d2FyZSBTeXN0ZW0sRXh0ZXJuYWw=>> as QuadBrainService
+rectangle "==OIDC Identity Provider\n<size:16>[Software System]</size>\n\nAuthenticates interactive Web users and issues access tokens and role claims forwarded to QBrain." <<Element-RWxlbWVudCxTb2Z0d2FyZSBTeXN0ZW0sRXh0ZXJuYWw=>> as OIDCIdentityProvider
+rectangle "==NuGet.org\n<size:16>[Software System]</size>\n\nDistributes SharpNinja.McpServer.Web with the generic launcher and Windows/Linux runtime payloads." <<Element-RWxlbWVudCxTb2Z0d2FyZSBTeXN0ZW0sRXh0ZXJuYWw=>> as NuGetorg
+
+rectangle "McpServerManager Management Clients\n<size:16>[Software System]</size>" <<Boundary-TWNwU2VydmVyTWFuYWdlciBNYW5hZ2VtZW50IENsaWVudHM=>> {
+  rectangle "==Windows Blazor Hybrid Host\n<size:16>[Container: .NET MAUI Blazor Hybrid, McpServerManager.Web.Hybrid]</size>\n\nWindows x64 MAUI process that embeds the shared Web runtime in a local BlazorWebView and reuses the Web service graph and routes." <<Element-RWxlbWVudCxDb250YWluZXIsRXhlY3V0YWJsZQ==>> as McpServerManagerManagementClients.WindowsBlazorHybridHost
+  hexagon "==Shared Web Runtime\n<size:16>[Container: Razor components and .NET services, McpServerManager.Web]</size>\n\nShared Web assembly containing the Primer-style shell, Razor pages, authorization bridges, WebMcpContext, host adapters, and Web-specific services. It runs inside both Linux Web and Windows Hybrid processes." <<Element-RWxlbWVudCxDb250YWluZXIsU2hhcmVkTGlicmFyeQ==>> as McpServerManagerManagementClients.SharedWebRuntime
+  hexagon "==Shared UI Application Core\n<size:16>[Container: .NET 10 library and NuGet package, McpServerManager.UI.Core]</size>\n\nPlatform-agnostic CQRS contracts, handlers, service ports, operation state, and reusable ViewModels consumed by Web, Hybrid, Director, and other hosts." <<Element-RWxlbWVudCxDb250YWluZXIsU2hhcmVkTGlicmFyeQ==>> as McpServerManagerManagementClients.SharedUIApplicationCore
+  rectangle "==Director CLI and TUI\n<size:16>[Container: .NET 10 console/TUI and .NET tool, McpServerManager.Director]</size>\n\nCross-platform terminal host that consumes UI.Core through singleton composition and Director-specific API, auth, workspace, and UI dispatcher adapters." <<Element-RWxlbWVudCxDb250YWluZXIsRXhlY3V0YWJsZQ==>> as McpServerManagerManagementClients.DirectorCLIandTUI
+  rectangle "==mcp-web Generic Launcher\n<size:16>[Container: .NET 10 console application, McpServerManager.Web.Tool]</size>\n\nPortable .NET tool entry point that detects Windows x64 or Linux x64, selects the packaged executable, forwards arguments without shell parsing, and returns the child exit code." <<Element-RWxlbWVudCxDb250YWluZXIsRXhlY3V0YWJsZQ==>> as McpServerManagerManagementClients.mcpwebGenericLauncher
+  rectangle "==Linux Web Host\n<size:16>[Container: .NET 10 ASP.NET Core, McpServerManager.Web]</size>\n\nASP.NET Core process that configures Razor Components, cookie/OIDC authentication, authorization, static assets, Web services, and the interactive server runtime." <<Element-RWxlbWVudCxDb250YWluZXIsRXhlY3V0YWJsZQ==>> as McpServerManagerManagementClients.LinuxWebHost
+}
+
+McpServerManagerOperator --> McpServerManagerManagementClients.SharedWebRuntime <<Relationship-UmVsYXRpb25zaGlw>> : "Uses current management features through browser or Hybrid WebView\n<size:16>[Interactive UI]</size>"
+RequirementsAuthor --> McpServerManagerManagementClients.SharedWebRuntime <<Relationship-UmVsYXRpb25zaGlwLFByb3Bvc2Vk>> : "Will author requirements, criteria, documents, use cases, and diagrams\n<size:16>[Interactive UI]</size>"
+RequirementsAnalyst --> McpServerManagerManagementClients.SharedWebRuntime <<Relationship-UmVsYXRpb25zaGlwLFByb3Bvc2Vk>> : "Will inspect and repair quality and traceability\n<size:16>[Interactive UI]</size>"
+RequirementsAdministrator --> McpServerManagerManagementClients.SharedWebRuntime <<Relationship-UmVsYXRpb25zaGlwLFByb3Bvc2Vk>> : "Will manage layers and effective scope\n<size:16>[Interactive UI]</size>"
+RecoveryOperator --> McpServerManagerManagementClients.SharedWebRuntime <<Relationship-UmVsYXRpb25zaGlwLFByb3Bvc2Vk>> : "Will dry-run, apply, and verify exceptional recovery\n<size:16>[Interactive UI]</size>"
+RequirementsReviewer --> McpServerManagerManagementClients.SharedWebRuntime <<Relationship-UmVsYXRpb25zaGlwLFByb3Bvc2Vk>> : "Will review authoritative audit and operational states\n<size:16>[Interactive UI]</size>"
+McpServerManagerManagementClients.LinuxWebHost --> OIDCIdentityProvider <<Relationship-UmVsYXRpb25zaGlw>> : "Uses OIDC authorization-code flow when configured\n<size:16>[OIDC]</size>"
+McpServerManagerManagementClients.WindowsBlazorHybridHost --> OIDCIdentityProvider <<Relationship-UmVsYXRpb25zaGlw>> : "Projects Hybrid authentication state\n<size:16>[OIDC/local host state]</size>"
+McpServerManagerManagementClients.SharedWebRuntime --> QBrainAIMCPServer <<Relationship-UmVsYXRpb25zaGlw>> : "Calls with active workspace plus bearer token or API key\n<size:16>[HTTPS/JSON]</size>"
+McpServerManagerManagementClients.DirectorCLIandTUI --> QBrainAIMCPServer <<Relationship-UmVsYXRpb25zaGlw>> : "Calls through Director active-workspace or control client\n<size:16>[HTTPS/JSON]</size>"
+McpServerManagerManagementClients.SharedWebRuntime --> QuadBrainService <<Relationship-UmVsYXRpb25zaGlwLFByb3Bvc2Vk>> : "Will request a candidate identifier\n<size:16>[HTTPS/JSON]</size>"
+McpServerManagerManagementClients.mcpwebGenericLauncher --> NuGetorg <<Relationship-UmVsYXRpb25zaGlw>> : "Is packaged and installed from\n<size:16>[.NET tool package]</size>"
+McpServerManagerManagementClients.mcpwebGenericLauncher --> McpServerManagerManagementClients.LinuxWebHost <<Relationship-UmVsYXRpb25zaGlw>> : "Selects and starts on Linux x64\n<size:16>[Child process]</size>"
+McpServerManagerManagementClients.mcpwebGenericLauncher --> McpServerManagerManagementClients.WindowsBlazorHybridHost <<Relationship-UmVsYXRpb25zaGlw>> : "Selects and starts on Windows x64\n<size:16>[Child process]</size>"
+McpServerManagerManagementClients.LinuxWebHost --> McpServerManagerManagementClients.SharedWebRuntime <<Relationship-UmVsYXRpb25zaGlw>> : "Loads and hosts\n<size:16>[.NET assembly]</size>"
+McpServerManagerManagementClients.WindowsBlazorHybridHost --> McpServerManagerManagementClients.SharedWebRuntime <<Relationship-UmVsYXRpb25zaGlw>> : "Loads and hosts\n<size:16>[.NET assembly and BlazorWebView]</size>"
+McpServerManagerManagementClients.SharedWebRuntime --> McpServerManagerManagementClients.SharedUIApplicationCore <<Relationship-UmVsYXRpb25zaGlw>> : "Uses shared CQRS, ports, state, and ViewModels\n<size:16>[.NET project/package reference]</size>"
+McpServerManagerManagementClients.DirectorCLIandTUI --> McpServerManagerManagementClients.SharedUIApplicationCore <<Relationship-UmVsYXRpb25zaGlw>> : "Uses shared CQRS, ports, state, and ViewModels\n<size:16>[.NET project/package reference]</size>"
+McpServerManagerManagementClients.SharedUIApplicationCore --> McpServerManagerManagementClients.SharedWebRuntime <<Relationship-UmVsYXRpb25zaGlwLFByb3Bvc2Vk>> : "Will resolve interface-segregated requirements ports to\n<size:16>[Dependency injection]</size>"
+
+@enduml

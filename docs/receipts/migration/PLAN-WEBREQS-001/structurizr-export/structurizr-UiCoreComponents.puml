@@ -1,0 +1,178 @@
+@startuml
+title <size:24>Component View: McpServerManager Management Clients - Shared UI Application Core</size>
+
+set separator none
+left to right direction
+skinparam ranksep 20
+skinparam nodesep 5
+hide stereotype
+
+<style>
+  root {
+    BackgroundColor: #ffffff;
+    FontColor: #444444;
+  }
+  // Element,Component
+  .Element-RWxlbWVudCxDb21wb25lbnQ= {
+    BackgroundColor: #85bbf0;
+    LineColor: #5d82a8;
+    LineStyle: 0;
+    LineThickness: 2;
+    FontColor: #111111;
+    FontSize: 24;
+    HorizontalAlignment: center;
+    Shadowing: 0;
+    MaximumWidth: 450;
+  }
+  // Element,Component,CQRS
+  .Element-RWxlbWVudCxDb21wb25lbnQsQ1FSUw== {
+    BackgroundColor: #85bbf0;
+    LineColor: #5d82a8;
+    LineStyle: 0;
+    LineThickness: 2;
+    FontColor: #111111;
+    FontSize: 24;
+    HorizontalAlignment: center;
+    Shadowing: 0;
+    MaximumWidth: 450;
+  }
+  // Element,Component,CurrentLimited
+  .Element-RWxlbWVudCxDb21wb25lbnQsQ3VycmVudExpbWl0ZWQ= {
+    BackgroundColor: #ffe8cc;
+    LineColor: #b2a28e;
+    LineStyle: 0;
+    LineThickness: 2;
+    FontColor: #7c2d12;
+    FontSize: 24;
+    HorizontalAlignment: center;
+    Shadowing: 0;
+    MaximumWidth: 450;
+  }
+  // Element,Component,Interface
+  .Element-RWxlbWVudCxDb21wb25lbnQsSW50ZXJmYWNl {
+    BackgroundColor: #85bbf0;
+    LineColor: #5d82a8;
+    LineStyle: 0;
+    LineThickness: 2;
+    FontColor: #111111;
+    FontSize: 24;
+    HorizontalAlignment: center;
+    Shadowing: 0;
+    MaximumWidth: 450;
+  }
+  // Element,Component,ViewModel
+  .Element-RWxlbWVudCxDb21wb25lbnQsVmlld01vZGVs {
+    BackgroundColor: #85bbf0;
+    LineColor: #5d82a8;
+    LineStyle: 0;
+    LineThickness: 2;
+    FontColor: #111111;
+    FontSize: 24;
+    HorizontalAlignment: center;
+    Shadowing: 0;
+    MaximumWidth: 450;
+  }
+  // Element,Container,Executable
+  .Element-RWxlbWVudCxDb250YWluZXIsRXhlY3V0YWJsZQ== {
+    BackgroundColor: #438dd5;
+    LineColor: #2e6295;
+    LineStyle: 0;
+    LineThickness: 2;
+    RoundCorner: 20;
+    FontColor: #ffffff;
+    FontSize: 24;
+    HorizontalAlignment: center;
+    Shadowing: 0;
+    MaximumWidth: 450;
+  }
+  // Element,Container,SharedLibrary
+  .Element-RWxlbWVudCxDb250YWluZXIsU2hhcmVkTGlicmFyeQ== {
+    BackgroundColor: #438dd5;
+    LineColor: #2e6295;
+    LineStyle: 0;
+    LineThickness: 2;
+    FontColor: #ffffff;
+    FontSize: 24;
+    HorizontalAlignment: center;
+    Shadowing: 0;
+    MaximumWidth: 450;
+  }
+  // Relationship
+  .Relationship-UmVsYXRpb25zaGlw {
+    LineThickness: 2;
+    LineStyle: 10-10;
+    LineColor: #4b5563;
+    FontColor: #4b5563;
+    FontSize: 24;
+    MaximumWidth: 200;
+  }
+  // Relationship,Proposed
+  .Relationship-UmVsYXRpb25zaGlwLFByb3Bvc2Vk {
+    LineThickness: 2;
+    LineStyle: 10-10;
+    LineColor: #b7791f;
+    FontColor: #b7791f;
+    FontSize: 24;
+    MaximumWidth: 200;
+  }
+  // McpServerManager Management Clients
+  .Boundary-TWNwU2VydmVyTWFuYWdlciBNYW5hZ2VtZW50IENsaWVudHM= {
+    BackgroundColor: #ffffff;
+    LineColor: #0b4884;
+    LineStyle: 0;
+    LineThickness: 2;
+    FontColor: #ffffff;
+    FontSize: 24;
+    HorizontalAlignment: center;
+    Shadowing: 0;
+  }
+  // Shared UI Application Core
+  .Boundary-U2hhcmVkIFVJIEFwcGxpY2F0aW9uIENvcmU= {
+    BackgroundColor: #ffffff;
+    LineColor: #2e6295;
+    LineStyle: 0;
+    LineThickness: 2;
+    FontColor: #ffffff;
+    FontSize: 24;
+    HorizontalAlignment: center;
+    Shadowing: 0;
+  }
+</style>
+
+rectangle "McpServerManager Management Clients\n<size:16>[Software System]</size>" <<Boundary-TWNwU2VydmVyTWFuYWdlciBNYW5hZ2VtZW50IENsaWVudHM=>> {
+  rectangle "Shared UI Application Core\n<size:16>[Container: .NET 10 library and NuGet package, McpServerManager.UI.Core]</size>" <<Boundary-U2hhcmVkIFVJIEFwcGxpY2F0aW9uIENvcmU=>> {
+    rectangle "==Shared Host Composition\n<size:16>[Component: McpHostBuilderExtensions]</size>\n\nRegisters CQRS dispatch, handlers, authorization fallbacks, infrastructure abstractions, host identity, and configured host API ports." <<Element-RWxlbWVudCxDb21wb25lbnQ=>> as McpServerManagerManagementClients.SharedUIApplicationCore.SharedHostComposition
+    component "==CQRS Dispatcher\n<size:16>[Component: SharpNinja.McpServer.Cqrs]</size>\n\nRoutes primitive/DTO commands and queries to behavior-owning handlers." <<Element-RWxlbWVudCxDb21wb25lbnQsQ1FSUw==>> as McpServerManagerManagementClients.SharedUIApplicationCore.CQRSDispatcher
+    component "==WorkspaceContextViewModel\n<size:16>[Component: CommunityToolkit.Mvvm]</size>\n\nOwns active workspace path and increments ChangeVersion when workspace selection changes. Web and Hybrid resolve one selection per service scope." <<Element-RWxlbWVudCxDb21wb25lbnQsVmlld01vZGVs>> as McpServerManagerManagementClients.SharedUIApplicationCore.WorkspaceContextViewModel
+    rectangle "==Current Requirements Contracts and Port\n<size:16>[Component: RequirementsMessages.cs; IRequirementsApiClient.cs]</size>\n\nCurrent minimal FR/TR/TEST/mapping DTOs, CRUD messages, document query, and IRequirementsApiClient. The shape omits most native QBrain fields." <<Element-RWxlbWVudCxDb21wb25lbnQsQ3VycmVudExpbWl0ZWQ=>> as McpServerManagerManagementClients.SharedUIApplicationCore.CurrentRequirementsContractsandPort
+    rectangle "==Current Requirements Handlers\n<size:16>[Component: RequirementsHandlers.cs]</size>\n\nAuthorization-checked CRUD, mapping, assignment, and generation handlers for the current minimal port." <<Element-RWxlbWVudCxDb21wb25lbnQsQ3VycmVudExpbWl0ZWQ=>> as McpServerManagerManagementClients.SharedUIApplicationCore.CurrentRequirementsHandlers
+    rectangle "==Current Requirements ViewModels\n<size:16>[Component: UI.Core ViewModels]</size>\n\nBasic FR/TR/TEST list/detail, mapping list, and document generation state used by Director." <<Element-RWxlbWVudCxDb21wb25lbnQsQ3VycmVudExpbWl0ZWQ=>> as McpServerManagerManagementClients.SharedUIApplicationCore.CurrentRequirementsViewModels
+    rectangle "==Requirements Domain Contracts\n<size:16>[Component: UI.Core Requirements records]</size>\n\nHost-neutral projections of QBrain requirements, layers, recovery, documents, use cases, diagrams, coverage, audit, and typed operation results." <<Element-RWxlbWVudCxDb21wb25lbnQ=>> as McpServerManagerManagementClients.SharedUIApplicationCore.RequirementsDomainContracts
+    hexagon "==Requirements Service Ports\n<size:16>[Component: RequirementPorts.cs; RequirementsFoundationRegistration.cs]</size>\n\nInterface-segregated capability boundaries. Scoped registration supplies typed unavailability before Web transports are bound. Director retains its existing compatibility port." <<Element-RWxlbWVudCxDb21wb25lbnQsSW50ZXJmYWNl>> as McpServerManagerManagementClients.SharedUIApplicationCore.RequirementsServicePorts
+    component "==Requirements CQRS Messages\n<size:16>[Component: RequirementMessages.cs]</size>\n\nCommands and queries carrying primitives and host-neutral DTOs." <<Element-RWxlbWVudCxDb21wb25lbnQsQ1FSUw==>> as McpServerManagerManagementClients.SharedUIApplicationCore.RequirementsCQRSMessages
+    component "==Requirements Handlers\n<size:16>[Component: RequirementHandlers.cs; RequirementIdentifierHandler.cs; RequirementOperations.cs]</size>\n\nOwn authorization, validation sequencing, refresh outcomes, and transport-neutral results." <<Element-RWxlbWVudCxDb21wb25lbnQsQ1FSUw==>> as McpServerManagerManagementClients.SharedUIApplicationCore.RequirementsHandlers
+    component "==Reusable Requirements ViewModels\n<size:16>[Component: RequirementsWorkspaceViewModel.cs]</size>\n\nThe scoped foundation dispatches catalog queries, retains safe retry context, and invalidates stale workspace results. Feature-specific ViewModels follow in their owning phases." <<Element-RWxlbWVudCxDb21wb25lbnQsVmlld01vZGVs>> as McpServerManagerManagementClients.SharedUIApplicationCore.ReusableRequirementsViewModels
+    rectangle "==Requirements Operation State\n<size:16>[Component: UI.Core Requirements records and ViewModels]</size>\n\nShared result, failure, filter, draft, and workspace snapshot types projected by the scoped foundation." <<Element-RWxlbWVudCxDb21wb25lbnQ=>> as McpServerManagerManagementClients.SharedUIApplicationCore.RequirementsOperationState
+  }
+
+  hexagon "==Shared Web Runtime\n<size:16>[Container: Razor components and .NET services, McpServerManager.Web]</size>\n\nShared Web assembly containing the Primer-style shell, Razor pages, authorization bridges, WebMcpContext, host adapters, and Web-specific services. It runs inside both Linux Web and Windows Hybrid processes." <<Element-RWxlbWVudCxDb250YWluZXIsU2hhcmVkTGlicmFyeQ==>> as McpServerManagerManagementClients.SharedWebRuntime
+  rectangle "==Director CLI and TUI\n<size:16>[Container: .NET 10 console/TUI and .NET tool, McpServerManager.Director]</size>\n\nCross-platform terminal host that consumes UI.Core through singleton composition and Director-specific API, auth, workspace, and UI dispatcher adapters." <<Element-RWxlbWVudCxDb250YWluZXIsRXhlY3V0YWJsZQ==>> as McpServerManagerManagementClients.DirectorCLIandTUI
+}
+
+McpServerManagerManagementClients.SharedUIApplicationCore.SharedHostComposition --> McpServerManagerManagementClients.SharedUIApplicationCore.CQRSDispatcher <<Relationship-UmVsYXRpb25zaGlw>> : "Registers"
+McpServerManagerManagementClients.SharedUIApplicationCore.CQRSDispatcher --> McpServerManagerManagementClients.SharedUIApplicationCore.CurrentRequirementsHandlers <<Relationship-UmVsYXRpb25zaGlw>> : "Dispatches current messages to"
+McpServerManagerManagementClients.SharedUIApplicationCore.CurrentRequirementsHandlers --> McpServerManagerManagementClients.SharedUIApplicationCore.CurrentRequirementsContractsandPort <<Relationship-UmVsYXRpb25zaGlw>> : "Uses current service port and DTOs"
+McpServerManagerManagementClients.SharedUIApplicationCore.CurrentRequirementsViewModels --> McpServerManagerManagementClients.SharedUIApplicationCore.CQRSDispatcher <<Relationship-UmVsYXRpb25zaGlw>> : "Dispatches current commands and queries"
+McpServerManagerManagementClients.SharedUIApplicationCore.CQRSDispatcher --> McpServerManagerManagementClients.SharedUIApplicationCore.RequirementsHandlers <<Relationship-UmVsYXRpb25zaGlw>> : "Dispatches scoped capability messages to"
+McpServerManagerManagementClients.SharedUIApplicationCore.RequirementsCQRSMessages --> McpServerManagerManagementClients.SharedUIApplicationCore.CQRSDispatcher <<Relationship-UmVsYXRpb25zaGlw>> : "Are dispatched by"
+McpServerManagerManagementClients.SharedUIApplicationCore.RequirementsHandlers --> McpServerManagerManagementClients.SharedUIApplicationCore.RequirementsServicePorts <<Relationship-UmVsYXRpb25zaGlw>> : "Invoke one scoped capability"
+McpServerManagerManagementClients.SharedUIApplicationCore.RequirementsHandlers --> McpServerManagerManagementClients.SharedUIApplicationCore.RequirementsDomainContracts <<Relationship-UmVsYXRpb25zaGlw>> : "Return and consume"
+McpServerManagerManagementClients.SharedUIApplicationCore.ReusableRequirementsViewModels --> McpServerManagerManagementClients.SharedUIApplicationCore.RequirementsCQRSMessages <<Relationship-UmVsYXRpb25zaGlw>> : "Dispatch shared messages"
+McpServerManagerManagementClients.SharedUIApplicationCore.ReusableRequirementsViewModels --> McpServerManagerManagementClients.SharedUIApplicationCore.RequirementsOperationState <<Relationship-UmVsYXRpb25zaGlw>> : "Expose"
+McpServerManagerManagementClients.SharedUIApplicationCore.ReusableRequirementsViewModels --> McpServerManagerManagementClients.SharedUIApplicationCore.WorkspaceContextViewModel <<Relationship-UmVsYXRpb25zaGlw>> : "Read workspace and invalidation generation"
+McpServerManagerManagementClients.SharedUIApplicationCore.RequirementsDomainContracts --> McpServerManagerManagementClients.SharedUIApplicationCore.CurrentRequirementsContractsandPort <<Relationship-UmVsYXRpb25zaGlw>> : "Coexist with the existing compatibility contracts"
+McpServerManagerManagementClients.DirectorCLIandTUI --> McpServerManagerManagementClients.SharedUIApplicationCore.CurrentRequirementsContractsandPort <<Relationship-UmVsYXRpb25zaGlw>> : "Implements current port"
+McpServerManagerManagementClients.SharedWebRuntime --> McpServerManagerManagementClients.SharedUIApplicationCore.ReusableRequirementsViewModels <<Relationship-UmVsYXRpb25zaGlwLFByb3Bvc2Vk>> : "Will bind and dispatch through"
+McpServerManagerManagementClients.SharedUIApplicationCore.RequirementsServicePorts --> McpServerManagerManagementClients.SharedWebRuntime <<Relationship-UmVsYXRpb25zaGlwLFByb3Bvc2Vk>> : "Will resolve to scoped Web implementations\n<size:16>[Dependency injection]</size>"
+
+@enduml

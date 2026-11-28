@@ -1,0 +1,115 @@
+@startuml
+title <size:24>Container View: QBrain.AI MCP Server</size>
+
+set separator none
+left to right direction
+skinparam ranksep 20
+skinparam nodesep 5
+hide stereotype
+
+<style>
+  root {
+    BackgroundColor: #ffffff;
+    FontColor: #444444;
+  }
+  // Element,Container,External
+  .Element-RWxlbWVudCxDb250YWluZXIsRXh0ZXJuYWw= {
+    BackgroundColor: #6b7280;
+    LineColor: #4a4f59;
+    LineStyle: 0;
+    LineThickness: 2;
+    FontColor: #ffffff;
+    FontSize: 24;
+    HorizontalAlignment: center;
+    Shadowing: 0;
+    MaximumWidth: 450;
+  }
+  // Element,Container,External,Database
+  .Element-RWxlbWVudCxDb250YWluZXIsRXh0ZXJuYWwsRGF0YWJhc2U= {
+    BackgroundColor: #6b7280;
+    LineColor: #4a4f59;
+    LineStyle: 0;
+    LineThickness: 2;
+    FontColor: #ffffff;
+    FontSize: 24;
+    HorizontalAlignment: center;
+    Shadowing: 0;
+    MaximumWidth: 450;
+  }
+  // Element,Container,External,Proposed,Gap
+  .Element-RWxlbWVudCxDb250YWluZXIsRXh0ZXJuYWwsUHJvcG9zZWQsR2Fw {
+    BackgroundColor: #ffd8d8;
+    LineColor: #b29797;
+    LineStyle: 10-10;
+    LineThickness: 2;
+    FontColor: #7f1d1d;
+    FontSize: 24;
+    HorizontalAlignment: center;
+    Shadowing: 0;
+    MaximumWidth: 450;
+  }
+  // Element,Software System
+  .Element-RWxlbWVudCxTb2Z0d2FyZSBTeXN0ZW0= {
+    BackgroundColor: #1168bd;
+    LineColor: #0b4884;
+    LineStyle: 0;
+    LineThickness: 2;
+    FontColor: #ffffff;
+    FontSize: 24;
+    HorizontalAlignment: center;
+    Shadowing: 0;
+    MaximumWidth: 450;
+  }
+  // Relationship
+  .Relationship-UmVsYXRpb25zaGlw {
+    LineThickness: 2;
+    LineStyle: 10-10;
+    LineColor: #4b5563;
+    FontColor: #4b5563;
+    FontSize: 24;
+    MaximumWidth: 200;
+  }
+  // Relationship,Proposed
+  .Relationship-UmVsYXRpb25zaGlwLFByb3Bvc2Vk {
+    LineThickness: 2;
+    LineStyle: 10-10;
+    LineColor: #b7791f;
+    FontColor: #b7791f;
+    FontSize: 24;
+    MaximumWidth: 200;
+  }
+  // QBrain.AI MCP Server
+  .Boundary-UUJyYWluLkFJIE1DUCBTZXJ2ZXI= {
+    BackgroundColor: #ffffff;
+    LineColor: #4a4f59;
+    LineStyle: 0;
+    LineThickness: 2;
+    FontColor: #ffffff;
+    FontSize: 24;
+    HorizontalAlignment: center;
+    Shadowing: 0;
+  }
+</style>
+
+rectangle "==McpServerManager Management Clients\n<size:16>[Software System]</size>\n\nCross-platform management clients distributed as .NET tools and sharing UI.Core CQRS, ViewModels, and host adapter boundaries." <<Element-RWxlbWVudCxTb2Z0d2FyZSBTeXN0ZW0=>> as McpServerManagerManagementClients
+
+rectangle "QBrain.AI MCP Server\n<size:16>[Software System]</size>" <<Boundary-UUJyYWluLkFJIE1DUCBTZXJ2ZXI=>> {
+  rectangle "==QBrain HTTP API\n<size:16>[Container: ASP.NET Core HTTP/JSON]</size>\n\nAuthenticated workspace-aware REST entry point used by typed clients." <<Element-RWxlbWVudCxDb250YWluZXIsRXh0ZXJuYWw=>> as QBrainAIMCPServer.QBrainHTTPAPI
+  rectangle "==Requirements Service\n<size:16>[Container: .NET services and persistence]</size>\n\nOwns FR/TR/TEST CRUD, structured criteria, mappings, layers, effective resolution, recovery, ingest, and generation." <<Element-RWxlbWVudCxDb250YWluZXIsRXh0ZXJuYWw=>> as QBrainAIMCPServer.RequirementsService
+  rectangle "==Use Case Service\n<size:16>[Container: .NET services and persistence]</size>\n\nOwns use-case aggregates, actors, flows, steps, FR Realizes links, lifecycle, product membership, coverage, graph persistence, and diagram generation." <<Element-RWxlbWVudCxDb250YWluZXIsRXh0ZXJuYWw=>> as QBrainAIMCPServer.UseCaseService
+  rectangle "==Workspace Service\n<size:16>[Container: .NET services and persistence]</size>\n\nOwns workspace metadata and the workspace-selected current requirement layer." <<Element-RWxlbWVudCxDb250YWluZXIsRXh0ZXJuYWw=>> as QBrainAIMCPServer.WorkspaceService
+  rectangle "==Requirements Audit Query Service\n<size:16>[Container: Required QBrain dependency]</size>\n\nProposed durable, workspace-scoped query surface spanning requirement CRUD, mappings, layers, documents, use cases, diagrams, and recovery." <<Element-RWxlbWVudCxDb250YWluZXIsRXh0ZXJuYWwsUHJvcG9zZWQsR2Fw>> as QBrainAIMCPServer.RequirementsAuditQueryService
+  database "==QBrain Workspace Data Store\n<size:16>[Container: Relational database]</size>\n\nDurable workspace-scoped requirements, mappings, layer metadata, recovery runs, use cases, diagrams, and existing audit records." <<Element-RWxlbWVudCxDb250YWluZXIsRXh0ZXJuYWwsRGF0YWJhc2U=>> as QBrainAIMCPServer.QBrainWorkspaceDataStore
+}
+
+QBrainAIMCPServer.QBrainHTTPAPI --> QBrainAIMCPServer.RequirementsAuditQueryService <<Relationship-UmVsYXRpb25zaGlwLFByb3Bvc2Vk>> : "Will route authoritative audit queries"
+QBrainAIMCPServer.RequirementsService --> QBrainAIMCPServer.QBrainWorkspaceDataStore <<Relationship-UmVsYXRpb25zaGlw>> : "Reads and writes workspace requirements"
+QBrainAIMCPServer.UseCaseService --> QBrainAIMCPServer.QBrainWorkspaceDataStore <<Relationship-UmVsYXRpb25zaGlw>> : "Reads and writes use cases and diagrams"
+QBrainAIMCPServer.WorkspaceService --> QBrainAIMCPServer.QBrainWorkspaceDataStore <<Relationship-UmVsYXRpb25zaGlw>> : "Reads and writes workspace layer selection"
+QBrainAIMCPServer.RequirementsAuditQueryService --> QBrainAIMCPServer.QBrainWorkspaceDataStore <<Relationship-UmVsYXRpb25zaGlwLFByb3Bvc2Vk>> : "Will query durable mutation events"
+McpServerManagerManagementClients --> QBrainAIMCPServer.QBrainHTTPAPI <<Relationship-UmVsYXRpb25zaGlw>> : "Calls with active workspace plus bearer token or API key\n<size:16>[HTTPS/JSON]</size>"
+QBrainAIMCPServer.QBrainHTTPAPI --> QBrainAIMCPServer.RequirementsService <<Relationship-UmVsYXRpb25zaGlw>> : "Routes requirements operations"
+QBrainAIMCPServer.QBrainHTTPAPI --> QBrainAIMCPServer.UseCaseService <<Relationship-UmVsYXRpb25zaGlw>> : "Routes use-case operations"
+QBrainAIMCPServer.QBrainHTTPAPI --> QBrainAIMCPServer.WorkspaceService <<Relationship-UmVsYXRpb25zaGlw>> : "Routes workspace/current-layer operations"
+
+@enduml

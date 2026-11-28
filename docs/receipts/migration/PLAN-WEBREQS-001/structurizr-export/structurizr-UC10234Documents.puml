@@ -1,0 +1,141 @@
+@startuml
+title <size:24>Dynamic View: McpServerManager Management Clients - Shared Web Runtime</size>
+
+set separator none
+left to right direction
+skinparam ranksep 20
+skinparam nodesep 5
+hide stereotype
+
+<style>
+  root {
+    BackgroundColor: #ffffff;
+    FontColor: #444444;
+  }
+  // Element,Component
+  .Element-RWxlbWVudCxDb21wb25lbnQ= {
+    BackgroundColor: #85bbf0;
+    LineColor: #5d82a8;
+    LineStyle: 0;
+    LineThickness: 2;
+    FontColor: #111111;
+    FontSize: 24;
+    HorizontalAlignment: center;
+    Shadowing: 0;
+    MaximumWidth: 450;
+  }
+  // Element,Component,Proposed
+  .Element-RWxlbWVudCxDb21wb25lbnQsUHJvcG9zZWQ= {
+    BackgroundColor: #fff3bf;
+    LineColor: #b2aa85;
+    LineStyle: 10-10;
+    LineThickness: 2;
+    FontColor: #3d2c00;
+    FontSize: 24;
+    HorizontalAlignment: center;
+    Shadowing: 0;
+    MaximumWidth: 450;
+  }
+  // Element,Container,SharedLibrary
+  .Element-RWxlbWVudCxDb250YWluZXIsU2hhcmVkTGlicmFyeQ== {
+    BackgroundColor: #438dd5;
+    LineColor: #2e6295;
+    LineStyle: 0;
+    LineThickness: 2;
+    FontColor: #ffffff;
+    FontSize: 24;
+    HorizontalAlignment: center;
+    Shadowing: 0;
+    MaximumWidth: 450;
+  }
+  // Element,Person,Proposed
+  .Element-RWxlbWVudCxQZXJzb24sUHJvcG9zZWQ= {
+    BackgroundColor: #fff3bf;
+    LineColor: #b2aa85;
+    LineStyle: 10-10;
+    LineThickness: 2;
+    FontColor: #3d2c00;
+    FontSize: 24;
+    HorizontalAlignment: center;
+    Shadowing: 0;
+    MaximumWidth: 450;
+  }
+  // Element,Software System,External
+  .Element-RWxlbWVudCxTb2Z0d2FyZSBTeXN0ZW0sRXh0ZXJuYWw= {
+    BackgroundColor: #6b7280;
+    LineColor: #4a4f59;
+    LineStyle: 0;
+    LineThickness: 2;
+    FontColor: #ffffff;
+    FontSize: 24;
+    HorizontalAlignment: center;
+    Shadowing: 0;
+    MaximumWidth: 450;
+  }
+  // Relationship
+  .Relationship-UmVsYXRpb25zaGlw {
+    LineThickness: 2;
+    LineStyle: 10-10;
+    LineColor: #4b5563;
+    FontColor: #4b5563;
+    FontSize: 24;
+    MaximumWidth: 200;
+  }
+  // Relationship,Proposed
+  .Relationship-UmVsYXRpb25zaGlwLFByb3Bvc2Vk {
+    LineThickness: 2;
+    LineStyle: 10-10;
+    LineColor: #b7791f;
+    FontColor: #b7791f;
+    FontSize: 24;
+    MaximumWidth: 200;
+  }
+  // McpServerManager Management Clients
+  .Boundary-TWNwU2VydmVyTWFuYWdlciBNYW5hZ2VtZW50IENsaWVudHM= {
+    BackgroundColor: #ffffff;
+    LineColor: #0b4884;
+    LineStyle: 0;
+    LineThickness: 2;
+    FontColor: #ffffff;
+    FontSize: 24;
+    HorizontalAlignment: center;
+    Shadowing: 0;
+  }
+  // Shared Web Runtime
+  .Boundary-U2hhcmVkIFdlYiBSdW50aW1l {
+    BackgroundColor: #ffffff;
+    LineColor: #2e6295;
+    LineStyle: 0;
+    LineThickness: 2;
+    FontColor: #ffffff;
+    FontSize: 24;
+    HorizontalAlignment: center;
+    Shadowing: 0;
+  }
+</style>
+
+person "==Requirements Author\n<size:16>[Person]</size>\n\nCreates and maintains FR, TR, TEST, acceptance criteria, documents, use cases, and diagrams." <<Element-RWxlbWVudCxQZXJzb24sUHJvcG9zZWQ=>> as RequirementsAuthor
+
+rectangle "==QBrain.AI MCP Server\n<size:16>[Software System]</size>\n\nWorkspace-scoped source of truth for requirements, mappings, layers, recovery, documents, use cases, diagrams, authorization, and other management data." <<Element-RWxlbWVudCxTb2Z0d2FyZSBTeXN0ZW0sRXh0ZXJuYWw=>> as QBrainAIMCPServer
+
+rectangle "McpServerManager Management Clients\n<size:16>[Software System]</size>" <<Boundary-TWNwU2VydmVyTWFuYWdlciBNYW5hZ2VtZW50IENsaWVudHM=>> {
+  rectangle "Shared Web Runtime\n<size:16>[Container: Razor components and .NET services, McpServerManager.Web]</size>" <<Boundary-U2hhcmVkIFdlYiBSdW50aW1l>> {
+    rectangle "==WebMcpContext\n<size:16>[Component: SharpNinja.McpServer.Client]</size>\n\nOwns control-plane and active-workspace typed clients, synchronizes active workspace, forwards bearer or API-key identity, and performs one stale-key refresh retry." <<Element-RWxlbWVudCxDb21wb25lbnQ=>> as McpServerManagerManagementClients.SharedWebRuntime.WebMcpContext
+    rectangle "==Requirements Feature Pages\n<size:16>[Component: Planned Razor components]</size>\n\nThin Razor views for catalog/editor, traceability, layers/effective set, recovery, documents, use cases/diagrams, and audit. Pages bind reusable ViewModels and own only view concerns." <<Element-RWxlbWVudCxDb21wb25lbnQsUHJvcG9zZWQ=>> as McpServerManagerManagementClients.SharedWebRuntime.RequirementsFeaturePages
+    rectangle "==Web Requirements Host Adapters\n<size:16>[Component: Planned .NET adapters]</size>\n\nScoped host implementations of the target requirement service ports. They map typed-client results/errors, apply active-workspace routing, and preserve Web authentication boundaries." <<Element-RWxlbWVudCxDb21wb25lbnQsUHJvcG9zZWQ=>> as McpServerManagerManagementClients.SharedWebRuntime.WebRequirementsHostAdapters
+  }
+
+  hexagon "==Shared UI Application Core\n<size:16>[Container: .NET 10 library and NuGet package, McpServerManager.UI.Core]</size>\n\nPlatform-agnostic CQRS contracts, handlers, service ports, operation state, and reusable ViewModels consumed by Web, Hybrid, Director, and other hosts." <<Element-RWxlbWVudCxDb250YWluZXIsU2hhcmVkTGlicmFyeQ==>> as McpServerManagerManagementClients.SharedUIApplicationCore
+}
+
+person "==Requirements Author\n<size:16>[Person]</size>\n\nCreates and maintains FR, TR, TEST, acceptance criteria, documents, use cases, and diagrams." <<Element-RWxlbWVudCxQZXJzb24sUHJvcG9zZWQ=>> as RequirementsAuthor
+hexagon "==Shared UI Application Core\n<size:16>[Container: .NET 10 library and NuGet package, McpServerManager.UI.Core]</size>\n\nPlatform-agnostic CQRS contracts, handlers, service ports, operation state, and reusable ViewModels consumed by Web, Hybrid, Director, and other hosts." <<Element-RWxlbWVudCxDb250YWluZXIsU2hhcmVkTGlicmFyeQ==>> as McpServerManagerManagementClients.SharedUIApplicationCore
+rectangle "==QBrain.AI MCP Server\n<size:16>[Software System]</size>\n\nWorkspace-scoped source of truth for requirements, mappings, layers, recovery, documents, use cases, diagrams, authorization, and other management data." <<Element-RWxlbWVudCxTb2Z0d2FyZSBTeXN0ZW0sRXh0ZXJuYWw=>> as QBrainAIMCPServer
+
+RequirementsAuthor --> McpServerManagerManagementClients.SharedWebRuntime.RequirementsFeaturePages <<Relationship-UmVsYXRpb25zaGlwLFByb3Bvc2Vk>> : "1: 1. Selects confirmed ingest or document generation\n<size:16>[Interactive UI]</size>"
+McpServerManagerManagementClients.SharedWebRuntime.RequirementsFeaturePages --> McpServerManagerManagementClients.SharedUIApplicationCore <<Relationship-UmVsYXRpb25zaGlwLFByb3Bvc2Vk>> : "2: 2. Preserves input, confirmation, result, and download state"
+McpServerManagerManagementClients.SharedUIApplicationCore --> McpServerManagerManagementClients.SharedWebRuntime.WebRequirementsHostAdapters <<Relationship-UmVsYXRpb25zaGlwLFByb3Bvc2Vk>> : "3: 3. Resolves the document service port\n<size:16>[Dependency injection]</size>"
+McpServerManagerManagementClients.SharedWebRuntime.WebRequirementsHostAdapters --> McpServerManagerManagementClients.SharedWebRuntime.WebMcpContext <<Relationship-UmVsYXRpb25zaGlwLFByb3Bvc2Vk>> : "4: 4. Uses the active-workspace client"
+McpServerManagerManagementClients.SharedWebRuntime.WebMcpContext --> QBrainAIMCPServer <<Relationship-UmVsYXRpb25zaGlw>> : "5: 5. Applies confirmed Markdown or wiki ingest, or generates workspace-scoped output\n<size:16>[HTTPS/JSON]</size>"
+
+@enduml

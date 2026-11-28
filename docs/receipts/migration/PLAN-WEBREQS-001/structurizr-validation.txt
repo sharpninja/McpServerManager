@@ -1,0 +1,5 @@
+Time (local): 2026-11-28T04:40:12
+Host: PAYTON-LEGION2
+Command: wslc run --rm --volume F:/GitHub/McpServerManager:/workspace structurizr/structurizr:2026.10.26 validate -w /workspace/docs/architecture/mcp-web/structurizr/workspace.dsl
+DSL SHA-256: FE2C9D3DC6F3E0C87287D4FFD223E6EC93FAA468CAFF66AE2435D4C33045A01A
+Exit: 0
